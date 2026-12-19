@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5인 유튜브 머더미스터리 올인원 마스터 리포트 (룰북·3종 풀키트 통합본)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg-elev: #171a24;
+    --bg-card: #1d2130;
+    --bg-subtle: #252b3d;
+    --text: #eef1f7;
+    --text-muted: #9aa4bc;
+    --border: #2e364f;
+    --accent: #e11d48;
+    --accent-soft: rgba(225, 29, 72, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --cyan: #06b6d4;
+    --cyan-soft: rgba(6, 182, 212, 0.14);
+    --violet: #8b5cf6;
+    --violet-soft: rgba(139, 92, 246, 0.14);
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  }
+  body.light {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-subtle: #eef1f6;
+    --text: #141824;
+    --text-muted: #556075;
+    --border: #dce2ee;
+    --accent: #d91b42;
+    --accent-soft: rgba(217, 27, 66, 0.08);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.09);
+    --cyan: #0891b2;
+    --cyan-soft: rgba(8, 145, 178, 0.09);
+    --violet: #7c3aed;
+    --violet-soft: rgba(124, 58, 237, 0.09);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.09);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Segoe UI', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 26px 22px 90px; }
+  .hero {
+    background: linear-gradient(135deg, rgba(225,29,72,0.18), rgba(139,92,246,0.14) 55%, rgba(6,182,212,0.12));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .hero h1 { margin: 6px 0 8px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+  .hero p { margin: 0; color: var(--text-muted); max-width: 780px; font-size: 14.5px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--bg-subtle); color: var(--text); border: 1px solid var(--border);
+  }
+  .badge.red { background: var(--accent-soft); color: #fb7185; border-color: rgba(225,29,72,0.35); }
+  body.light .badge.red { color: var(--accent); }
+  .badge.amber { background: var(--amber-soft); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+  body.light .badge.amber { color: var(--amber); }
+  .badge.cyan { background: var(--cyan-soft); color: #22d3ee; border-color: rgba(6,182,212,0.35); }
+  body.light .badge.cyan { color: var(--cyan); }
+  .badge.violet { background: var(--violet-soft); color: #a78bfa; border-color: rgba(139,92,246,0.35); }
+  body.light .badge.violet { color: var(--violet); }
+  .badge.emerald { background: var(--emerald-soft); color: #34d399; border-color: rgba(16,185,129,0.35); }
+  body.light .badge.emerald { color: var(--emerald); }
+
+  .btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.sm { padding: 6px 10px; font-size: 12px; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Sticky main nav */
+  .nav-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    position: sticky; top: 10px; z-index: 50;
+    background: rgba(15, 17, 23, 0.88); backdrop-filter: blur(12px);
+    padding: 9px; border-radius: 15px; border: 1px solid var(--border);
+    margin-bottom: 22px; box-shadow: var(--shadow);
+  }
+  body.light .nav-tabs { background: rgba(255,255,255,0.92); }
+  .tab-btn {
+    cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--text-muted);
+    padding: 9px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    flex: 1 1 auto; text-align: center; white-space: nowrap; transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--bg-subtle); }
+  .tab-btn.active { background: var(--accent); color: #fff; box-shadow: 0 5px 15px rgba(225,29,72,0.28); }
+  .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Subtabs inside a game */
+  .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subtab-btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted);
+    padding: 8px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700; transition: all 0.14s;
+  }
+  .subtab-btn:hover { color: var(--text); }
+  .subtab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .subtab-panel { display: none; }
+  .subtab-panel.active { display: block; }
+
+  .section {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .section-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 0 0 15px; padding-bottom: 11px; border-bottom: 1px solid var(--border);
+  }
+  .section-title h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .section-sub { font-size: 12.5px; color: var(--text-muted); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 920px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 16px 18px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+  .card p, .card li { font-size: 13.5px; color: var(--text-muted); }
+  .card strong, .card b { color: var(--text); }
+
+  .game-banner { border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; border: 1px solid var(--border); }
+  .game-banner.g1 { background: linear-gradient(135deg, rgba(225,29,72,0.18), rgba(245,158,11,0.10)); }
+  .game-banner.g2 { background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(236,72,153,0.12)); }
+  .game-banner.g3 { background: linear-gradient(135deg, rgba(6,182,212,0.18), rgba(16,185,129,0.10)); }
+  .game-banner h2 { margin: 6px 0; font-size: 24px; font-weight: 800; }
+  .game-banner .hook { font-size: 15px; font-weight: 600; margin: 8px 0 12px; color: var(--text); }
+
+  .callout {
+    border-left: 4px solid var(--cyan); background: var(--cyan-soft);
+    padding: 13px 16px; border-radius: 0 10px 10px 0; font-size: 13.5px; margin: 12px 0;
+  }
+  .callout.red { border-left-color: var(--accent); background: var(--accent-soft); }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.violet { border-left-color: var(--violet); background: var(--violet-soft); }
+  .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+
+  /* Character Sheet Printable Box */
+  .sheet-selector { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sheet-btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; transition: all 0.14s;
+  }
+  .sheet-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .char-sheet {
+    display: none; background: var(--bg-card); border: 2px solid var(--border);
+    border-radius: 14px; padding: 22px 24px;
+  }
+  .char-sheet.active { display: block; }
+  .sheet-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 2px dashed var(--border); margin-bottom: 16px;
+  }
+  .sheet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .sheet-grid { grid-template-columns: 1fr; } }
+  .sheet-block {
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .sheet-block h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--text); }
+  .sheet-block p, .sheet-block li { font-size: 13.5px; color: var(--text-muted); margin: 4px 0; }
+  .culprit-box {
+    margin-top: 16px; border: 2px dashed var(--accent); background: var(--accent-soft);
+    border-radius: 12px; padding: 16px 18px;
+  }
+
+  /* Cutout Clue Cards */
+  .cut-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .cut-grid { grid-template-columns: 1fr; } }
+  .cut-card {
+    background: var(--bg-card); border: 2px dashed var(--border);
+    border-radius: 12px; padding: 16px; position: relative;
+  }
+  .cut-card .env-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px;
+    border-radius: 6px; margin-bottom: 7px; background: var(--bg-subtle); color: var(--amber);
+  }
+  .cut-card.fake { border-color: var(--accent); background: var(--accent-soft); }
+  .cut-card h4 { margin: 0 0 6px; font-size: 14.5px; }
+  .cut-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+
+  /* Special props printable */
+  .phone-mock {
+    max-width: 390px; margin: 0 auto; background: #0b0d14; color: #e2e8f0;
+    border: 3px solid #475569; border-radius: 24px; padding: 20px; font-family: monospace;
+  }
+  .letter-card {
+    background: #fffdf7; color: #292524; border: 1.5px dashed #d6d3d1;
+    border-radius: 10px; padding: 16px 18px; font-family: Georgia, 'Malgun Gothic', serif;
+  }
+  .letter-card h4 { margin: 0 0 8px; color: #9f1239; }
+  .letter-card p { margin: 0; color: #44403c; font-size: 13.5px; line-height: 1.75; }
+  .will-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .will-grid { grid-template-columns: 1fr; } }
+  .will-piece {
+    background: #faf5e8; color: #1c1917; border: 2px dashed #a8a29e;
+    padding: 18px 14px; text-align: center; font-weight: 800; font-size: 14px; border-radius: 8px;
+  }
+
+  /* Script box */
+  .script-step {
+    background: var(--bg-card); border-left: 4px solid var(--violet);
+    border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 11px;
+  }
+  .script-step h4 { margin: 0 0 6px; font-size: 14px; color: var(--text); }
+  .script-step p { margin: 0; font-size: 13.5px; color: var(--text-muted); white-space: pre-line; }
+
+  /* Spoiler */
+  .spoiler-wrap { border: 1.5px dashed rgba(225,29,72,0.55); background: var(--accent-soft); border-radius: 14px; padding: 18px 20px; }
+  .spoiler-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spoiler-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(225,29,72,0.25); display: none; }
+  .spoiler-body.open { display: block; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--bg-subtle); font-weight: 700; color: var(--text); white-space: nowrap; }
+  td { color: var(--text-muted); }
+  td strong { color: var(--text); }
+
+  /* Timeline */
+  .timeline { border-left: 2px solid var(--border); margin: 8px 0 0 8px; padding-left: 18px; }
+  .tl-item { position: relative; margin-bottom: 14px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -24px; top: 6px; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-elev);
+  }
+  .tl-time { font-size: 12px; font-weight: 800; color: var(--amber); }
+  .tl-title { font-size: 14px; font-weight: 800; color: var(--text); margin: 2px 0; }
+  .tl-text { font-size: 13.5px; color: var(--text-muted); }
+
+  .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--bg-card); border: 1px solid var(--border); padding: 10px 12px; border-radius: 9px; font-size: 13.5px;
+  }
+  .check-list input[type="checkbox"] { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+  .check-list li.done span { text-decoration: line-through; opacity: 0.55; }
+  ul.clean { margin: 6px 0 0; padding-left: 18px; }
+  ul.clean li { margin-bottom: 6px; font-size: 13.5px; color: var(--text-muted); }
+  ul.clean li strong { color: var(--text); }
+
+  /* Vote & Board */
+  .vote-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 820px) { .vote-grid { grid-template-columns: repeat(2, 1fr); } }
+  .vote-slip {
+    border: 2px dashed var(--border); background: var(--bg-card);
+    border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .vote-slip .line { border-bottom: 1.5px solid var(--text-muted); height: 28px; margin: 10px 0 6px; }
+
+  /* Isolated single-sheet print support */
+  body.printing-single * { visibility: hidden !important; }
+  body.printing-single #print-stage,
+  body.printing-single #print-stage * { visibility: visible !important; }
+  body.printing-single #print-stage {
+    position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important;
+    background: #fff !important; color: #111 !important; padding: 20px !important;
+  }
+  body.printing-single #print-stage .btn { display: none !important; }
+  #print-stage { display: none; }
+  body.printing-single #print-stage { display: block !important; }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    .nav-tabs, .hero-actions, .subtabs, .sheet-selector, .no-print { display: none !important; }
+    .section, .card, .char-sheet, .sheet-block, .cut-card {
+      background: #fff !important; color: #111 !important; border-color: #bbb !important; box-shadow: none !important;
+    }
+    .card p, .card li, .sheet-block p, .sheet-block li, .cut-card p, td, .tl-text { color: #222 !important; }
+    .page-break { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge red">올인원 마스터 에디션</span>
+          <span class="badge amber">공식 통합 룰북 완비</span>
+          <span class="badge cyan">15인 캐릭터 시트 + 증거 카드 + 대본 전체 수록</span>
+          <span class="badge emerald">개별 1장 인쇄 &amp; 분리 키트 포함</span>
+        </div>
+        <h1>🔪 5인 유튜브 머더미스터리 올인원 마스터 리포트</h1>
+        <p>
+          탐정 없는 5인 테이블 탑 머더미스터리 3편의 <strong>공식 통합 룰북, 15명 개인 캐릭터 시트, 봉투 A·B·C 증거 카드, 특수 출력 소품(러브레터·유언장·스마트폰), 외부 탐정(PD/TTS) 풀 대본, 투표지, 유튜브 촬영·편집 가이드</strong>까지 단 한 창에서 모두 열람하고 바로 인쇄할 수 있습니다.
+        </p>
+      </div>
+      <div class="hero-actions no-print">
+        <button class="btn" onclick="toggleTheme()" id="themeBtn">☀️ 라이트 모드</button>
+        <button class="btn primary" onclick="window.print()">🖨️ 현재 화면 인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs no-print" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('rulebook', this)">📖 공식 통합 룰북 (필독)</button>
+    <button class="tab-btn" onclick="switchTab('overview', this)">🗂️ 3편 비교 개요</button>
+    <button class="tab-btn" onclick="switchTab('game1', this)">🎬 게임 1: 300만 라이브</button>
+    <button class="tab-btn" onclick="switchTab('game2', this)">💍 게임 2: 5명의 약혼자</button>
+    <button class="tab-btn" onclick="switchTab('game3', this)">🤖 게임 3: AI 유언장</button>
+    <button class="tab-btn" onclick="switchTab('youtube', this)">🎥 유튜브 촬영·편집</button>
+    <button class="tab-btn" onclick="switchTab('kits', this)">📂 분리 파일·투표지 센터</button>
+  </nav>
+
+  <section id="tab-rulebook" class="tab-panel active">
+    
+    <div id="rulebook-printable">
+      <div class="section">
+        <div class="section-title">
+          <h2>📖 5인 테이블 탑 머더미스터리 공식 통합 룰북</h2>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn primary sm" onclick="printElement('rulebook-printable')">🖨️ 통합 룰북만 바로 인쇄</button>
+            <a class="btn sm" href="kits/00-공통-통합룰북.html" target="_blank">📄 별도 룰북 파일 열기 ↗</a>
+          </div>
+        </div>
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="card"><span class="badge red">인원 구성</span><h4>5명 (탐정 없음 · 전원 용의자)</h4></div>
+          <div class="card"><span class="badge amber">소요 시간</span><h4>약 60~65분 (유튜브 편집본 25~35분 최적)</h4></div>
+          <div class="card"><span class="badge cyan">플레이 공간</span><h4>테이블 1개 + 의자 5개 (방탈출 이동 X)</h4></div>
+          <div class="card"><span class="badge violet">진행 방식</span><h4>외부 탐정 1인(PD) 또는 무인 타이머 + 봉인 봉투</h4></div>
+        </div>
+        <div class="callout emerald">
+          <strong>📢 게임 시작 전 5명 앞에서 그대로 읽어주세요!</strong><br>
+          "이 게임에는 탐정이 없습니다. 지금 테이블에 앉아 있는 5명 전원이 용의자이며, 그중 <strong>딱 1명이 진짜 범인</strong>입니다. 나머지 4명도 각자 숨기고 싶은 치명적인 비밀이 있어 거짓말을 할 수 있습니다. 3개의 라운드 동안 테이블 중앙의 봉인 증거와 소품을 조사하고, 60분 뒤 최종 투표에서 진짜 범인을 잡아내면 시민 4명 승리! 엉뚱한 사람을 지목하면 범인 단독 승리입니다!"
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <h2>⚖️ 플레이어 절대 수칙 7계명</h2>
+          <span class="section-sub">이 7가지만 지키면 초보 5명도 완벽하게 플레이할 수 있습니다</span>
+        </div>
+        <div class="grid-2"><div class="card"><h4>⚖️ 1. 전원 용의자 · 탐정은 없다</h4><p>테이블에 앉은 5명 중 탐정 역할은 없습니다. 4명은 무고한 시민이지만 각자 치명적인 비밀과 살해 동기를 숨기고 있으며, 1명이 진짜 범인입니다.</p></div><div class="card"><h4>⚖️ 2. 거짓말 허용 범위</h4><p>범인은 살인을 숨기기 위해 무엇이든 거짓말할 수 있습니다. 무고한 시민 4명도 자신의 부끄러운 비밀(약물·횡령·불륜·사기 등)을 감추기 위해 거짓말할 수 있습니다. 단, 초반에 너무 숨기기만 하면 범인으로 몰려 패배하니 결정적 순간에는 솔직해져야 합니다!</p></div><div class="card"><h4>⚖️ 3. 공식 증거 위조 절대 금지</h4><p>봉인 봉투(A·B·C)에서 나온 [공식 증거 카드]의 글자·시간·수치는 100% 객관적 사실입니다. 이를 없는 내용으로 지어내거나 카드를 훼손·은닉할 수 없습니다.</p></div><div class="card"><h4>⚖️ 4. 캐릭터 시트 &#x27;직접 보여주기&#x27; 금지</h4><p>자기 캐릭터 시트를 다른 사람에게 그대로 들이밀어 &#x27;봐, 나 범인 아니지!&#x27; 하는 것은 금지입니다. 모든 정보는 오직 말(연기와 설득)로만 전달합니다.</p></div><div class="card"><h4>⚖️ 5. 테이블 소품 관찰 수칙</h4><p>테이블 중앙의 소품(텀블러, 반지, 시계, 약통 등)은 누구나 자유롭게 들어 관찰할 수 있습니다. 관찰 후 반드시 테이블 중앙에 되돌려 놓아야 합니다.</p></div><div class="card"><h4>⚖️ 6. 2라운드 &#x27;3분 테이블 1:1 밀담&#x27; 규칙</h4><p>방을 나가지 않아도 밀담이 가능합니다! 2라운드 시작 후 10분이 지나면 3분간 [밀담 타임]이 열립니다. 플레이어들은 자리에서 옆 사람에게 귓속말을 하거나, 스마트폰 DM으로 딱 1명에게 비밀 메시지를 보낼 수 있습니다. (카메라가 &#x27;속닥거리는 표정과 혼자 남은 사람의 눈치&#x27;를 담는 꿀잼 구간!)</p></div><div class="card"><h4>⚖️ 7. 승패 및 동표 판정</h4><p>최종 투표에서 5명이 동시에 1명씩 지목합니다(자기 자신 지목 불가). 최다 득표자가 진짜 범인이면 [시민 팀 4명 승리], 무고한 사람을 지목하면 [범인 단독 승리]입니다. 동표 시 동표자 2명의 30초 재변론 후 1회 재투표하며, 재투표에서도 동표가 나오면 [범인 승리]로 처리합니다!</p></div></div>
+        <div class="callout red" style="margin-top:16px;">
+          <strong>😈 범인 전용 &#x27;1회용 히든 방해 스킬&#x27; 공식 규정</strong><br>
+          5인 머더미스터리에서 범인이 초반에 너무 쉽게 몰리는 걸 방지하고 유튜브 반전을 극대화하는 장치입니다.
+          <ul class="clean" style="margin-top:6px;"><li>① [가짜 제보 투입]: 2라운드 시작 직전, 외부 탐정(PD)에게 몰래 사인(문자/손짓)을 보내 미리 준비된 &#x27;가짜 찌라시/낚시 카드 1장&#x27;을 봉투 B에 섞어 공개하게 합니다.</li><li>② [증거 1장 검열(대안)]: PD가 있는 경우, 2라운드 봉투 B 카드 중 자신에게 불리한 카드 1장을 비공개로 빼고 3장만 공개하게 할 수 있습니다. (단, 3라운드 결정적 스모킹 건은 절대 검열 불가!)</li></ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <h2>⏱️ 65분 실전 진행 타임테이블 (사회자·외부탐정 필독)</h2>
+          <span class="section-sub">타이머만 맞춰두면 유튜브 30분 황금 분량이 딱 뽑힙니다</span>
+        </div>
+        <div class="timeline"><div class="tl-item"><div class="tl-time">00:00 ~ 10:00</div><div class="tl-title">0단계 · 세팅 및 역할 숙지</div><div class="tl-text">제비뽑기로 5명 역할 배정 → 각자 [개인 캐릭터 시트] 정독(7분). 외부 탐정(PD)은 이 시간에 범인 1명에게만 비밀 DM/지령서 확인 완료. 촬영 전 각자 30초 &#x27;출사표 1인 캠&#x27; 촬영.</div></div><div class="tl-item"><div class="tl-time">10:00 ~ 15:00</div><div class="tl-title">1단계 · 사건 브리핑 &amp; 1분 자기소개</div><div class="tl-text">외부 탐정이 사건 개요를 낭독(또는 TTS 재생). 5명이 시계 방향으로 돌아가며 캐릭터 시트에 적힌 [공개 자기소개]와 [사건 당시 알리바이]를 1분씩 발표.</div></div><div class="tl-item"><div class="tl-time">15:00 ~ 30:00</div><div class="tl-title">2단계 · [1라운드] 봉투 A 개봉 &amp; 자유 수사</div><div class="tl-text">봉투 A 개봉 → 기초 현장 증거 4장 낭독 + 테이블 소품 첫 관찰. 15분 자유 토론 후, PD가 &#x27;현재 가장 의심되는 사람&#x27;을 손가락으로만 1차 중간 투표(공개 X, 카메라만 기록 or 즉시 공개).</div></div><div class="tl-item"><div class="tl-time">30:00 ~ 50:00</div><div class="tl-title">3단계 · [2라운드] 봉투 B 개봉 &amp; 3분 밀담</div><div class="tl-text">봉투 B 개봉(범인이 방해권 사용 시 가짜 카드 1장 혼입!). 숨겨진 비밀과 동기 폭발. 10분 토론 후 [3분 1:1 밀담 타임] 진행 → 7분 추가 심문.</div></div><div class="tl-item"><div class="tl-time">50:00 ~ 60:00</div><div class="tl-title">4단계 · [3라운드] 봉투 C 개봉(대반전!) &amp; 최후 변론</div><div class="tl-text">외부 탐정이 결정적 감식/부검 반전 단서(봉투 C) 투하! 판이 완전히 뒤집히는 7분 최종 추리 후, 5명 각자 30초 최후 변론.</div></div><div class="tl-item"><div class="tl-time">60:00 ~ 65:00</div><div class="tl-title">5단계 · 최종 동시 지목 &amp; 진상 공개</div><div class="tl-text">&#x27;하나, 둘, 셋!&#x27;과 함께 투표 용지(또는 이름표) 동시 공개. 외부 탐정이 [사건 진상 리포트] 낭독 → 범인 정체 공개, 소감, 승패 및 유튜브 벌칙 실행!</div></div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <h2>🕵️ 탐정 없는 5인 진행 해법: 외부 탐정 2가지 운영 모드</h2>
+          <span class="section-sub">PD가 있을 때와 5명끼리만 찍을 때 모두 완벽 대응</span>
+        </div>
+        <div class="grid-2"><div class="card"><h3>모드 A · 카메라 뒤 PD 1인 진행 (추천)</h3><p>카메라 뒤 PD가 외부 탐정(AI 형사 / 익명 제보자 / 사설탐정) 역할을 맡아 라운드마다 타이밍을 보고 멘트를 치거나 봉투 개봉을 지시합니다. 범인이 2라운드 방해권을 쓸지 카톡으로 몰래 조율할 수 있어 가장 매끄럽습니다.</p></div><div class="card"><h3>모드 B · 스태프 0명 &#x27;완전 무인(자동)&#x27; 진행</h3><p>5명끼리만 촬영할 때도 가능합니다! ① 외부 탐정 멘트를 미리 TTS(클로바더빙/타입캐스트) mp3로 뽑아두고, ② 스마트폰 타이머(15분/20분/10분)를 맞춘 뒤, ③ 알람이 울릴 때마다 막내가 해당 TTS를 틀고 번호 봉투(A·B·C)를 개봉합니다. 범인의 방해 카드(가짜 찌라시)는 범인이 2라운드 시작 때 눈치껏 &#x27;어? 봉투 밑에 하나 더 떨어졌네?&#x27; 하고 자연스럽게 섞는 룰로 대체!</p></div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <h2>❓ 실전 자주 묻는 질문 (FAQ 6문 6답)</h2>
+          <span class="section-sub">촬영 중 룰 분쟁을 0%로 만드는 가이드</span>
+        </div>
+        <div class="grid-2"><div class="card"><h4>Q1. 시민인데 거짓말하다가 들통나면 어떡하죠?</h4><p>자연스러운 현상입니다! 시민들이 자기 비밀(수면제·횡령·가짜 약 등)을 숨기다 들통나면서 진짜 범인을 가려주는 &#x27;연막&#x27; 역할을 합니다. 다만 3라운드 후반에는 내가 진짜 범인이 아님을 증명하기 위해 비밀을 솔직히 털어놓고 알리바이를 맞춰야 시민 팀이 이깁니다.</p></div><div class="card"><h4>Q2. 범인이 너무 초반에 들키면 게임이 재미없지 않나요?</h4><p>그래서 모든 게임에 [초반 어그로 용의자 2~3명]과 [3라운드 대반전 구조]를 심어두었습니다. 범인은 1~2라운드에서 억울하게 몰리는 다른 시민에게 화살을 돌리고, 2라운드 [가짜 제보 방해권]을 적절히 쓰면 끝까지 헷갈리게 만들 수 있습니다.</p></div><div class="card"><h4>Q3. 5명이 한꺼번에 말하면 오디오가 겹쳐요!</h4><p>증거 카드를 읽을 때는 반드시 &#x27;카드 뽑은 1명만 소리 내어 낭독&#x27;하고, 토론 중에도 누군가 결정적 의혹을 제기할 때는 PD(또는 1인)가 &#x27;잠깐, 이 사람 해명 30초 들어봅시다!&#x27; 하고 교통정리를 해주면 편집이 3배 편해집니다.</p></div><div class="card"><h4>Q4. 캐릭터 시트를 외워야 하나요?</h4><p>전혀 외울 필요 없습니다! 게임 내내 자기 시트를 무릎 위나 책상 아래에 두고 수시로 보면서 플레이하면 됩니다. 단, 옆 사람이 못 보게 파일철(클리어 파일)이나 바인더에 끼워두는 걸 추천합니다.</p></div><div class="card"><h4>Q5. 범인은 자기 캐릭터 시트만 보고도 뭘 해야 할지 알 수 있나요?</h4><p>네! 범인 시트 하단에만 빨간색 [범인 전용 비밀 지령서] 박스가 들어있어, ① 진짜 범행 수법, ② 절대 먼저 말하면 안 되는 금기어, ③ 추천 방어 전략 &amp; 누구에게 뒤집어씌울지까지 전부 친절하게 적혀 있습니다.</p></div><div class="card"><h4>Q6. 유튜브 촬영할 때 벌칙이나 상금 룰을 넣으면 좋을까요?</h4><p>강력 추천합니다! 예: &#x27;범인 검거 실패 시 시민 4명이 범인에게 커피/회식비 쏘기&#x27; 또는 &#x27;범인이 잡히면 범인이 매운 떡볶이/까나리/인스타 흑역사 챌린지&#x27; 등을 걸면 3라운드 최후 변론 때 진심으로 땀 흘리며 연기합니다.</p></div></div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section id="tab-overview" class="tab-panel">
+    
+<div class="section">
+  <div class="section-title">
+    <h2>🗂️ 3편 한눈에 비교하기</h2>
+    <span class="section-sub">모든 게임의 룰북·캐릭터 시트(15종)·증거 카드·PD 대본·출력 소품이 이 리포트 안에 전부 통합되어 있습니다</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>구분</th><th>게임 1: 구독자 300만, 마지막 라이브</th><th>게임 2: 50억의 유산과 5명의 약혼자</th><th>게임 3: 제7의 상속인: AI 유언장</th></tr></thead>
+      <tbody>
+        <tr><td><strong>트렌드 키워드</strong></td><td>유튜버 크루 · 사이버 렉카 · 딥페이크</td><td>연애 리얼리티 · 로맨스 스캠 · 막장 예능</td><td>재벌 상속전쟁 · AI 음성복제 · 밀실추리</td></tr>
+        <tr><td><strong>외부 탐정 장치</strong></td><td>AI 수사봇 'K-MIND' (태블릿+TTS)</td><td>익명 라이브 제보함 (아크릴 박스)</td><td>사설탐정 스피커폰 (15분 전화벨)</td></tr>
+        <tr><td><strong>핵심 반전</strong></td><td>텀블러가 아니라 '에피펜 인슐린 교체'</td><td>누구도 독을 안 탔다 — 피해자 자발 섭취</td><td>AI 음성으로 사망시각 조작 + 8:55 멈춘 시계</td></tr>
+        <tr><td><strong>특수 출력 소품</strong></td><td>피해자 스마트폰 화면(<code>ㅈㅅㅇㄴ</code>)</td><td>러브레터 4통 전문(<code>~♡</code> 버릇)</td><td>찢어진 종이 유언장 6조각 퍼즐</td></tr>
+        <tr><td><strong>바로 이동</strong></td>
+          <td><button class="btn sm" onclick="switchTab('game1', document.querySelectorAll('.tab-btn')[2])">게임 1 풀 키트 →</button></td>
+          <td><button class="btn sm" onclick="switchTab('game2', document.querySelectorAll('.tab-btn')[3])">게임 2 풀 키트 →</button></td>
+          <td><button class="btn sm" onclick="switchTab('game3', document.querySelectorAll('.tab-btn')[4])">게임 3 풀 키트 →</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  </section>
+
+  <section id="tab-game1" class="tab-panel">
+    
+    <div class="game-banner g1">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div class="badge-row">
+            <span class="badge red">GAME 01</span>
+            <span class="badge amber">대형 유튜버 크루 · 사이버 렉카 · 딥페이크</span>
+            <span class="badge cyan">외부 탐정: AI 수사봇 &#x27;K-MIND&#x27; (테이블 태블릿 + TTS)</span>
+          </div>
+          <h2>구독자 300만, 마지막 라이브</h2>
+        </div>
+        <a class="btn sm no-print" href="kits/01-게임1-구독자300만-풀키트.html" target="_blank">📄 게임 01 전체 출력 키트 열기 ↗</a>
+      </div>
+      <div class="hook">"생방송 도중 스튜디오가 3분간 정전됐다. 불이 켜졌을 때 300만 유튜버 강태오는 텀블러를 마시고 쓰러져 있었다. 테이블에 앉아 있던 크루 5명, 모두가 그의 컵과 물건에 손을 댔다."</div>
+      <div style="font-size:13.5px; color:var(--text-muted);">300만 구독자 채널 〈태오TV〉 대표 강태오(31). 최근 뒷광고·인성 폭로 사이버 렉카 〈진실의 눈〉의 집중 공격을 받던 중, &#x27;오늘 밤 10시 라이브에서 진짜 배후와 모든 진실을 폭로하고 은퇴하겠다&#x27;고 선언했다. 생방송 시작 10분 뒤 22:10~22:13 사이 갑작스런 정전이 발생했고, 불이 켜진 직후 강태오는 테이블 위 개인 텀블러를 한 모금 마시자마자 목을 움켜쥐고 쓰러져 스스로 에피펜을 찌른 뒤 30초 만에 사망했다.</div>
+    </div>
+
+    <div class="subtabs no-print">
+      <button class="subtab-btn active" onclick="switchSubtab('game1', 'info', this)">📌 개요 · 테이블 소품</button>
+      <button class="subtab-btn" onclick="switchSubtab('game1', 'chars', this)">👤 5인 개인 캐릭터 시트 (전체)</button>
+      <button class="subtab-btn" onclick="switchSubtab('game1', 'clues', this)">🃏 봉투 A·B·C 증거 카드 &amp; 출력 소품</button>
+      <button class="subtab-btn" onclick="switchSubtab('game1', 'script', this)">🎙️ 외부 탐정(PD/TTS) 풀 대본</button>
+      <button class="subtab-btn" onclick="switchSubtab('game1', 'truth', this)">🔒 진상 &amp; 범인 해부 (스포일러)</button>
+    </div>
+
+    <!-- Sub 1: Info & Props -->
+    <div id="game1-info" class="subtab-panel active">
+      <div class="grid-2">
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><h2>📦 테이블 소품 준비 리스트</h2></div>
+          <ul class="clean"><li>빨대 꽂힌 불투명 텀블러 1개 (★핵심: 빨대 입구 바깥쪽에만 노란 점 스티커/가루 표시 — 가까이 들여다본 사람만 발견!)</li><li>모형 에피펜 1개 (굵은 형광펜에 &#x27;EPIPEN 땅콩 알레르기용&#x27; 라벨 부착, 뚜껑 열린 상태)</li><li>에너지 드링크 캔 2개 (일반 캔 1개 + 뒷면에 &#x27;미표기 땅콩 오일 함유 샘플&#x27; 라벨 붙인 캔 1개)</li><li>피해자 스마트폰 출력 카드 (깨진 화면 연출 + 메모장 마지막 4글자 &#x27;ㅈㅅㅇㄴ&#x27;)</li><li>테이블 중앙 태블릿 1대 (외부 탐정 AI 형사 &#x27;K-MIND&#x27; 슬라이드/TTS 재생용)</li><li>봉인 봉투 A, B, C (아래 증거 카드 출력해서 절취 후 투입)</li></ul>
+        </div>
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><h2>🎯 추천 출연진 &amp; 분량 가이드</h2></div>
+          <ul class="clean">
+            <li><strong>추천 조합:</strong> 긴장감 + 현실감 (친구·크리에이터 5인 강력 추천)</li>
+            <li><strong>플레이 / 편집 분량:</strong> 60분 (편집본 28~35분)</li>
+            <li><strong>외부 탐정 운영:</strong> AI 수사봇 &#x27;K-MIND&#x27; (테이블 태블릿 + TTS)</li>
+            <li><strong>진행 팁:</strong> 오프닝 전 5인 캐릭터 시트를 각자 인쇄해 클리어 파일에 넣어 나눠주고, [봉투 A·B·C]에 아래 절취 카드를 넣어 테이블 정중앙에 쌓아두면 세팅 끝!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 2: 5 Character Sheets -->
+    <div id="game1-chars" class="subtab-panel">
+      <div class="callout amber no-print">
+        <strong>⚠️ 스포일러 주의!</strong> 플레이어로 참여할 분은 <strong>본인이 뽑은 번호 1명만</strong> 클릭해서 읽거나 인쇄하세요! (버튼 옆 <code>1장 인쇄</code>를 누르면 해당 캐릭터 시트만 깔끔하게 1장으로 인쇄됩니다.)
+      </div>
+      <div class="sheet-selector no-print"><button class="sheet-btn active" onclick="switchChar('game1', 0, this)">👤 1. 한시우 (메인 편집자)</button><button class="sheet-btn " onclick="switchChar('game1', 1, this)">👤 2. 서윤아 (총괄 매니저)</button><button class="sheet-btn " onclick="switchChar('game1', 2, this)">👤 3. 최도현 (협찬사 팀장)</button><button class="sheet-btn " onclick="switchChar('game1', 3, this)">👤 4. 유하린 (게스트 크리에이터)</button><button class="sheet-btn " onclick="switchChar('game1', 4, this)">👤 5. 박지민 (공동창업자 · 10년 지기 베프)</button></div>
+      
+        <div id="game1-char-0" class="char-sheet active">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 01 개인 배포 시트</span>
+                <span class="badge cyan">메인 편집자 · 27세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 한시우</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game1-char-0')">🖨️ 한시우 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "안녕하세요, 태오TV 5년 차 메인 편집자 한시우입니다. 오늘도 생방송 세팅 돕다가 정전 때 자리에서 움직이지 않고 방송 복구만 기다렸습니다. 형이 이렇게 될 줄은 꿈에도 몰랐어요."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>채널 초창기부터 밤새워 일한 개국공신이지만, 최근 강태오가 수익 배분 계약서를 몰래 조작해 내 몫 3억을 떼먹고 오늘 방송 끝나면 나를 해고하려 한다는 사실을 알게 됐다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">22:08에 강태오 텀블러에 수면제 2알을 탔다! (죽일 생각은 절대 없었고, 방송 중에 졸아서 폭로를 못 하게만 하려 했다.)</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>22:05 스튜디오 입장, 테이블 옆 세팅 확인</li><li>22:08 강태오가 잠시 화장실 간 사이, 방송을 중단시키려고 텀블러에 미리 갈아둔 수면제(졸피뎀) 2알을 몰래 탔다!</li><li>22:10~22:13 정전 발생. 자리에서 가만히 앉아 있었으나 어둠 속에서 누군가 유하린의 가방 지퍼를 여는 소리를 들었다.</li><li>22:14 강태오가 텀블러를 마시고 쓰러지는 걸 보고 &#x27;설마 내 수면제 때문인가?!&#x27; 하고 엄청난 죄책감에 떨고 있다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>22:08 텀블러에 수면제를 탈 때, 텀블러 안에는 아직 일반 에너지 드링크만 들어 있었고 땅콩 냄새는 전혀 없었다.</li><li>정전 도중(22:11경) 어둠 속에서 서윤아 쪽에서 휴대폰 불빛이 살짝 번쩍이는 걸 봤다.</li><li>강태오는 심한 땅콩 알레르기가 있어서 항상 외투 안주머니에 에피펜을 들고 다닌다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>수면제를 탄 사실이 들통나더라도 &#x27;수면제 2알로는 절대 30초 만에 죽지 않는다&#x27;는 점을 어필해 누명을 벗고 진짜 범인을 잡아라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>초반엔 수면제 사실을 끝까지 숨기며 억울해하다가, 1라운드 봉투 A에서 수면제가 검출되면 &#x27;방송만 망치려 했을 뿐 살인은 아니다!&#x27;라고 반격하세요.</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game1-char-1" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 01 개인 배포 시트</span>
+                <span class="badge cyan">총괄 매니저 · 29세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 서윤아</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game1-char-1')">🖨️ 서윤아 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "태오TV 총괄 매니저 서윤아입니다. 오늘 라이브는 제가 끝까지 말렸는데 태오가 고집을 부렸어요. 정전 때는 너무 어두워서 테이블만 붙잡고 있었습니다."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>강태오의 스케줄과 광고를 총괄하는 오른팔. 사실 강태오와 함께 뒷광고 리베이트 5억을 몰래 나눠 가졌는데, 어제 강태오가 &#x27;오늘 라이브에서 매니저 단독 비리로 폭로하고 나는 살겠다&#x27;고 통보했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">정전 도중 강태오의 스마트폰 비밀번호를 풀고 뒷광고 리베이트 계약서 사진을 삭제했다! (내 지문과 삭제 로그가 폰에 남아 있다.)</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>22:05 스튜디오 테이블 착석 (강태오 바로 옆자리)</li><li>22:10 정전 발생! 어둠을 틈타 강태오 앞의 스마트폰(비번은 평소 알아둠)을 집어 들어 뒷광고 계약서 사진 3장을 급하게 삭제했다!</li><li>22:11 폰을 내려놓기 직전, 메모장 앱에 &#x27;ㅈㅅㅇㄴ&#x27;이라고 적혀 있는 걸 얼핏 봤다.</li><li>22:12 바로 옆자리 최도현 쪽에서 음료 캔이 부딪히는 &#x27;딸깍&#x27; 소리를 들었다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>정전 직후 불이 켜졌을 때, 내 앞자리에 놓여 있던 음료 캔이 아까와 미세하게 위치가 바뀌어 있었다.</li><li>강태오가 쓰러지기 직전 에피펜을 찌를 때, 평소보다 유난히 &#x27;어? 왜 이렇게 안 들어가지...&#x27; 하며 당황하는 표정을 봤다.</li><li>강태오가 오늘 유하린에게 &#x27;미안하다, 방송 끝나고 진짜 원본 범인 같이 고소하자&#x27;고 귓속말하는 걸 들었다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>폰을 만진 사실 때문에 범인으로 몰리지 않도록 조심하면서, 캔 소리와 다잉 메시지 &#x27;ㅈㅅㅇㄴ&#x27;의 진짜 의미를 풀어내라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>2라운드에서 폰 포렌식이 터지기 전까지는 시치미를 떼다가, 들키면 &#x27;리베이트 사진만 지웠지 텀블러엔 손도 안 댔다!&#x27;고 강하게 주장하세요.</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game1-char-2" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 01 개인 배포 시트</span>
+                <span class="badge cyan">협찬사 팀장 · 34세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 최도현</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game1-char-2')">🖨️ 최도현 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "안녕하세요, 메인 스폰서 바이오헬스 최도현 팀장입니다. 오늘 신제품 협찬 방송 때문에 참석했습니다. 저는 크루 내부 사정은 전혀 모릅니다."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>태오TV에 1억 원을 협찬한 건강식품 회사 팀장. 사실 신제품 에너지 드링크에 &#x27;미표기 땅콩 오일&#x27;이 섞이는 치명적 불량이 터졌는데, 강태오가 이걸 알아채고 오늘 방송에서 폭로하겠다고 협박했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">정전 때 테이블 위 캔을 &#x27;땅콩 성분 불량 캔&#x27;으로 바꿔치기했다! (본인은 강태오가 내 캔 때문에 알레르기로 죽은 줄 알고 엄청나게 떨고 있다!)</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>22:06 스튜디오 도착. 가방에 문제의 &#x27;땅콩 성분 불량 샘플 캔&#x27;을 숨겨 왔다.</li><li>22:09 화장실 가는 길에 박지민이 스튜디오 복도 &#x27;전기 차단기함&#x27; 근처에서 서성이다 들어오는 걸 목격했다!</li><li>22:10 정전이 되자마자 강태오에게 겁만 줘서 방송을 취소시키려고, 테이블 위 강태오의 음료 캔을 내가 가져온 &#x27;땅콩 불량 캔&#x27;으로 몰래 바꿔치기했다! (★핵심 착각: 어둠 속에서 서윤아 앞 캔과 헷갈려 바꿔치기에 실패했는데, 본인은 성공해서 강태오가 자기 때문에 죽은 줄 알고 패닉 상태!!)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>22:09 정전 1분 전, 박지민이 복도 전기 차단기함 앞에서 급하게 나오는 것을 똑똑히 봤다!</li><li>내 캔에는 땅콩 오일이 액체로 섞여 있지, 가루 형태가 아니다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>내가 진짜 죽인 줄 알고 패닉하지만, 1라운드~2라운드 증거(액체 땅콩 0% &amp; 불량 캔은 서윤아 자리에 있었음)를 확인하는 순간 &#x27;어? 나 때문에 죽은 게 아니네?!&#x27; 하고 깨달아야 한다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>초반 1라운드에는 진짜 자기가 범인인 것처럼 식은땀 흘리며 어버버하다가, 증거 A-4와 B-3를 보고 안도의 한숨을 쉬며 박지민의 차단기 목격을 폭로하면 유튜브 레전드 각입니다!</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game1-char-3" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 01 개인 배포 시트</span>
+                <span class="badge cyan">게스트 크리에이터 · 24세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 유하린</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game1-char-3')">🖨️ 유하린 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "안녕하세요, 오늘 합방 게스트로 초대받은 유하린입니다. 저는 태오 오빠랑 친하지도 않고 오늘 처음 스튜디오에 왔는데 너무 무서워요..."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>구독자 50만 라이징 크리에이터. 최근 온라인에 퍼진 내 딥페이크 합성 영상의 원본을 강태오가 가지고 있다며 합방 출연을 강요했다고 믿어 강태오를 극도로 증오했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">① 나는 당뇨병 환자이며, 가방에 있던 예비 인슐린 펜 1개가 오늘 밤 감쪽같이 사라졌다! ② 사실 강태오가 내 딥페이크로 협박한다고 생각해 속으로 엄청 미워했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>22:05 대기실 도착. 나는 비밀리에 &#x27;제1형 당뇨병&#x27;을 앓고 있어 가방 안쪽 파우치에 항상 예비 인슐린 펜 2개를 넣고 다닌다. (이미지 때문에 대외비)</li><li>22:07 대기실에서 박지민을 마주쳤다. 박지민이 &#x27;무겁죠? 제가 들어드릴게요&#x27;라며 내 가방을 2분간 들고 대기실에 먼저 들어가 있었다.</li><li>22:10~22:13 정전 때는 무서워서 테이블 밑에 웅크리고 있었다.</li><li>22:15 아까 놀라서 가방을 확인해 보니 예비 인슐린 펜 2개 중 1개가 사라져 있었다!! (너무 무서워서 아직 아무에게도 말 못 함)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>합방 사전 미팅 때 내가 당뇨병이라 식사 시간을 맞춰야 한다고 유일하게 털어놓았던 사람이 바로 박지민이다!</li><li>22:07 대기실에서 내 가방에 혼자 접근할 수 있었던 유일한 사람도 박지민이다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>3라운드에서 내 인슐린이 살해 도구로 밝혀지며 최악의 위기에 몰린다! 22:07 박지민이 내 가방을 들어줬다는 사실과 당뇨 비밀을 알고 있던 유일한 인물임을 논리적으로 증명해 역전하라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>당뇨병과 인슐린 분실 사실을 숨기려다 3라운드에 딱 걸렸을 때, 당황하지 말고 &#x27;박지민 오빠! 아까 내 가방 들어줬잖아요!&#x27; 하고 반격하는 장면이 하이라이트입니다.</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game1-char-4" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 01 개인 배포 시트</span>
+                <span class="badge cyan">공동창업자 · 10년 지기 베프 · 31세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 박지민</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game1-char-4')">🖨️ 박지민 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "태오랑 10년 지기이자 공동창업자 박지민입니다. 솔직히 지금 너무 손이 떨려서 말을 못 잇겠어요... 도대체 누가 우리 태오를 이렇게 만든 건지 꼭 잡아주세요."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>겉으로는 가장 순하고 충직한 10년 지기 베프이자 지분 20% 보유자. 그러나 진짜 정체는 강태오의 뒷광고와 인성을 폭로해 수억 원을 벌어들인 익명 사이버 렉카 〈진실의 눈〉 운영자다! 오늘 강태오가 IP 추적으로 내 정체를 알아채고 라이브에서 경찰에 넘기려 하자 살해를 결심했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">나는 진짜 범인이자 사이버 렉카 〈진실의 눈〉 운영자다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>22:07 대기실에서 유하린의 가방을 대신 들어주며 몰래 예비 인슐린 펜 1개를 훔쳤다. (사전 미팅 때 유하린이 당뇨병인 걸 미리 알아둠)</li><li>22:09 강태오가 화장실에 간 사이 강태오 외투 속 에피펜 약물을 훔친 인슐린으로 바꿔치기하고, 복도 전기 차단기함에 3분 타이머 릴레이를 부착했다.</li><li>22:10 정전 시작! 어둠 속에서 강태오 텀블러의 &#x27;빨대 끝 바깥쪽&#x27;에만 몰래 준비한 땅콩 가루를 살짝 발랐다. (알레르기 발작 → 스스로 에피펜(인슐린)을 찌르게 유도!)</li><li>22:14 계획대로 강태오는 에피펜을 찌르고 급성 저혈당 쇼크로 사망했다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>한시우가 강태오에게 3억 원 문제로 앙심이 깊다는 걸 안다.</li><li>서윤아가 뒷광고 리베이트 문제로 강태오와 어제 크게 싸웠다는 걸 안다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>끝까지 슬퍼하는 베프 연기를 유지하며, 1R에는 한시우/최도현, 2R에는 서윤아, 3R에는 인슐린 주인인 유하린에게 모든 혐의를 뒤집어씌우고 투표에서 살아남아라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>절대 먼저 &#x27;인슐린&#x27;이나 &#x27;에피펜&#x27; 얘기를 꺼내지 마세요. 3라운드에 유하린 인슐린이 터지면 &#x27;하린아, 아까 가방에서 뭐 꺼내는 소리 났다며?! 네가 딥페이크 때문에 죽인 거 아니야?!&#x27;라고 몰아가는 게 필승 전략입니다.</p>
+            </div>
+          </div>
+          
+            <div class="culprit-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <strong style="color:#fb7185; font-size:15px;">🔪 [당신은 진짜 범인입니다! — 절대 비밀 지령서]</strong>
+                <span class="badge red">타인 열람 절대 금지</span>
+              </div>
+              <ul class="clean">
+                <li><strong>완전범죄 경위:</strong> 22:07 유하린 가방에서 인슐린 절도 → 22:09 에피펜 내용물을 인슐린으로 교체 + 차단기 3분 타이머 설치 → 22:10 정전 중 텀블러 &#x27;빨대 끝&#x27;에만 땅콩 가루 도포 → 피해자 스스로 인슐린 주사 사망.</li>
+                <li><strong>절대 금기어 / 방어 전략:</strong> ① &#x27;진실의 눈&#x27;과 공용 클라우드 얘기를 먼저 꺼내지 말 것. ② 22:09 차단기 앞 목격이 나오면 &#x27;화장실 갔다 온 것뿐&#x27;이라고 태연하게 넘길 것.</li>
+                <li><strong>1회용 방해 스킬 (2라운드):</strong> 2라운드 봉투 B 개봉 직전 PD에게 사인을 보내 [가짜 찌라시 카드: &#x27;유하린이 어젯밤 약국에서 땅콩 알레르기 유발 성분을 검색한 캡처&#x27;]를 몰래 섞어 넣을 수 있습니다!</li>
+              </ul>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- Sub 3: Clues & Special Printables -->
+    <div id="game1-clues" class="subtab-panel">
+      
+        <div class="section" id="game1-env-A">
+          <div class="section-title">
+            <h2>📁 봉투 A · 1라운드 기초 감식 (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game1-env-A')">🖨️ A 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>증거 A-1 · 간이 독물 검사서</h4><p>피해자 텀블러 속 에너지 드링크에서 고용량 수면제(졸피뎀)가 검출됐다. 단, 성인이 이 양만으로 30초 만에 사망할 수는 없다.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>증거 A-2 · 현장 응급 처치 기록</h4><p>피해자는 텀블러를 마신 직후 심한 알레르기 발작(호흡곤란·발진)을 일으켰고, 스스로 주머니에서 에피펜(자가주사기)을 꺼내 허벅지에 찌른 뒤 30초 만에 심정지가 왔다.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>증거 A-3 · 스튜디오 차단기 확인서</h4><p>22:10 정전은 우연이 아니었다. 복도 차단기함에 무선 타이머 릴레이가 설치되어 있었으며, 22:09경 작동 예약되어 3분 뒤 자동 복구되었다.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>증거 A-4 · 테이블 음료 캔 2개 감식</h4><p>테이블 위 개봉된 캔 2개 중 &#x27;미표기 땅콩 오일 불량 샘플 캔&#x27;은 서윤아 쪽에 놓여 있었고, 강태오 텀블러에 부어진 캔은 일반 정상 제품이었다.</p></div></div>
+        </div>
+        
+        <div class="section" id="game1-env-B">
+          <div class="section-title">
+            <h2>📁 봉투 B · 2라운드 비밀 폭로 (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game1-env-B')">🖨️ B 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>증거 B-1 · 피해자 스마트폰 포렌식</h4><p>22:11 정전 중 누군가 비밀번호를 해제하고 &#x27;뒷광고 리베이트 계약서&#x27; 사진 3장을 삭제했다. 삭제 직전 메모장 화면에 남은 마지막 초성은 [ ㅈㅅㅇㄴ ]이었다.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>증거 B-2 · 사이버 렉카 〈진실의 눈〉 DM</h4><p>사망 1시간 전 강태오 → 〈진실의 눈〉: &#x27;네 IP랑 딥페이크 음성 합성 로그 다 확보했다. 오늘 10시 라이브에서 실명 까고 경찰에 넘긴다.&#x27;</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>증거 B-3 · 텀블러 빨대 정밀 감식</h4><p>놀라운 결과: 텀블러 내부 액체에서는 땅콩 성분이 0%였다! 땅콩 분말은 오직 &#x27;빨대 입구 바깥쪽&#x27;과 피해자 입술에서만 검출되었다.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>증거 B-4 · 피해자 지갑 메모</h4><p>&#x27;유하린 딥페이크 원본을 나한테 익명으로 보내 협박을 유도한 놈이 〈진실의 눈〉이었다. 오늘 하린이한테 오해 풀고 같이 고소해야지.&#x27; (→ 유하린의 원한이 오해였음이 밝혀짐)</p></div></div>
+        </div>
+        
+        <div class="section" id="game1-env-C">
+          <div class="section-title">
+            <h2>📁 봉투 C · 3라운드 대반전! (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game1-env-C')">🖨️ C 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>증거 C-1 · [긴급] 최종 부검 소견 (대반전!)</h4><p>피해자의 진짜 사인은 알레르기도 수면제도 아니다! 직접 사인은 &#x27;초고용량 인슐린 주입에 의한 급성 저혈당 쇼크&#x27;. 피해자가 스스로 찌른 에피펜 내부 약물이 인슐린으로 교체되어 있었다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>증거 C-2 · 인슐린 처방 번호 조회</h4><p>에피펜에서 검출된 인슐린의 제조·처방 번호를 조회한 결과, 출연자 &#x27;유하린&#x27;의 개인 처방 인슐린과 100% 일치한다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>증거 C-3 · 대기실 복도 CCTV 로그</h4><p>22:07 박지민이 유하린의 가방을 대신 들고 대기실에 2분간 단독 체류 / 22:08 한시우 스튜디오 테이블 단독 접근 / 22:09 박지민이 피해자 외투(에피펜 보관)를 들고 복도 차단기 앞 통과.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>증거 C-4 · 〈진실의 눈〉 영상 메타데이터</h4><p>〈진실의 눈〉 폭로 영상 원본 프로젝트에서 &#x27;태오TV 창립자 전용 공용 클라우드(접근 권한: 강태오, 박지민 단 2명)&#x27;의 전용 효과음 소스 경로가 발견되었다!</p></div></div>
+        </div>
+        
+      
+    <div class="section" id="game1-env-fake">
+      <div class="section-title">
+        <h2>😈 범인 전용 1회용 방해 카드 (2라운드 투입용)</h2>
+        <button class="btn sm no-print" onclick="printElement('game1-env-fake')">🖨️ 방해 카드 인쇄</button>
+      </div>
+      <div class="cut-card fake"><span class="env-tag" style="color:#fb7185;">✂️ 범인 사인 시 2R에 몰래 투입</span><h4>범인 방해 카드(가짜 찌라시) · 익명 제보 캡처</h4><p>※범인이 2라운드 방해권 사용 시 투입!※ &#x27;스튜디오 쓰레기통에서 유하린의 이름표가 붙은 정체불명의 주사기 뚜껑이 발견되었다는 제보가 들어왔습니다. (진위 미확인)&#x27;</p></div>
+    </div>
+    
+      
+        <div class="section" id="sp-print-phone">
+          <div class="section-title">
+            <h2>📱 게임 1 테이블 출력 소품: 피해자 스마트폰 화면 (A5 크기로 잘라 사용)</h2>
+            <button class="btn sm no-print" onclick="printElement('sp-print-phone')">🖨️ 이 소품만 인쇄</button>
+          </div>
+          <div class="phone-mock">22:11  |  배터리 42%  |  잠금 해제됨<br>────────────────────────<br>[최근 삭제된 항목] 리베이트_계약서_01~03.jpg (방금 전)<br>────────────────────────<br>[메모장 - 오늘 라이브 폭로 대본]<br>여러분, 저를 괴롭힌 배후는 바로...<br>ㅈㅅㅇㄴ</div>
+        </div>
+        
+    </div>
+
+    <!-- Sub 4: GM / External Detective Script -->
+    <div id="game1-script" class="subtab-panel">
+      <div class="section" id="game1-gm-print">
+        <div class="section-title">
+          <h2>🎙️ 외부 탐정(PD / TTS) 그대로 읽는 진행 풀 대본</h2>
+          <button class="btn sm no-print" onclick="printElement('game1-gm-print')">🖨️ 진행 대본 인쇄</button>
+        </div>
+        <p style="margin-top:0; font-size:13.5px; color:var(--text-muted);">카메라 뒤 PD가 직접 읽거나, 아래 텍스트를 복사해 <strong>클로바더빙 / 타입캐스트 / ElevenLabs</strong>에 넣어 MP3로 틀면 무인(0 PD) 촬영도 완벽하게 진행됩니다.</p>
+        <div class="script-step"><h4>🎙️ 오프닝 브리핑 (TTS / PD 낭독)</h4><p>삐빅— AI 수사 보조 시스템 K-MIND 가동합니다. 22시 14분, 300만 유튜버 강태오 씨가 생방송 정전 직후 테이블 위 텀블러를 마시고 사망했습니다. 현장에 있던 5명 전원이 용의자입니다. 지금부터 1분씩 자기소개와 정전 당시 알리바이를 진술하십시오.</p></div><div class="script-step"><h4>🎙️ 1라운드 시작 (봉투 A 개봉 지시)</h4><p>1차 현장 감식 결과가 도착했습니다. 테이블 중앙의 [봉투 A]를 개봉해 4장의 증거를 소리 내어 읽고, 15분간 수사를 진행하십시오. 텀블러와 캔 소품도 직접 확인 가능합니다.</p></div><div class="script-step"><h4>🎙️ 2라운드 시작 (봉투 B 개봉 + 밀담 안내)</h4><p>디지털 포렌식과 정밀 감식이 완료되었습니다. [봉투 B]를 개봉하십시오. (범인이 방해권을 썼다면 가짜 카드 1장 혼입) 10분 토론 후, 3분간 1:1 밀담 시간을 드리겠습니다.</p></div><div class="script-step"><h4>🎙️ 3라운드 대반전 (봉투 C 개봉 지시)</h4><p>경고! 경고! 최종 부검 결과가 기존 추리를 완전히 뒤집었습니다. 지금 즉시 [봉투 C]를 개봉하십시오! 남은 시간은 7분, 이후 30초씩 최후 변론을 진행합니다.</p></div><div class="script-step"><h4>🎙️ 최종 투표 &amp; 진상 공개</h4><p>수사를 종료합니다. 하나, 둘, 셋에 맞춰 범인 지목 카드를 동시에 공개하십시오! ... (개표 후) ... 진짜 범인은 공동창업자 박지민입니다! 박지민은 익명 렉카 &#x27;진실의 눈&#x27; 운영자였고, 유하린의 인슐린을 훔쳐 에피펜을 바꿔치기한 뒤 빨대 끝에만 땅콩 가루를 발라 피해자 스스로 인슐린을 찌르게 만들었습니다. 다잉 메시지 ㅈㅅㅇㄴ은 바로 &#x27;진실의 눈&#x27;이었습니다!</p></div>
+      </div>
+    </div>
+
+    <!-- Sub 5: Truth -->
+    <div id="game1-truth" class="subtab-panel">
+      <div class="spoiler-wrap">
+        <div class="spoiler-head">
+          <div>
+            <strong style="color:#fb7185; font-size:16px;">🔒 [스포일러 주의] 게임 01 사건 진상 &amp; 범인 완전 해부</strong>
+            <div style="font-size:12.5px; color:var(--text-muted);">플레이어로 참여할 분은 누르지 마세요! PD·기획자만 확인하세요.</div>
+          </div>
+          <button class="btn primary" onclick="toggleSpoiler('sp-game1', this)">진상 공개하기</button>
+        </div>
+        <div id="sp-game1" class="spoiler-body">
+          <p style="margin-top:0; font-size:15px;"><strong>🎯 진짜 범인: 박지민 (공동창업자 · 10년 지기 베프)</strong></p>
+          <ul class="clean">
+            <li><strong>완전범죄 트릭 전말:</strong> 22:07 유하린 가방에서 예비 인슐린 절도 → 22:09 강태오 외투 속 에피펜을 인슐린으로 교체 + 차단기 3분 타이머 설치 → 22:10 정전 때 텀블러 빨대 끝에만 땅콩 가루 도포 → 강태오가 알레르기 발작으로 스스로 에피펜(인슐린)을 찔러 급성 저혈당 쇼크사.</li>
+            <li><strong>왜 끝까지 헷갈리는가 (혼선 설계):</strong> 1R 한시우(수면제 투여) &amp; 최도현(자기가 땅콩 캔 바꿔 죽인 줄 알고 패닉!) → 2R 서윤아(폰 지문·사진 삭제) → 3R 유하린(자기 인슐린이 흉기!) 순으로 4명 전원이 차례대로 1순위 용의자가 됩니다!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section id="tab-game2" class="tab-panel">
+    
+    <div class="game-banner g2">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div class="badge-row">
+            <span class="badge red">GAME 02</span>
+            <span class="badge amber">연애 리얼리티 · 로맨스 스캠 · 도파민 막장 스릴러</span>
+            <span class="badge cyan">외부 탐정: 익명 라이브 제보함 (아크릴 박스 + PD 제보 카드)</span>
+          </div>
+          <h2>50억의 유산과 5명의 약혼자</h2>
+        </div>
+        <a class="btn sm no-print" href="kits/02-게임2-5명의약혼자-풀키트.html" target="_blank">📄 게임 02 전체 출력 키트 열기 ↗</a>
+      </div>
+      <div class="hook">"연애 리얼리티 최종 선택의 밤, 50억 자산가 최서진이 와인을 마시고 즉사했다. 그런데 테이블에 앉은 5명 전원이 주머니에서 똑같은 반지를 꺼내며 외쳤다 — &#x27;어? 너도 나랑 약혼했어?!&#x27;"</div>
+      <div style="font-size:13.5px; color:var(--text-muted);">초호화 비공개 연애 예능 〈마지막 프로포즈〉 최종회 밤. 자칭 50억 자산가 주인공 최서진(34)이 출연자 5명과 라운지 테이블에서 축배를 들던 중, 자신의 와인잔을 원샷하자마자 청산가리 중독으로 즉사했다. 와인은 5명이 모두 보는 앞에서 한 병에서 따라졌는데, 도대체 누가 최서진의 잔에만 독을 탄 것일까?</div>
+    </div>
+
+    <div class="subtabs no-print">
+      <button class="subtab-btn active" onclick="switchSubtab('game2', 'info', this)">📌 개요 · 테이블 소품</button>
+      <button class="subtab-btn" onclick="switchSubtab('game2', 'chars', this)">👤 5인 개인 캐릭터 시트 (전체)</button>
+      <button class="subtab-btn" onclick="switchSubtab('game2', 'clues', this)">🃏 봉투 A·B·C 증거 카드 &amp; 출력 소품</button>
+      <button class="subtab-btn" onclick="switchSubtab('game2', 'script', this)">🎙️ 외부 탐정(PD/TTS) 풀 대본</button>
+      <button class="subtab-btn" onclick="switchSubtab('game2', 'truth', this)">🔒 진상 &amp; 범인 해부 (스포일러)</button>
+    </div>
+
+    <!-- Sub 1: Info & Props -->
+    <div id="game2-info" class="subtab-panel active">
+      <div class="grid-2">
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><h2>📦 테이블 소품 준비 리스트</h2></div>
+          <ul class="clean"><li>똑같은 디자인의 다이소 커플링 5개 (안쪽 각인 &#x27;S♥Only1&#x27; 메모 — 게임 시작 5분 만에 5명 동시 공개!)</li><li>와인잔 5개 + 포도주스 + 디캔터 1개</li><li>파란색 빈 캡슐 2알 (투명 지퍼백 밀봉 — 하나는 은색 테이프 띠 부착, 하나는 민무늬!)</li><li>출력용 손글씨 러브레터 4통 (아래 출력본 그대로 인쇄 — 4통 다 끝에 &#x27;~♡&#x27; 문체 버릇!)</li><li>보라색 잉크(보라 형광펜/사인펜)가 번진 티슈 1장 (3라운드 공개)</li><li>테이블 중앙 투명 아크릴 박스(&#x27;익명 제보함&#x27;) + 봉투 1·2·3 제보 카드</li></ul>
+        </div>
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><h2>🎯 추천 출연진 &amp; 분량 가이드</h2></div>
+          <ul class="clean">
+            <li><strong>추천 조합:</strong> 예능감 + 웃음폭발 (티키타카 좋은 5인·혼성 강력 추천)</li>
+            <li><strong>플레이 / 편집 분량:</strong> 55분 (편집본 25~32분)</li>
+            <li><strong>외부 탐정 운영:</strong> 익명 라이브 제보함 (아크릴 박스 + PD 제보 카드)</li>
+            <li><strong>진행 팁:</strong> 오프닝 전 5인 캐릭터 시트를 각자 인쇄해 클리어 파일에 넣어 나눠주고, [봉투 A·B·C]에 아래 절취 카드를 넣어 테이블 정중앙에 쌓아두면 세팅 끝!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 2: 5 Character Sheets -->
+    <div id="game2-chars" class="subtab-panel">
+      <div class="callout amber no-print">
+        <strong>⚠️ 스포일러 주의!</strong> 플레이어로 참여할 분은 <strong>본인이 뽑은 번호 1명만</strong> 클릭해서 읽거나 인쇄하세요! (버튼 옆 <code>1장 인쇄</code>를 누르면 해당 캐릭터 시트만 깔끔하게 1장으로 인쇄됩니다.)
+      </div>
+      <div class="sheet-selector no-print"><button class="sheet-btn active" onclick="switchChar('game2', 0, this)">👤 1. 김도윤 (스타트업 대표)</button><button class="sheet-btn " onclick="switchChar('game2', 1, this)">👤 2. 이채원 (뷰티 인플루언서)</button><button class="sheet-btn " onclick="switchChar('game2', 2, this)">👤 3. 정하늘 (전직 바텐더)</button><button class="sheet-btn " onclick="switchChar('game2', 3, this)">👤 4. 오민재 (성형외과 의사)</button><button class="sheet-btn " onclick="switchChar('game2', 4, this)">👤 5. 한소율 (프리랜서 작가)</button></div>
+      
+        <div id="game2-char-0" class="char-sheet active">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 02 개인 배포 시트</span>
+                <span class="badge cyan">스타트업 대표 · 33세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 김도윤</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game2-char-0')">🖨️ 김도윤 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "스타트업 대표 김도윤입니다. 솔직히 말씀드리면 저, 서진 씨랑 방송 끝나고 결혼하기로 약속하고 커플링까지 맞췄습니다. (반지를 꺼내 보인다!)"
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>최서진이 내 회사에 3억을 투자하고 결혼하자고 해서 믿었는데, 어젯밤 흥신소 조회 결과 최서진은 50억 자산가가 아니라 &#x27;빚 10억짜리 로맨스 스캠 사기꾼&#x27;이었다! 이미 계약금 5천만 원을 뜯겼다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">21:40에 최서진과 방에서 멱살을 잡고 &#x27;돈 안 돌려주면 죽여버리겠다&#x27;고 협박했다! (폭행·협박이 들키면 1순위 용의자!)</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>21:40 최서진 방에 찾아가 사기꾼 정체를 따지며 멱살을 잡고 협박했다. 이때 실수로 최서진의 파우치가 바닥에 떨어져 내용물이 쏟아졌다.</li><li>21:43 쏟아진 물건 중 &#x27;파란색 캡슐&#x27;이 들어있는 약통을 보고 얼른 주워 넣고 방을 나왔다.</li><li>22:00 라운지 테이블에서 축배를 들었고, 내 눈앞에서 최서진이 쓰러졌다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>21:43 방을 나올 때 최서진의 파우치는 방 테이블 위에 그대로 열려 있었다.</li><li>최서진에게 받은 달달한 러브레터를 갖고 있다. (끝에 &#x27;~♡&#x27;가 붙어 있음)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>멱살 잡은 사실이 들키더라도 나는 와인에 손도 안 댔음을 밝히고, 파란 캡슐의 출처와 진짜 범인을 찾아라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>오프닝 때 호기롭게 약혼반지를 꺼냈다가 다른 4명도 똑같은 반지를 꺼낼 때 진심으로 분노하는 리액션이 유튜브 핵심 웃음 포인트입니다!</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game2-char-1" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 02 개인 배포 시트</span>
+                <span class="badge cyan">뷰티 인플루언서 · 28세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 이채원</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game2-char-1')">🖨️ 이채원 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "뷰티 인플루언서 이채원이에요. 잠깐만요, 도윤 오빠 손에 낀 거... &#x27;S♥Only1&#x27;?! 미쳤어, 나한테만 준 반지라고 했는데?!"
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>사실 이채원은 프로그램 시작 전 최서진에게 &#x27;다른 출연자들 앞에서 내가 진짜 50억 자산가라고 바람만 잡아주면 3천만 원 주겠다&#x27;는 제안을 받고 협력했다. 그런데 오늘 아침 확인해보니 최서진이 내 명의로 몰래 2억 대출을 받아갔다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">초반에 최서진이 진짜 50억 부자라고 바람을 잡아주는 &#x27;사기 방조 계약&#x27;을 했었다! (이게 들키면 나도 공범으로 몰릴까 봐 숨기는 중)</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>21:30 내 명의 2억 대출 문자를 받고 분노해 최서진에게 따지려 했으나 만나지 못했다.</li><li>21:50 최서진 방 앞 복도를 지나가다, 최서진이 화장실 간 사이 &#x27;한소율&#x27;이 최서진 방에서 급하게 나오는 것을 똑똑히 목격했다!</li><li>22:00 라운지 테이블 착석. 건배 후 사건 발생.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>21:50 한소율이 최서진의 방에서 급하게 나오는 걸 유일하게 목격했다!</li><li>나도 최서진에게 러브레터를 받았다. (끝에 &#x27;~♡&#x27; 버릇)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>사기 방조 비밀을 적당히 방어하면서, 21:50 한소율이 방에서 나왔다는 결정적 목격담을 타이밍 좋게 터뜨려라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>반지 폭로 타임에 제일 격하게 화내며 예능 텐션을 끌어올려 주세요!</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game2-char-2" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 02 개인 배포 시트</span>
+                <span class="badge cyan">전직 바텐더 · 30세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 정하늘</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game2-char-2')">🖨️ 정하늘 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "바텐더 정하늘입니다. 오늘 마지막 밤이라 제가 직접 와인 디캔팅해서 5잔을 따랐습니다. 저도 서진 씨한테 반지랑 손편지 10통 넘게 받았는데요... 다 사기였네요."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>사실 2년 전 최서진의 투자 사기 때문에 부모님 식당이 망하고 가정이 파탄 났다! 복수하기 위해 신분을 숨기고 프로그램에 위장 지원했다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">① 2년 전 최서진 사기 피해자 가족으로 복수하러 위장 출연했다! ② 최서진의 와인잔에 설사약 가루를 발랐다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>21:55 라운지 테이블에서 와인을 미리 준비하며, 최서진을 생방송(최종 선택) 중에 배탈로 망신 주려고 최서진의 잔 안쪽에만 &#x27;강력 설사약 가루&#x27;를 살짝 발라두었다!</li><li>22:00 5명이 보는 앞에서 와인을 따라 건배했다.</li><li>22:01 최서진이 와인을 마시기 10초 전, 테이블 아래에서 자기 주머니에 손을 넣고 뭔가 작은 걸 꺼내 잔에 톡 털어 넣는 손짓을 힐끗 봤다!</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>나는 절대 청산가리를 넣지 않았다! 넣은 건 오직 약국 설사약뿐!</li><li>건배 10초 전 최서진이 스스로 자기 잔에 뭔가를 타는 걸 봤다!</li><li>나도 최서진에게 러브레터를 받았다. (끝에 &#x27;~♡&#x27; 버릇)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>1라운드에서 복수 동기+설사약 때문에 최악의 1순위 용의자로 몰린다! &#x27;최서진이 스스로 잔에 뭔가를 넣었다&#x27;는 목격담으로 2~3라운드 대역전을 만들어라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>초반에 4명한테 집중 포화당할 때 억울해하면서 &#x27;나 설사약만 넣었다고! 쟤가 자기 손으로 뭐 타 먹는 걸 봤다니까!&#x27;라고 외치면 꿀잼입니다.</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game2-char-3" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 02 개인 배포 시트</span>
+                <span class="badge cyan">성형외과 의사 · 35세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 오민재</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game2-char-3')">🖨️ 오민재 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "성형외과 의사 오민재입니다. 다들 똑같은 반지라니 충격이네요... 저는 의학적 지식이 있다고 의심받겠지만 오늘 와인 근처에도 안 갔습니다."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>과거 최서진에게 불법 향정신성 약물을 빼돌려준 약점이 잡혀 협박당하고 있었다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">최서진의 위장 사망(가사 상태)을 돕기 위해 &#x27;은색 띠 파란 캡슐&#x27;을 직접 만들어 줬다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>어젯밤 23:00 최서진이 &#x27;빚쟁이들 따돌리고 해외로 도망가게 10분간 심박수가 멈춘 것처럼 보이는 가사 상태(위장 사망) 약을 만들어 달라&#x27;고 협박했다.</li><li>오늘 20:00 어쩔 수 없이 안전한 마취 성분으로 &#x27;은색 띠가 둘러진 파란 캡슐 1알&#x27;을 만들어 최서진에게 건네주었다. (건배 때 스스로 먹고 쓰러지면 내가 사망 선고 후 구급차로 빼돌리기로 합의)</li><li>22:01 그런데 최서진이 진짜로 죽어버렸다!! (지금 &#x27;설마 내가 약 용량을 잘못 계산해서 죽었나?!&#x27; 하고 속으로 엄청나게 당황 중!)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>내가 만든 가사 상태 캡슐에는 100% 확실히 &#x27;은색 띠&#x27;가 둘러져 있었고, 절대 청산가리 성분이 들어있지 않다!</li><li>나도 최서진에게 러브레터를 받았다. (끝에 &#x27;~♡&#x27; 버릇)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>2라운드에서 카톡이 털리며 1순위 범인으로 몰린다! &#x27;내가 준 건 은색 띠 캡슐이었고, 피해자가 먹은 건 민무늬 파란 캡슐이다! 누군가 바꿔치기했다!&#x27;를 증명해 누명을 벗어라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>2라운드에 카톡 공개되면 엄청 당황하다가, &#x27;은색 띠 캡슐이 쓰레기통에서 나왔다&#x27;는 단서를 보자마자 눈이 번쩍 뜨이며 반격하세요!</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game2-char-4" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 02 개인 배포 시트</span>
+                <span class="badge cyan">프리랜서 작가 · 29세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 한소율</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game2-char-4')">🖨️ 한소율 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "프리랜서 작가 한소율입니다. 어... 다들 반지랑 러브레터까지 받으셨어요? 저만 반지만 받고 편지는 한 통도 못 받았는데... 너무 서운하네요."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>가장 조용하고 순애보 같은 피해자 코스프레 중이지만, 진짜 정체는 1년 전 최서진에게 전 재산 2억을 뺏긴 1호 피해자이자, 돈을 돌려받기 위해 최서진의 로맨스 스캠 &#x27;러브레터 대필 작가&#x27;로 일해온 인물! 이번 연애 예능에 사기 피해자 5명을 한자리에 모은 기획안 자체를 본인이 역제안했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">나는 진짜 범인이자 4명이 받은 러브레터를 대필한 작가다! (평소 &#x27;미드나잇 퍼플&#x27; 보라색 만년필과 문장 끝 &#x27;~♡&#x27; 버릇이 있다!)</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>어젯밤 23:10 최서진과 오민재 의사가 &#x27;파란 가사 캡슐로 죽은 척하고 도망치자&#x27;고 통화하는 걸 우연히 엿들었다!</li><li>21:50 김도윤이 싸우고 나간 뒤 최서진이 화장실에 간 틈을 타 방에 몰래 들어갔다. 테이블 위 열려 있던 파우치에서 오민재의 &#x27;은색 띠 파란 캡슐&#x27;을 빼서 티슈에 싸서 쓰레기통에 버리고, 똑같이 생긴 &#x27;민무늬 파란 청산가리 캡슐&#x27;로 바꿔치기했다! (이때 내 주머니의 보라색 만년필 잉크가 손에 묻어 티슈와 파우치에 살짝 묻고 말았다!)</li><li>22:01 내 손 하나 안 대고, 최서진이 자기 손으로 독약 캡슐을 와인에 타서 원샷하고 사망했다!</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>정하늘이 최서진에게 깊은 원한이 있고 오늘 와인을 직접 따랐다는 걸 안다.</li><li>오민재 의사가 어젯밤 최서진에게 파란 캡슐을 만들어 줬다는 걸 엿들어 알고 있다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>1라운드에는 바텐더 정하늘, 2라운드에는 의사 오민재에게 모든 죄를 떠넘기고, 내가 방에 들어간 사실과 러브레터 대필 정체를 끝까지 숨겨 승리하라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>유일하게 편지를 못 받은 가련한 척을 유지하세요! 3라운드에 보라색 잉크와 &#x27;~♡&#x27; 필적이 터지면 &#x27;최서진이 내 팬이라서 내 문체를 따라 쓴 거 아니에요?!&#x27; 하고 끝까지 뻔뻔하게 버티는 게 포인트!</p>
+            </div>
+          </div>
+          
+            <div class="culprit-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <strong style="color:#fb7185; font-size:15px;">🔪 [당신은 진짜 범인입니다! — 절대 비밀 지령서]</strong>
+                <span class="badge red">타인 열람 절대 금지</span>
+              </div>
+              <ul class="clean">
+                <li><strong>완전범죄 경위:</strong> 21:50 최서진 방 침입 → 파우치 속 오민재의 &#x27;은색 띠 가사 캡슐&#x27;을 빼내 쓰레기통에 버리고, 똑같은 &#x27;민무늬 청산가리 캡슐&#x27;로 교체 → 22:01 피해자 스스로 독을 타서 마심!</li>
+                <li><strong>절대 금기어 / 방어 전략:</strong> ① 보라색 만년필이나 글쓰기 버릇(&#x27;~♡&#x27;)을 절대 먼저 언급하지 말 것. ② 21:50 이채원에게 목격당했다는 말이 나오면 &#x27;편지 왜 나만 안 주냐고 따지러 갔다가 아무도 없어서 그냥 나왔다&#x27;고 둘러댈 것!</li>
+                <li><strong>1회용 방해 스킬 (2라운드):</strong> 2라운드 제보함에 [가짜 제보 카드: &#x27;스태프 제보 — 의사 오민재가 21:55경 라운지 화장실에서 청산가리 병을 씻는 걸 봤습니다&#x27;]를 몰래 투입할 수 있습니다!</li>
+              </ul>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- Sub 3: Clues & Special Printables -->
+    <div id="game2-clues" class="subtab-panel">
+      
+        <div class="section" id="game2-env-A">
+          <div class="section-title">
+            <h2>📁 봉투 A · 1라운드 기초 감식 (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game2-env-A')">🖨️ A 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>제보 1-1 · 와인 성분 감식</h4><p>다른 4명의 잔과 디캔터에는 독이 0%였다. 오직 최서진의 잔에서만 치사량의 청산가리 + 소량의 설사약이 검출되었다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>제보 1-2 · [익명 제보] 바텐더의 정체</h4><p>&#x27;시청자 제보입니다! 바텐더 정하늘, 사실 2년 전 최서진 사기 사건 때문에 부모님 가게가 망한 피해자 가족입니다! 복수하러 들어온 거예요!&#x27;</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>제보 1-3 · 보석상 도매 영수증</h4><p>최서진 옷 주머니에서 발견: [각인 커플링 &#x27;S♥Only1&#x27; 5개 일괄 구매 — 개당 1만 원, 총 5만 원].</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>제보 1-4 · 4통의 러브레터 비교</h4><p>김도윤·이채원·정하늘·오민재 4명이 받은 손편지를 나란히 놓고 비교해 보라! (실제 소품 비교 타임 — 글씨체와 문장 끝 &#x27;~♡&#x27;가 소름 돋게 똑같다!)</p></div></div>
+        </div>
+        
+        <div class="section" id="game2-env-B">
+          <div class="section-title">
+            <h2>📁 봉투 B · 2라운드 비밀 폭로 (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game2-env-B')">🖨️ B 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>제보 2-1 · 피해자 주머니의 빈 캡슐</h4><p>최서진의 재킷 주머니에서 반으로 열려 비어있는 &#x27;민무늬 파란 캡슐 껍질&#x27; 1개가 발견됐고, 내부에서 청산가리 잔류물이 검출됐다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>제보 2-2 · 의사 오민재 카톡 복원</h4><p>어젯밤 최서진 → 오민재: &#x27;약속한 파란 캡슐 준비됐죠? 내일 건배할 때 내가 먹고 쓰러질 테니 당신이 사망 선고 내리고 빼돌려요.&#x27;</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>제보 2-3 · 쓰레기통의 &#x27;은색 띠 캡슐&#x27;</h4><p>최서진 방 쓰레기통 깊숙한 곳에서 티슈에 싸인 채 버려진 &#x27;은색 띠가 있는 멀쩡한 파란 캡슐 1알(성분: 안전한 가사 상태 마취제)&#x27;이 발견되었다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>제보 2-4 · 21:40 방 안 소음 제보</h4><p>&#x27;21:40경 김도윤 씨가 최서진 씨 방에서 큰 소리로 싸우다 물건이 와르르 쏟아지는 소리가 들렸습니다.&#x27;</p></div></div>
+        </div>
+        
+        <div class="section" id="game2-env-C">
+          <div class="section-title">
+            <h2>📁 봉투 C · 3라운드 대반전! (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game2-env-C')">🖨️ C 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>제보 3-1 · 라운지 백업 CCTV (대반전!)</h4><p>22:01 건배 직전, 아무도 최서진의 잔에 독을 넣지 않았다! 최서진이 직접 테이블 아래에서 파란 캡슐을 열어 자기 잔에 털어 넣고 원샷했다! (→ 즉, 방에서 캡슐을 바꿔치기한 자가 진범!)</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>제보 3-2 · 러브레터 필적 &amp; 문체 감정</h4><p>4통의 러브레터는 최서진의 글씨가 아니었다! 특유의 문체와 물결표(&#x27;~♡&#x27;)는 출연자 &#x27;한소율&#x27;이 출간한 에세이 친필 사인과 100% 일치한다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>제보 3-3 · 파우치 &amp; 티슈 보라색 잉크 감식</h4><p>파란 캡슐이 들어있던 파우치 지퍼 안쪽과, 쓰레기통의 은색 띠 캡슐을 감싼 티슈에서 한정판 보라색 만년필 잉크(&#x27;미드나잇 퍼플&#x27;) 얼룩이 검출되었다! (한소율의 애장품!)</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>제보 3-4 · 제작진 기획안 유출</h4><p>〈마지막 프로포즈〉에 사기 피해자 5명을 한자리에 모으자는 기획안을 최서진에게 처음 제안한 인물도 바로 프리랜서 작가 한소율이었다!</p></div></div>
+        </div>
+        
+      
+    <div class="section" id="game2-env-fake">
+      <div class="section-title">
+        <h2>😈 범인 전용 1회용 방해 카드 (2라운드 투입용)</h2>
+        <button class="btn sm no-print" onclick="printElement('game2-env-fake')">🖨️ 방해 카드 인쇄</button>
+      </div>
+      <div class="cut-card fake"><span class="env-tag" style="color:#fb7185;">✂️ 범인 사인 시 2R에 몰래 투입</span><h4>범인 방해 카드(가짜 제보) · 익명 스태프 제보</h4><p>※범인이 2라운드 방해권 사용 시 제보함에 투입!※ &#x27;방금 전 의사 오민재 씨가 화장실 세면대에서 정체불명의 유리 앰플을 급하게 씻어 버리는 걸 봤다는 스태프 제보가 들어왔습니다!&#x27;</p></div>
+    </div>
+    
+      
+        <div class="section" id="sp-print-letters">
+          <div class="section-title">
+            <h2>💌 게임 2 출력 소품: 러브레터 4통 전문 (잘라서 4명에게 각 1통씩 지급 — &#x27;~♡&#x27; 주목!)</h2>
+            <button class="btn sm no-print" onclick="printElement('sp-print-letters')">🖨️ 러브레터 4통 인쇄</button>
+          </div>
+          <div class="grid-2"><div class="letter-card"><h4>💌 To. 도윤 오빠에게</h4><p>오빠의 뜨거운 열정에 반해버렸어. 3억 투자도, 우리 결혼도 전부 진심이야. 오늘 밤 최종 선택에서 내 손 꼭 잡아줘~♡  — 당신만의 서진</p></div><div class="letter-card"><h4>💌 To. 나의 빛, 채원에게</h4><p>세상에서 제일 예쁜 채원아. 이 반지(S♥Only1)는 오직 너만을 위해 맞췄어. 오늘 밤이 끝나면 우리 둘이 떠나자~♡  — 당신만의 서진</p></div><div class="letter-card"><h4>💌 To. 다정한 하늘 씨에게</h4><p>하늘 씨가 만들어준 칵테일보다 더 달콤한 사람은 처음이에요. 오늘 밤 마지막 건배는 우리 사랑을 위한 거예요~♡  — 당신만의 서진</p></div><div class="letter-card"><h4>💌 To. 든든한 민재에게</h4><p>민재 오빠 옆에 있을 때만 내가 진짜 나일 수 있어. 해외 이주 준비 끝나면 평생 오빠만 믿고 살게~♡  — 당신만의 서진</p></div></div>
+        </div>
+        
+    </div>
+
+    <!-- Sub 4: GM / External Detective Script -->
+    <div id="game2-script" class="subtab-panel">
+      <div class="section" id="game2-gm-print">
+        <div class="section-title">
+          <h2>🎙️ 외부 탐정(PD / TTS) 그대로 읽는 진행 풀 대본</h2>
+          <button class="btn sm no-print" onclick="printElement('game2-gm-print')">🖨️ 진행 대본 인쇄</button>
+        </div>
+        <p style="margin-top:0; font-size:13.5px; color:var(--text-muted);">카메라 뒤 PD가 직접 읽거나, 아래 텍스트를 복사해 <strong>클로바더빙 / 타입캐스트 / ElevenLabs</strong>에 넣어 MP3로 틀면 무인(0 PD) 촬영도 완벽하게 진행됩니다.</p>
+        <div class="script-step"><h4>🎙️ 오프닝 브리핑 (PD / 제작진 낭독)</h4><p>〈마지막 프로포즈〉 긴급 중단 안내드립니다. 22시 01분, 주인공 최서진 씨가 축배 와인을 마시고 청산가리 중독으로 즉사했습니다. 지금부터 5명의 출연자는 자기소개와 함께 최서진 씨와의 진짜 관계를 밝혀주십시오. (★이때 반지 5개 동시 공개!)</p></div><div class="script-step"><h4>🎙️ 1라운드 시작 (제보함 1R + 30초 속마음 인터뷰)</h4><p>익명 제보함에 첫 번째 제보 4건이 도착했습니다! 카드를 열어 15분간 토론하십시오. 1라운드 종료 직후, 각자 옆 카메라에 30초씩 &#x27;솔직한 속마음 인터뷰&#x27;를 촬영합니다!</p></div><div class="script-step"><h4>🎙️ 2라운드 시작 (제보함 2R + 3분 밀담)</h4><p>충격적인 2차 제보가 도착했습니다. 파란 캡슐과 비밀 카톡의 진실을 확인하십시오! 10분 토론 후 3분간 1:1 귓속말 밀담 타임을 가집니다.</p></div><div class="script-step"><h4>🎙️ 3라운드 대반전 (제보함 3R)</h4><p>제작진 백업 CCTV와 국과수 필적 감정서가 도착했습니다! 3라운드 제보함을 열어주십시오! 마지막 7분 추리 후 30초씩 최후 변론을 시작합니다.</p></div><div class="script-step"><h4>🎙️ 최종 투표 &amp; 진상 공개</h4><p>최종 선택이 아닌 &#x27;최종 범인 지목&#x27; 시간입니다! 하나, 둘, 셋에 동시 공개하십시오! ... 진짜 범인은 프리랜서 작가 한소율입니다! 최서진이 위장 사망용 가사 캡슐을 먹고 도망치려는 계획을 엿들은 한소율은, 21:50 방에 들어가 은색 띠 가사 캡슐을 진짜 청산가리 캡슐로 바꿔치기해 피해자 스스로 독을 마시게 만들었습니다!</p></div>
+      </div>
+    </div>
+
+    <!-- Sub 5: Truth -->
+    <div id="game2-truth" class="subtab-panel">
+      <div class="spoiler-wrap">
+        <div class="spoiler-head">
+          <div>
+            <strong style="color:#fb7185; font-size:16px;">🔒 [스포일러 주의] 게임 02 사건 진상 &amp; 범인 완전 해부</strong>
+            <div style="font-size:12.5px; color:var(--text-muted);">플레이어로 참여할 분은 누르지 마세요! PD·기획자만 확인하세요.</div>
+          </div>
+          <button class="btn primary" onclick="toggleSpoiler('sp-game2', this)">진상 공개하기</button>
+        </div>
+        <div id="sp-game2" class="spoiler-body">
+          <p style="margin-top:0; font-size:15px;"><strong>🎯 진짜 범인: 한소율 (프리랜서 작가 · 러브레터 대필자)</strong></p>
+          <ul class="clean">
+            <li><strong>완전범죄 트릭 전말:</strong> 최서진이 빚 10억을 털고 도망치려 오민재 의사에게 받은 &#x27;은색 띠 가사 상태 캡슐&#x27;을 21:50 방에 몰래 들어가 &#x27;민무늬 청산가리 캡슐&#x27;로 바꿔치기! 22:01 피해자 스스로 독을 와인에 타서 원샷하게 만든 무접촉 완전범죄.</li>
+            <li><strong>왜 끝까지 헷갈리는가 (혼선 설계):</strong> 1R 바텐더 정하늘(복수+설사약) → 2R 의사 오민재(파란 캡슐 제공+카톡) → 3R CCTV(&#x27;어? 자살이야?!&#x27;)로 3번 반전된 뒤, 러브레터 &#x27;~♡&#x27; 필적과 보라색 잉크로 가장 조용하던 한소율이 잡힙니다!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section id="tab-game3" class="tab-panel">
+    
+    <div class="game-banner g3">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div class="badge-row">
+            <span class="badge red">GAME 03</span>
+            <span class="badge amber">재벌가 상속 전쟁 · 생성형 AI 음성복제 · 정통 밀실추리</span>
+            <span class="badge cyan">외부 탐정: 고인의 사설탐정 &#x27;한 형사&#x27; (스피커폰 15분마다 전화벨)</span>
+          </div>
+          <h2>제7의 상속인: AI 유언장과 밀실의 만찬</h2>
+        </div>
+        <a class="btn sm no-print" href="kits/03-게임3-AI유언장-풀키트.html" target="_blank">📄 게임 03 전체 출력 키트 열기 ↗</a>
+      </div>
+      <div class="hook">"AI 재벌 회장이 만찬 도중 옆 대기실에서 심장마비로 숨졌다. 9시 10분까지 분명 살아있던 회장의 목소리가 들렸는데… 부검 결과, 회장은 이미 8시 55분에 죽어 있었다."</div>
+      <div style="font-size:13.5px; color:var(--text-muted);">국내 1위 AI 기업 〈네오브레인〉 진명훈 회장(68)이 가족과 측근 5명을 프라이빗 만찬에 초대했다. 인공심장박동기(페이스메이커)를 착용한 회장은 20:50에 잠시 옆 대기실로 나갔다. 21:05에는 장남과 문 너머로 다투는 목소리가 들렸고, 21:10에는 인터폰으로 &#x27;약 먹었으니 5분만 쉬겠다&#x27;고 말했다. 그러나 21:15 문을 열자 회장은 이미 싸늘한 시신이었고, 그 순간 스피커에서 회장의 목소리로 &#x27;전 재산은 제7의 상속인에게 넘긴다&#x27;는 AI 유언장이 재생됐다!</div>
+    </div>
+
+    <div class="subtabs no-print">
+      <button class="subtab-btn active" onclick="switchSubtab('game3', 'info', this)">📌 개요 · 테이블 소품</button>
+      <button class="subtab-btn" onclick="switchSubtab('game3', 'chars', this)">👤 5인 개인 캐릭터 시트 (전체)</button>
+      <button class="subtab-btn" onclick="switchSubtab('game3', 'clues', this)">🃏 봉투 A·B·C 증거 카드 &amp; 출력 소품</button>
+      <button class="subtab-btn" onclick="switchSubtab('game3', 'script', this)">🎙️ 외부 탐정(PD/TTS) 풀 대본</button>
+      <button class="subtab-btn" onclick="switchSubtab('game3', 'truth', this)">🔒 진상 &amp; 범인 해부 (스포일러)</button>
+    </div>
+
+    <!-- Sub 1: Info & Props -->
+    <div id="game3-info" class="subtab-panel active">
+      <div class="grid-2">
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><h2>📦 테이블 소품 준비 리스트</h2></div>
+          <ul class="clean"><li>★핵심 소품: 8시 55분에 정확히 멈춘 아날로그 손목시계 1개 (강현우 역할 플레이어가 실제로 착용! 배터리 빼고 8:55 고정!)</li><li>심장약 병 1개 (안에 비타민 C 알약 채워둠)</li><li>출력용 종이 유언장 (아래 출력본을 6조각으로 찢어 봉투 1에 투입 → 테이블에서 퍼즐처럼 맞추기!)</li><li>초강력 네오디뮴 자석 1개 + 쇠 클립 2개 (봉투 2/3 공개 시 자력 시연용)</li><li>블루투스 스피커 1대 (오프닝 AI 유언장 + 15분마다 사설탐정 전화벨/음성 재생)</li><li>A3 타임라인 보드(20:45~21:15) + 보드마카 (공용 출력 파일 포함)</li></ul>
+        </div>
+        <div class="section" style="margin-bottom:0;">
+          <div class="section-title"><h2>🎯 추천 출연진 &amp; 분량 가이드</h2></div>
+          <ul class="clean">
+            <li><strong>추천 조합:</strong> 두뇌싸움 + 치밀한 시간표 퍼즐 (추리 매니아 5인 강력 추천)</li>
+            <li><strong>플레이 / 편집 분량:</strong> 70분 (편집본 32~40분)</li>
+            <li><strong>외부 탐정 운영:</strong> 고인의 사설탐정 &#x27;한 형사&#x27; (스피커폰 15분마다 전화벨)</li>
+            <li><strong>진행 팁:</strong> 오프닝 전 5인 캐릭터 시트를 각자 인쇄해 클리어 파일에 넣어 나눠주고, [봉투 A·B·C]에 아래 절취 카드를 넣어 테이블 정중앙에 쌓아두면 세팅 끝!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 2: 5 Character Sheets -->
+    <div id="game3-chars" class="subtab-panel">
+      <div class="callout amber no-print">
+        <strong>⚠️ 스포일러 주의!</strong> 플레이어로 참여할 분은 <strong>본인이 뽑은 번호 1명만</strong> 클릭해서 읽거나 인쇄하세요! (버튼 옆 <code>1장 인쇄</code>를 누르면 해당 캐릭터 시트만 깔끔하게 1장으로 인쇄됩니다.)
+      </div>
+      <div class="sheet-selector no-print"><button class="sheet-btn active" onclick="switchChar('game3', 0, this)">👤 1. 진도혁 (장남 · 부사장)</button><button class="sheet-btn " onclick="switchChar('game3', 1, this)">👤 2. 진서연 (장녀 · 아트디렉터)</button><button class="sheet-btn " onclick="switchChar('game3', 2, this)">👤 3. 박태준 (전담 주치의)</button><button class="sheet-btn " onclick="switchChar('game3', 3, this)">👤 4. 윤채린 (수석 AI 엔지니어)</button><button class="sheet-btn " onclick="switchChar('game3', 4, this)">👤 5. 강현우 (20년 차 수행비서)</button></div>
+      
+        <div id="game3-char-0" class="char-sheet active">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 03 개인 배포 시트</span>
+                <span class="badge cyan">장남 · 부사장 · 39세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 진도혁</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game3-char-0')">🖨️ 진도혁 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "네오브레인 부사장 진도혁입니다. 9시 5분에 제가 아버지랑 문 너머로 잠깐 언쟁한 건 맞지만, 문은 잠겨 있어서 들어가보지도 못했습니다. 9시 10분에도 인터폰으로 멀쩡히 말씀하셨잖아요!"
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>경영권 승계 1순위였으나, 회장이 오늘 만찬에서 자신을 해임하려 한다는 소문을 듣고 분노했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">주치의 박태준에게 2억을 뇌물로 주고, 회장의 치매 판정을 앞당겨 경영권을 뺏기 위해 오늘 심장약을 &#x27;가짜 약(비타민)&#x27;으로 바꾸라고 사주했다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>20:50~21:00 단 한 번도 만찬 테이블을 떠나지 않고 와인을 마셨다. (전원 목격 — 철벽 알리바이!)</li><li>21:05 대기실 문을 두드리며 &#x27;해임 철회하세요!&#x27;라고 소리쳤는데, 문 안쪽에서 아버지가 &#x27;에헴, 나가라. 에헴, 나가라&#x27;며 똑같은 억양으로 두 번 반복하고 문을 안 열어줬다.</li><li>21:10 인터폰으로 아버지가 &#x27;에헴, 약 먹었으니 5분만 쉬겠다&#x27;고 말하는 걸 5명 다 같이 들었다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>21:05 아버지 목소리가 이상하게도 &#x27;에헴, 나가라&#x27;를 완전히 똑같은 억양·속도로 2번 반복했다! (아주 중요한 AI 버그 힌트!)</li><li>20:50~21:00 사이 테이블을 비운 건 장녀 진서연과 수행비서 강현우뿐이다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>가짜 약 사주 비밀이 들켜도 &#x27;비타민을 하루 먹었다고 즉사하지 않는다&#x27;는 걸 밝히고, 21:05 목소리가 이상했다는 증언으로 AI 시간 트릭을 깨부숴라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>1라운드에는 주치의랑 눈치 보며 가짜 약을 숨기다가, 2라운드에 사인이 &#x27;자석&#x27;으로 바뀌면 그때부터 재벌 장남답게 날카롭게 추리를 주도하세요!</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game3-char-1" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 03 개인 배포 시트</span>
+                <span class="badge cyan">장녀 · 아트디렉터 · 35세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 진서연</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game3-char-1')">🖨️ 진서연 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "둘째 진서연입니다. 저는 회사 경영엔 관심 없어요. 9시 전에 잠깐 화장실 다녀온 게 전부고, 9시 이후엔 계속 여기 앉아 있었습니다."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>미술관 사업으로 회사 공금 20억을 횡령한 게 회장에게 들통나 상속 박탈 위기에 놓여 있었다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">20:54 서재에 몰래 들어가 회장의 종이 유언장 원본을 찢어버렸다! + 가방에 전시용 자석이 들어있다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>20:52 만찬 테이블에서 몰래 빠져나와 옆 서재로 들어갔다.</li><li>20:54 서재 책상 위 &#x27;전 재산 공익재단 기부&#x27; 종이 유언장을 발견하고 홧김에 6조각으로 찢어 휴지통에 버렸다!</li><li>20:58 서재에서 나오다 복도 맞은편 &#x27;대기실 문&#x27;을 조용히 닫고 나오는 강현우 비서와 눈이 마주쳤다!</li><li>21:00 테이블 복귀. (참고: 내 가방 안에 전시용 &#x27;자석 액자 부속&#x27;이 들어있어 2라운드에 자석 용의자로 억울하게 몰린다!)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>20:58 대기실 문에서 혼자 나오는 강현우 비서를 똑똑히 목격했다!</li><li>내 가방 속 전시용 자석은 자력이 약해 의료기기를 멈출 수 없는 일반 자석이다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>유언장을 찢은 죄와 가방 속 자석 때문에 2라운드에 몰리지만, &#x27;20:58 대기실에서 나온 강현우&#x27; 증언으로 진짜 범인을 정조준하라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>가방 속 자석이 언급될 때 억울해하며 &#x27;이건 그냥 액자 붙이는 약한 자석이라고요!&#x27; 하고 강하게 반박하세요.</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game3-char-2" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 03 개인 배포 시트</span>
+                <span class="badge cyan">전담 주치의 · 44세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 박태준</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game3-char-2')">🖨️ 박태준 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "회장님 전담 주치의 박태준입니다. 매일 밤 9시 정각에 심장약을 챙겨드렸고, 오늘도 9시에 대기실 문 앞에 약통을 두고 왔을 뿐입니다."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>10년 전 의료 사고 과거를 회장이 쥐고 있어 노예처럼 묶여 있었다. 장남 진도혁이 2억을 주며 심장약을 비타민으로 바꾸라고 회유해 오늘 처음으로 바꿨다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">장남의 뇌물을 받고 오늘 심장약을 비타민 C로 바꿔치기했다! (하지만 비타민을 하루 먹었다고 절대 10분 만에 심장마비가 오지 않는다!)</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>20:30 대기실 옆 복도에 내 의료 가방을 잠시 내려놓았는데, 아까 확인해보니 가방 안에 있던 &#x27;페이스메이커 점검용 초강력 의료 마그넷&#x27;이 감쪽같이 사라졌다!</li><li>20:50~20:59 계속 테이블에 앉아 진도혁과 대화했다.</li><li>21:00 대기실 문 앞에 비타민이 든 약통만 두고 돌아왔다. (안에서 아무 소리도 안 났다!)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>내 의료 가방에 있던 &#x27;초강력 의료 마그넷(90가우스 이상)&#x27;을 오늘 저녁 누군가 훔쳐 갔다!</li><li>의학적 지식: 심장약을 안 먹었다고 즉사하지 않지만, 초강력 의료 마그넷을 인공심장박동기 위에 30초 대면 즉시 심정지가 온다!</li><li>21:00에 약통을 문 앞에 두고 노크했는데도 안에서는 아무 대답이 없었다! (이미 죽어 있었기 때문!)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>1라운드 가짜 약 누명을 벗고, 도난당한 &#x27;초강력 의료 마그넷&#x27;과 &#x27;21:00 무응답&#x27; 사실로 사망 시각 트릭을 파헤쳐라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>1라운드에는 비타민 때문에 엄청 몰리다가, 2라운드에 사인이 &#x27;자석&#x27;으로 밝혀지는 순간 전문가 포스로 판을 뒤집으세요!</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game3-char-3" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 03 개인 배포 시트</span>
+                <span class="badge cyan">수석 AI 엔지니어 · 31세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 윤채린</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game3-char-3')">🖨️ 윤채린 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "네오브레인 수석 AI 엔지니어 윤채린입니다. 저는 8시 50분부터 시신 발견될 때까지 단 1초도 이 테이블을 떠난 적이 없습니다! 다들 보셨잖아요."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>차세대 실시간 보이스 클로닝 AI의 실제 개발자. 회장이 특허를 회사 명의로 강탈하자 심하게 갈등했다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">회장 목소리를 복제한 보이스 클로닝 AI를 내가 만들었고, 장난으로 가짜 유언장 테스트를 해본 기록이 노트북에 남아 있다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>어젯밤 22:00 퇴근 전, 화가 나서 내 노트북에서 회장 목소리를 학습시킨 AI로 장난삼아 가짜 유언장 초안을 테스트해 봤다.</li><li>오늘 아침 출근해 로그를 보니, 어젯밤 23:40(내 퇴근 후!) 누군가 연구실에 들어와 내 노트북에 USB를 꽂고 AI 음성 모델 파일을 복사해 간 흔적이 남아 있었다!</li><li>20:50~21:15 단 한 번도 테이블을 떠나지 않았다. (전원 목격 — 완벽한 알리바이)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>내 보이스 AI 초기 버전에는 문장을 시작할 때 &#x27;0.4초짜리 완전히 동일한 기침 소리(에헴)&#x27;가 기계적으로 반복되는 치명적 버그가 있다!!</li><li>어젯밤 23:40 내 퇴근 후 연구실에 들어올 수 있었던 건 &#x27;마스터 키카드&#x27; 소유자(회장과 수행비서 강현우 단 2명!)뿐이다!</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>2라운드에서 AI 음성 복제 범인으로 몰릴 때, &#x27;나는 20:50~21:15 내내 자리에 있었고, 어젯밤 마스터 키로 내 파일을 훔쳐 간 놈이 진범이다!&#x27;라고 역공하라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>진도혁이 &#x27;아버지가 에헴, 나가라를 똑같이 두 번 말했다&#x27;고 하는 순간, &#x27;잠깐!! 그거 내 AI 버그예요!! 9시 5분 목소리는 가짜 AI였어요!&#x27;라고 외치면 전율 폭발입니다!</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div id="game3-char-4" class="char-sheet ">
+          <div class="sheet-header">
+            <div>
+              <div class="badge-row">
+                <span class="badge amber">게임 03 개인 배포 시트</span>
+                <span class="badge cyan">20년 차 수행비서 · 42세</span>
+                <span class="badge">⚠️ 남에게 시트 직접 보여주기 금지!</span>
+              </div>
+              <h3 style="margin:4px 0 0; font-size:22px;">👤 강현우</h3>
+            </div>
+            <button class="btn primary sm no-print" onclick="printElement('game3-char-4')">🖨️ 강현우 시트만 1장 인쇄</button>
+          </div>
+          <div class="callout emerald" style="margin-top:0;">
+            <strong>🎤 오프닝 1분 공개 자기소개 (그대로 읽어도 됩니다)</strong><br>
+            "회장님을 20년간 모신 수행비서 강현우입니다. 저는 상속받을 지분도 한 푼 없는 일개 비서일 뿐입니다. 9시 정각부터 9시 15분까지 내내 여러분 눈앞에서 와인을 따르고 있었지 않습니까."
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-block">
+              <h4>📌 피해자와의 진짜 관계 &amp; 동기</h4>
+              <p>가장 존재감 없고 충직한 집사 포지션. 그러나 진짜 정체는 20년 전 진명훈 회장이 특허를 빼앗고 내쫓아 극단적 선택을 하게 만든 &#x27;공동 창업자의 친아들&#x27;! 20년간 복수를 갈며 비서로 잠입했고, 오늘 밤 AI 유언장을 조작해 전 재산을 &#x27;제7의 상속인(내 차명 페이퍼컴퍼니)&#x27;으로 돌렸다.</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🤫 내가 반드시 숨겨야 할 비밀</h4>
+              <p style="color:var(--text); font-weight:600;">나는 진짜 범인이자 &#x27;제7의 상속인&#x27;! 그리고 지금 내 손목에 찬 아날로그 시계가 초강력 자석에 자화되어 8시 55분에 멈춰 있다!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🕒 사건 당일 나의 상세 타임라인</h4>
+              <ul class="clean"><li>어젯밤 23:40 마스터 키카드로 윤채린의 연구실에 들어가 AI 보이스 클로닝 음성 파일(21:05 응답용 + 21:10 인터폰용 + AI 유언장)을 USB로 복사해 나왔다.</li><li>오늘 20:35 복도에 있던 주치의 가방에서 &#x27;초강력 의료 마그넷&#x27;을 몰래 훔쳤다.</li><li>20:50 회장을 대기실로 부축해 들어간 뒤, 20:55 회장 가슴에 초강력 마그넷을 30초간 밀착시켜 인공심장박동기를 강제 정지시켜 살해했다!</li><li>20:56 대기실 환풍기에 소형 블루투스 스피커(21:05/21:10 예약 재생)를 설치하고 20:58 태연히 복귀해 21:00~21:15 철벽 알리바이를 만들었다! (★치명적 실수: 초강력 자석 때문에 내가 차고 있던 아날로그 손목시계가 8시 55분에 정확히 멈춰버렸다!!)</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>👀 내가 아는 결정적 정보 &amp; 목격담</h4>
+              <ul class="clean"><li>진서연이 20:52~20:58 사이 서재에 몰래 들어갔다 나온 걸 봤다.</li><li>주치의와 장남이 심장약 문제로 뭔가 숨기고 있다는 걸 눈치채고 있다.</li></ul>
+            </div>
+            <div class="sheet-block">
+              <h4>🎯 나의 승리 목표</h4>
+              <p>모두가 &#x27;회장이 9시 10분에 죽었다&#x27;고 믿게 유도하며, 주치의(가짜 약)와 윤채린(AI 제작자)에게 혐의를 돌리고 손목시계를 끝까지 들키지 마라!</p>
+            </div>
+            <div class="sheet-block">
+              <h4>🎬 유튜브 연기 &amp; 토론 꿀팁</h4>
+              <p>★중요: 실제로 8:55에 멈춘 아날로그 시계를 소매 안쪽에 살짝 가려 차고 플레이하세요! 절대 먼저 시계를 쳐다보거나 숨기는 티를 내지 말고, 9:00~9:15 알리바이만 당당하게 강조하세요!</p>
+            </div>
+          </div>
+          
+            <div class="culprit-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <strong style="color:#fb7185; font-size:15px;">🔪 [당신은 진짜 범인입니다! — 절대 비밀 지령서]</strong>
+                <span class="badge red">타인 열람 절대 금지</span>
+              </div>
+              <ul class="clean">
+                <li><strong>완전범죄 경위:</strong> 어젯밤 AI 음성 절도 → 20:35 주치의 자석 절도 → 20:55 대기실 부축 중 초강력 자석으로 심장박동기 정지 살해 → AI 예약 재생으로 사망 시각을 21:10으로 15분 조작!</li>
+                <li><strong>절대 금기어 / 방어 전략:</strong> ① 절대 손목시계를 만지작거리거나 먼저 언급하지 말 것! ② 20:58 대기실 출입이 나오면 &#x27;회장님 부축해 드리고 바로 나온 것&#x27;이라고 당당히 말할 것.</li>
+                <li><strong>1회용 방해 스킬 (2라운드):</strong> 2라운드 봉투 2 개봉 직전 PD에게 사인을 보내 [가짜 서류: &#x27;윤채린의 스마트폰에서 대기실 블루투스 스피커 페어링 이력이 발견되었다(조작 로그)&#x27;] 카드를 투입할 수 있습니다!</li>
+              </ul>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- Sub 3: Clues & Special Printables -->
+    <div id="game3-clues" class="subtab-panel">
+      
+        <div class="section" id="game3-env-A">
+          <div class="section-title">
+            <h2>📁 봉투 A · 1라운드 기초 감식 (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game3-env-A')">🖨️ A 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>서류 1-1 · 심장약 통 성분 검사서</h4><p>21:00 주치의가 대기실 문 앞에 둔 회장의 심장약 통 안에는 심장약이 아니라 &#x27;일반 비타민 C&#x27;가 들어 있었다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>서류 1-2 · 찢어진 종이 유언장 (퍼즐 소품!)</h4><p>서재 휴지통에서 수거된 찢어진 종이 6조각. 테이블에서 맞춰보면 &#x27;가족들에게는 한 푼도 주지 않고 전 재산 공익재단 기부&#x27;라고 적혀 있다.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>서류 1-3 · 만찬장 출입 타임라인 초안</h4><p>20:50 회장 대기실 이동(강현우 부축) / 20:52 진서연 이탈 / 20:58 진서연·강현우 복귀 / 21:00 박태준 약 전달 / 21:05 진도혁 문 앞 언쟁 / 21:10 인터폰 음성 / 21:15 시신 발견.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 A · 1라운드 기초 감식</span><h4>서류 1-4 · AI 유언장 내용 요약</h4><p>21:15 스피커에서 재생된 AI 유언장: &#x27;기존 유언장은 무효다. 내 전 재산은 제7의 상속인 해외 법인 계좌로 전부 이체하라.&#x27;</p></div></div>
+        </div>
+        
+        <div class="section" id="game3-env-B">
+          <div class="section-title">
+            <h2>📁 봉투 B · 2라운드 비밀 폭로 (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game3-env-B')">🖨️ B 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>서류 2-1 · 1차 부검 소견 (사인 반전!)</h4><p>심장약을 하루 안 먹었다고 즉사하지 않는다. 회장의 인공심장박동기(페이스메이커)가 &#x27;90가우스 이상의 초강력 자기장(네오디뮴 자석)&#x27;에 의해 강제 정지된 것이 직접 사인이다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>서류 2-2 · 대기실 블루투스 스피커 발견</h4><p>대기실 환풍기 옆에서 숨겨진 초소형 블루투스 스피커가 발견됐다. 내부에는 윤채린의 AI 모델로 제작된 예약 재생 음성 2개(21:05 응답, 21:10 인터폰)가 저장되어 있었다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>서류 2-3 · 자력 비교 감정서</h4><p>전시용 일반 액자 자석의 자력은 15가우스 수준으로 페이스메이커를 절대 멈출 수 없다. 오직 의료용/산업용 초강력 네오디뮴 마그넷만 가능하다.</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 B · 2라운드 비밀 폭로</span><h4>서류 2-4 · 21:00 약 전달 당시 증언 확인</h4><p>주치의 박태준이 21:00에 대기실 문을 두드렸을 때 안에서는 아무 인기척도 없었다. 문은 안쪽에서 &#x27;자동 잠금 버튼&#x27;만 누르고 닫아도 잠기는 구조다.</p></div></div>
+        </div>
+        
+        <div class="section" id="game3-env-C">
+          <div class="section-title">
+            <h2>📁 봉투 C · 3라운드 대반전! (4장 절취선 인쇄)</h2>
+            <button class="btn sm no-print" onclick="printElement('game3-env-C')">🖨️ C 봉투 카드만 인쇄</button>
+          </div>
+          <div class="cut-grid"><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>서류 3-1 · 박동기 칩 복원 기록 (대반전!)</h4><p>인공심장박동기 내부 칩에 기록된 정확한 심정지 시각은 21:10이 아니라 &#x27;20시 55분 14초&#x27;였다!! 즉, 21:05 다툼과 21:10 인터폰은 이미 죽은 뒤 재생된 AI 가짜 목소리였다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>서류 3-2 · 연구실 마스터 키카드 출입 로그</h4><p>윤채린의 노트북에서 AI 음성 파일이 USB로 복사된 시각은 어젯밤 23:40(윤채린 퇴근 후). 이때 연구실 문을 연 마스터 키카드는 전 사내에 단 2개(진명훈 회장, 수행비서 강현우)뿐이다!</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>서류 3-3 · [스모킹 건!] 초강력 자석의 부작용</h4><p>사설탐정 긴급 메모: &#x27;90가우스 이상의 초강력 자석을 몸에 지니고 30초 이상 작동시키면, 반경 30cm 이내의 기계식 아날로그 손목시계는 자화되어 그 시각에 정확히 멈춰버립니다. 지금 테이블 위 서로의 손목시계를 확인해 보십시오!!&#x27;</p></div><div class="cut-card"><span class="env-tag">✂️ 봉투 C · 3라운드 대반전!</span><h4>서류 3-4 · &#x27;제7의 상속인&#x27; 법인 추적 결과</h4><p>해외 페이퍼컴퍼니 &#x27;제7의 상속인&#x27;의 설립 이니셜은 20년 전 네오브레인 공동 창업자 강○○의 성씨에서 따온 것이었다.</p></div></div>
+        </div>
+        
+      
+    <div class="section" id="game3-env-fake">
+      <div class="section-title">
+        <h2>😈 범인 전용 1회용 방해 카드 (2라운드 투입용)</h2>
+        <button class="btn sm no-print" onclick="printElement('game3-env-fake')">🖨️ 방해 카드 인쇄</button>
+      </div>
+      <div class="cut-card fake"><span class="env-tag" style="color:#fb7185;">✂️ 범인 사인 시 2R에 몰래 투입</span><h4>범인 방해 카드(가짜 서류) · 미확인 로그 메모</h4><p>※범인이 2라운드 방해권 사용 시 투입!※ &#x27;대기실 블루투스 스피커의 최근 연결 기기 목록에 윤채린의 노트북 이름이 남아 있었다는 비공식 제보가 접수되었습니다. (시각 미상)&#x27;</p></div>
+    </div>
+    
+      
+        <div class="section" id="sp-print-will">
+          <div class="section-title">
+            <h2>📜 게임 3 출력 소품: 찢어진 종이 유언장 (6조각 점선대로 찢어 봉투 1에 투입!)</h2>
+            <button class="btn sm no-print" onclick="printElement('sp-print-will')">🖨️ 유언장 조각 인쇄</button>
+          </div>
+          <div class="will-grid"><div class="will-piece">[조각 1] 유 언 장 — 나 진명훈은</div><div class="will-piece">[조각 2] 경영권 다툼과 횡령에 빠진</div><div class="will-piece">[조각 3] 가족들에게 단 한 푼의</div><div class="will-piece">[조각 4] 유산도 물려주지 않겠다.</div><div class="will-piece">[조각 5] 내 전 재산과 지분 100%는</div><div class="will-piece">[조각 6] 전액 공익재단에 기부한다. (인)</div></div>
+        </div>
+        
+    </div>
+
+    <!-- Sub 4: GM / External Detective Script -->
+    <div id="game3-script" class="subtab-panel">
+      <div class="section" id="game3-gm-print">
+        <div class="section-title">
+          <h2>🎙️ 외부 탐정(PD / TTS) 그대로 읽는 진행 풀 대본</h2>
+          <button class="btn sm no-print" onclick="printElement('game3-gm-print')">🖨️ 진행 대본 인쇄</button>
+        </div>
+        <p style="margin-top:0; font-size:13.5px; color:var(--text-muted);">카메라 뒤 PD가 직접 읽거나, 아래 텍스트를 복사해 <strong>클로바더빙 / 타입캐스트 / ElevenLabs</strong>에 넣어 MP3로 틀면 무인(0 PD) 촬영도 완벽하게 진행됩니다.</p>
+        <div class="script-step"><h4>🎙️ 오프닝 AI 유언장 + 사설탐정 첫 전화</h4><p>(스피커에서 기괴한 AI 목소리 재생) &#x27;에헴, 나는 진명훈이다. 내 전 재산은 지금부터 제7의 상속인에게 모두 넘긴다...&#x27; — (따르릉! 전화벨) — &#x27;여보세요? 고인께서 생전에 고용해 두신 사설탐정 한 형사입니다. 회장님이 21시 15분 대기실에서 숨진 채 발견되셨습니다. 지금부터 5분 모두 자기소개와 8시 50분 이후 알리바이를 말씀해 주십시오.&#x27;</p></div><div class="script-step"><h4>🎙️ 1라운드 전화 (블랙 봉투 1 개봉)</h4><p>(따르릉!) &#x27;한 형사입니다. 1차 현장 감식 결과가 나왔습니다. 테이블 위 [블랙 봉투 1]을 여십시오. 찢어진 종이 조각은 직접 맞춰보셔야 합니다. 15분 뒤 다시 전화드리겠습니다.&#x27;</p></div><div class="script-step"><h4>🎙️ 2라운드 전화 (블랙 봉투 2 개봉 + 밀담)</h4><p>(따르릉!) &#x27;큰일 났습니다! 방금 부검의와 대기실 감식팀에게 충격적인 보고를 받았습니다. [블랙 봉투 2]를 여십시오! 10분 토론 후 3분간 1:1 밀담을 허용하겠습니다.&#x27;</p></div><div class="script-step"><h4>🎙️ 3라운드 전화 (블랙 봉투 3 개봉 — 클라이맥스!)</h4><p>(따르릉!) &#x27;모두 주목하십시오!! 우리가 완벽히 속았습니다! 회장님은 9시 10분에 죽은 게 아닙니다! 지금 즉시 [블랙 봉투 3]을 개봉하고... 마지막 서류를 읽으신 뒤 서로의 손목시계를 확인해 보십시오!!&#x27;</p></div><div class="script-step"><h4>🎙️ 최종 투표 &amp; 진상 공개</h4><p>&#x27;시간이 됐습니다. 하나, 둘, 셋에 범인을 지목하십시오! ... 진짜 범인은 20년 차 수행비서 강현우입니다! 강현우는 20시 55분 회장을 부축해 들어간 대기실에서 훔친 초강력 자석으로 심장박동기를 멈췄고, AI 음성으로 사망 시각을 15분 조작했습니다. 하지만 그 자석 때문에 자기 손목시계마저 8시 55분에 멈춰버리고 말았죠!&#x27;</p></div>
+      </div>
+    </div>
+
+    <!-- Sub 5: Truth -->
+    <div id="game3-truth" class="subtab-panel">
+      <div class="spoiler-wrap">
+        <div class="spoiler-head">
+          <div>
+            <strong style="color:#fb7185; font-size:16px;">🔒 [스포일러 주의] 게임 03 사건 진상 &amp; 범인 완전 해부</strong>
+            <div style="font-size:12.5px; color:var(--text-muted);">플레이어로 참여할 분은 누르지 마세요! PD·기획자만 확인하세요.</div>
+          </div>
+          <button class="btn primary" onclick="toggleSpoiler('sp-game3', this)">진상 공개하기</button>
+        </div>
+        <div id="sp-game3" class="spoiler-body">
+          <p style="margin-top:0; font-size:15px;"><strong>🎯 진짜 범인: 강현우 (20년 차 수행비서 · 공동창업자의 아들)</strong></p>
+          <ul class="clean">
+            <li><strong>완전범죄 트릭 전말:</strong> 어젯밤 마스터키로 윤채린의 AI 음성 복제 파일 절도 → 20:35 주치의 초강력 의료 마그넷 절도 → 20:55 대기실 부축 도중 마그넷으로 심장박동기 정지 살해 → 21:05/21:10 AI 음성 예약 재생으로 사망 시각을 15분 조작! 그러나 자석의 강한 자기장 때문에 본인 아날로그 시계가 8시 55분에 정확히 멈춰버림!</li>
+            <li><strong>왜 끝까지 헷갈리는가 (혼선 설계):</strong> 모두가 &#x27;9시 10분까지 살아있었다&#x27;고 굳게 믿기 때문에 9:00~9:15 알리바이가 완벽한 강현우를 전혀 의심하지 못합니다! 1R 주치의(비타민) → 2R 장녀(자석) &amp; 엔지니어(AI) → 3R &#x27;8시 55분 시계 확인!&#x27; 순간 소름이 폭발합니다!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section id="tab-youtube" class="tab-panel">
+    
+    <div class="section">
+      <div class="section-title">
+        <h2>🎥 테이블 5인 촬영 세팅 &amp; 카메라 배치도</h2>
+        <span class="section-sub">테이블 하나만 있어도 방송국급 몰입감을 뽑는 ㄷ자 4캠 구도</span>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div class="card" style="padding:14px;">
+          <svg viewBox="0 0 560 360" width="100%" style="display:block; border-radius:10px; background:var(--bg-subtle);">
+            <rect x="130" y="105" width="300" height="145" rx="22" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6 4"/>
+            <rect x="142" y="117" width="276" height="121" rx="16" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="2"/>
+            <text x="280" y="168" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">테이블 중앙 소품 존</text>
+            <text x="280" y="187" text-anchor="middle" fill="#94a3b8" font-size="11">봉투 A·B·C / 태블릿·스피커 / 증거물</text>
+            <circle cx="280" cy="212" r="11" fill="#06b6d4" opacity="0.25"/>
+            <text x="280" y="216" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="800">CAM 4 (탑뷰)</text>
+            <circle cx="170" cy="75" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="170" y="79" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P1</text>
+            <circle cx="280" cy="65" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="280" y="69" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P2</text>
+            <circle cx="390" cy="75" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="390" y="79" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P3</text>
+            <circle cx="95" cy="185" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="95" y="189" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P4</text>
+            <circle cx="465" cy="185" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="465" y="189" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P5</text>
+            <rect x="235" y="305" width="90" height="32" rx="7" fill="#e11d48"/>
+            <text x="280" y="325" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">CAM 1 풀샷</text>
+            <rect x="65" y="295" width="110" height="30" rx="7" fill="#8b5cf6"/>
+            <text x="120" y="314" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">CAM 2 (P2·P3·P5)</text>
+            <rect x="385" y="295" width="110" height="30" rx="7" fill="#8b5cf6"/>
+            <text x="440" y="314" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">CAM 3 (P1·P2·P4)</text>
+            <line x1="280" y1="305" x2="280" y2="255" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="140" y1="295" x2="360" y2="95" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>
+            <line x1="420" y1="295" x2="200" y2="95" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>
+            <rect x="14" y="16" width="135" height="32" rx="7" fill="#10b981"/>
+            <text x="81" y="36" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">PD · 외부 탐정석</text>
+          </svg>
+        </div>
+        <div>
+          <ul class="clean" style="margin-top:0;">
+            <li><strong>ㄷ자 반원 배치 필수:</strong> 테이블 앞면 1면을 비우고 5명을 반원으로 앉혀야 전원 표정과 눈치 싸움이 정면 카메라에 잡힙니다.</li>
+            <li><strong>가성비 3캠 세팅:</strong> 정면 4K 풀샷 1대(편집 시 크롭) + 좌/우 스마트폰 바스트샷 2대 + 소품 탑뷰 1대면 완벽합니다.</li>
+            <li><strong>오디오 팁:</strong> 무선 핀마이크 개별 채널 녹음 권장. 없을 시 <em>"증거 읽을 땐 한 명씩, 반박 시 손들기!"</em> 사전 룰 공지.</li>
+            <li><strong>조명/연출 팁:</strong> 게임 1 정전 씬은 실제로 불 끄고 폰 플래시 1개만 바닥에 둔 10초 인서트로 서스펜스 극대화!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><h2>✂️ 조회수 터지는 편집 포맷 2종 &amp; 시청자 흥미 장치</h2></div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge red">추천 포맷 A · 시청자 참여 추리형</span>
+          <h3>🕵️ 시청자도 모른 채 같이 추리 (게임 1·3 추천)</h3>
+          <ul class="clean">
+            <li>출연진과 동일 정보만 공개하되, 비밀이 밝혀질 때마다 흑백 프리즈 컷 + <strong><code>[충격 고백] 22:08 수면제 투여</code></strong> 자막 삽입.</li>
+            <li>최종 투표 직전 5초 정지 + <strong>"지금 멈추고 댓글에 범인을 적어주세요!"</strong> 고정 댓글 이벤트.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge violet">추천 포맷 B · 전지적 범인 시점형</span>
+          <h3>😈 시청자만 범인을 알고 구경 (게임 2 추천)</h3>
+          <ul class="clean">
+            <li>오프닝 2분에 범인 정체를 시청자에게만 공개하고, 범인이 거짓말할 때마다 빨간 <strong><code>[거짓말 감지 🚨]</code></strong> 효과음+자막!</li>
+            <li>"바보들아 쟤가 범인인데 왜 의사를 몰고 있어 ㅋㅋ" 도파민 댓글 폭발로 시청 지속시간 상승!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="card"><h4>📊 우상단 고정 UI</h4><p><strong>[현재 1순위 의심자 배지]</strong>를 라운드마다 교체해 시청자가 추리 흐름을 절대 놓치지 않게 가이드하세요.</p></div>
+        <div class="card"><h4>🎬 필수 인서트 3종</h4><p>① 거짓말 직후 눈동자/손떨림 0.5배속<br>② 빨대 노란 점·8:55 멈춘 시계 매크로<br>③ 1:1 밀담 ASMR 속삭임 + 혼자 남은 표정 분할화면</p></div>
+        <div class="card"><h4>🔥 CTR 높은 제목/썸네일</h4><p>• "300만 유튜버가 생방 중 죽었다… 5명 중 범인은?"<br>• "내 약혼자가 죽었는데… 여기 5명 다 약혼자라고?!"<br>• "이미 죽은 회장이 15분 뒤에 말을 걸었다"</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><h2>🛒 촬영 전 다이소·프린트 준비 체크리스트 (총 3만 원 이내)</h2></div>
+      <ul class="check-list">
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span><strong>[공통]</strong> 대봉투 9장(게임당 A·B·C) + 캐릭터 시트 출력물 5부 + 클리어 파일 5개 + 투표 용지 &amp; 타임라인 보드</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span><strong>[게임 1]</strong> 빨대 꽂힌 텀블러(빨대 끝 노란 점), 굵은 형광펜(에피펜 라벨), 에너지 드링크 캔 2개, 스마트폰 출력 카드, 태블릿 1대</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span><strong>[게임 2]</strong> 다이소 똑같은 커플링 5개, 와인잔 5개+포도주스, 파란 캡슐 2알(1개 은색 띠), 러브레터 4통 출력, 보라 잉크 티슈, 투명 제보함</span></li>
+        <li><input type="checkbox" onchange="toggleCheck(this)"><span><strong>[게임 3]</strong> 8:55에 멈춘 아날로그 손목시계 1개, 비타민 약통, 찢은 종이 유언장 6조각, 네오디뮴 자석 1개, 블루투스 스피커 1대</span></li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section id="tab-kits" class="tab-panel">
+    <div class="section">
+      <div class="section-title">
+        <h2>📂 개별 분리 파일 보관함 (인쇄·배포용 5종)</h2>
+        <span class="section-sub">모든 파일은 리포트 안에 이미 통합되어 있으며, 따로 인쇄/전달할 때도 바로 열 수 있습니다</span>
+      </div>
+      <div class="grid-3">
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+      <div>
+        <span class="badge cyan">분리 출력 파일 #1</span>
+        <h3 style="margin-top:6px;">공식 통합 룰북 (5인 테이블 탑 머더미스터리)</h3>
+        <p style="margin:0;"><code>kits/00-공통-통합룰북.html</code> — 캐릭터 시트별 자동 페이지 나눔(1인 1장) + 절취선 카드 인쇄 최적화</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn primary sm" href="kits/00-공통-통합룰북.html" target="_blank">새 창으로 열기 ↗</a>
+        <button class="btn sm" onclick="previewKit('kits/00-공통-통합룰북.html', '공식 통합 룰북 (5인 테이블 탑 머더미스터리)')">👁️ 이 화면 안에서 바로 보기</button>
+      </div>
+    </div>
+    
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+      <div>
+        <span class="badge cyan">분리 출력 파일 #2</span>
+        <h3 style="margin-top:6px;">게임 1 풀 키트 — 구독자 300만, 마지막 라이브</h3>
+        <p style="margin:0;"><code>kits/01-게임1-구독자300만-풀키트.html</code> — 캐릭터 시트별 자동 페이지 나눔(1인 1장) + 절취선 카드 인쇄 최적화</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn primary sm" href="kits/01-게임1-구독자300만-풀키트.html" target="_blank">새 창으로 열기 ↗</a>
+        <button class="btn sm" onclick="previewKit('kits/01-게임1-구독자300만-풀키트.html', '게임 1 풀 키트 — 구독자 300만, 마지막 라이브')">👁️ 이 화면 안에서 바로 보기</button>
+      </div>
+    </div>
+    
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+      <div>
+        <span class="badge cyan">분리 출력 파일 #3</span>
+        <h3 style="margin-top:6px;">게임 2 풀 키트 — 50억의 유산과 5명의 약혼자</h3>
+        <p style="margin:0;"><code>kits/02-게임2-5명의약혼자-풀키트.html</code> — 캐릭터 시트별 자동 페이지 나눔(1인 1장) + 절취선 카드 인쇄 최적화</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn primary sm" href="kits/02-게임2-5명의약혼자-풀키트.html" target="_blank">새 창으로 열기 ↗</a>
+        <button class="btn sm" onclick="previewKit('kits/02-게임2-5명의약혼자-풀키트.html', '게임 2 풀 키트 — 50억의 유산과 5명의 약혼자')">👁️ 이 화면 안에서 바로 보기</button>
+      </div>
+    </div>
+    
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+      <div>
+        <span class="badge cyan">분리 출력 파일 #4</span>
+        <h3 style="margin-top:6px;">게임 3 풀 키트 — 제7의 상속인: AI 유언장</h3>
+        <p style="margin:0;"><code>kits/03-게임3-AI유언장-풀키트.html</code> — 캐릭터 시트별 자동 페이지 나눔(1인 1장) + 절취선 카드 인쇄 최적화</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn primary sm" href="kits/03-게임3-AI유언장-풀키트.html" target="_blank">새 창으로 열기 ↗</a>
+        <button class="btn sm" onclick="previewKit('kits/03-게임3-AI유언장-풀키트.html', '게임 3 풀 키트 — 제7의 상속인: AI 유언장')">👁️ 이 화면 안에서 바로 보기</button>
+      </div>
+    </div>
+    
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+      <div>
+        <span class="badge cyan">분리 출력 파일 #5</span>
+        <h3 style="margin-top:6px;">공용 투표지(5인분) &amp; 알리바이 타임라인 보드</h3>
+        <p style="margin:0;"><code>kits/04-공용-투표지-타임라인보드.html</code> — 캐릭터 시트별 자동 페이지 나눔(1인 1장) + 절취선 카드 인쇄 최적화</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn primary sm" href="kits/04-공용-투표지-타임라인보드.html" target="_blank">새 창으로 열기 ↗</a>
+        <button class="btn sm" onclick="previewKit('kits/04-공용-투표지-타임라인보드.html', '공용 투표지(5인분) &amp; 알리바이 타임라인 보드')">👁️ 이 화면 안에서 바로 보기</button>
+      </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="section" id="kit-preview-box" style="display:none;">
+      <div class="section-title">
+        <h2 id="kit-preview-title">👁️ 개별 파일 미리보기</h2>
+        <div style="display:flex; gap:8px;">
+          <a id="kit-preview-open" class="btn primary sm" href="#" target="_blank">새 창으로 크게 열기 ↗</a>
+          <button class="btn sm" onclick="document.getElementById('kit-preview-box').style.display='none'">닫기 ✕</button>
+        </div>
+      </div>
+      <iframe id="kit-preview-frame" src="" style="width:100%; height:680px; border:1px solid var(--border); border-radius:12px; background:#fff;"></iframe>
+    </div>
+
+    
+    <div id="common-board-printable">
+      <div class="section">
+        <div class="section-title">
+          <h2>🗳️ 공용 최종 범인 지목 투표지 (5장 잘라서 사용)</h2>
+          <div class="no-print" style="display:flex; gap:8px;">
+            <button class="btn primary sm" onclick="printElement('common-board-printable')">🖨️ 투표지 &amp; 타임라인 보드 인쇄</button>
+            <a class="btn sm" href="kits/04-공용-투표지-타임라인보드.html" target="_blank">📄 별도 파일로 열기 ↗</a>
+          </div>
+        </div>
+        <div class="vote-grid">
+          <div class="vote-slip"><div class="badge red">투표 용지 #1</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #2</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #3</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #4</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #5</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><h2>🕒 테이블 중앙 공용 알리바이 타임라인 기록 보드</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:14%;">시간 구간</th><th>용의자 1</th><th>용의자 2</th><th>용의자 3</th><th>용의자 4</th><th>용의자 5</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>사건 15분 전</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 10분 전</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 5분 전</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 발생 시점</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 직후</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>핵심 의심/비밀</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function switchSubtab(gid, sub, btn) {
+    const parent = document.getElementById('tab-' + gid);
+    parent.querySelectorAll('.subtab-panel').forEach(p => p.classList.remove('active'));
+    parent.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(gid + '-' + sub).classList.add('active');
+    btn.classList.add('active');
+  }
+  function switchChar(gid, idx, btn) {
+    const container = document.getElementById(gid + '-chars');
+    container.querySelectorAll('.char-sheet').forEach(s => s.classList.remove('active'));
+    container.querySelectorAll('.sheet-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(gid + '-char-' + idx).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleSpoiler(id, btn) {
+    const el = document.getElementById(id);
+    const open = el.classList.toggle('open');
+    btn.textContent = open ? '진상 숨기기' : '진상 공개하기';
+  }
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    const b = document.getElementById('themeBtn');
+    if (b) b.textContent = isLight ? '🌙 다크 모드' : '☀️ 라이트 모드';
+  }
+  function toggleCheck(cb) {
+    cb.closest('li').classList.toggle('done', cb.checked);
+  }
+  function printElement(elId) {
+    const src = document.getElementById(elId);
+    if (!src) return;
+    let stage = document.getElementById('print-stage');
+    if (!stage) {
+      stage = document.createElement('div');
+      stage.id = 'print-stage';
+      document.body.appendChild(stage);
+    }
+    stage.innerHTML = src.innerHTML;
+    document.body.classList.add('printing-single');
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove('printing-single');
+      stage.innerHTML = '';
+    }, 300);
+  }
+
+function previewKit(url, title) {
+  const box = document.getElementById('kit-preview-box');
+  document.getElementById('kit-preview-title').textContent = '👁️ ' + title;
+  document.getElementById('kit-preview-open').href = url;
+  document.getElementById('kit-preview-frame').src = url;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

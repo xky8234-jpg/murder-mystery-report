@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공용 투표지(5인분) &amp; 알리바이 타임라인 보드</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg-elev: #171a24;
+    --bg-card: #1d2130;
+    --bg-subtle: #252b3d;
+    --text: #eef1f7;
+    --text-muted: #9aa4bc;
+    --border: #2e364f;
+    --accent: #e11d48;
+    --accent-soft: rgba(225, 29, 72, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --cyan: #06b6d4;
+    --cyan-soft: rgba(6, 182, 212, 0.14);
+    --violet: #8b5cf6;
+    --violet-soft: rgba(139, 92, 246, 0.14);
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  }
+  body.light {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-subtle: #eef1f6;
+    --text: #141824;
+    --text-muted: #556075;
+    --border: #dce2ee;
+    --accent: #d91b42;
+    --accent-soft: rgba(217, 27, 66, 0.08);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.09);
+    --cyan: #0891b2;
+    --cyan-soft: rgba(8, 145, 178, 0.09);
+    --violet: #7c3aed;
+    --violet-soft: rgba(124, 58, 237, 0.09);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.09);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Segoe UI', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 26px 22px 90px; }
+  .hero {
+    background: linear-gradient(135deg, rgba(225,29,72,0.18), rgba(139,92,246,0.14) 55%, rgba(6,182,212,0.12));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .hero h1 { margin: 6px 0 8px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+  .hero p { margin: 0; color: var(--text-muted); max-width: 780px; font-size: 14.5px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--bg-subtle); color: var(--text); border: 1px solid var(--border);
+  }
+  .badge.red { background: var(--accent-soft); color: #fb7185; border-color: rgba(225,29,72,0.35); }
+  body.light .badge.red { color: var(--accent); }
+  .badge.amber { background: var(--amber-soft); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+  body.light .badge.amber { color: var(--amber); }
+  .badge.cyan { background: var(--cyan-soft); color: #22d3ee; border-color: rgba(6,182,212,0.35); }
+  body.light .badge.cyan { color: var(--cyan); }
+  .badge.violet { background: var(--violet-soft); color: #a78bfa; border-color: rgba(139,92,246,0.35); }
+  body.light .badge.violet { color: var(--violet); }
+  .badge.emerald { background: var(--emerald-soft); color: #34d399; border-color: rgba(16,185,129,0.35); }
+  body.light .badge.emerald { color: var(--emerald); }
+
+  .btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.sm { padding: 6px 10px; font-size: 12px; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Sticky main nav */
+  .nav-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    position: sticky; top: 10px; z-index: 50;
+    background: rgba(15, 17, 23, 0.88); backdrop-filter: blur(12px);
+    padding: 9px; border-radius: 15px; border: 1px solid var(--border);
+    margin-bottom: 22px; box-shadow: var(--shadow);
+  }
+  body.light .nav-tabs { background: rgba(255,255,255,0.92); }
+  .tab-btn {
+    cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--text-muted);
+    padding: 9px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    flex: 1 1 auto; text-align: center; white-space: nowrap; transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--bg-subtle); }
+  .tab-btn.active { background: var(--accent); color: #fff; box-shadow: 0 5px 15px rgba(225,29,72,0.28); }
+  .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Subtabs inside a game */
+  .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subtab-btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted);
+    padding: 8px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700; transition: all 0.14s;
+  }
+  .subtab-btn:hover { color: var(--text); }
+  .subtab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .subtab-panel { display: none; }
+  .subtab-panel.active { display: block; }
+
+  .section {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .section-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 0 0 15px; padding-bottom: 11px; border-bottom: 1px solid var(--border);
+  }
+  .section-title h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .section-sub { font-size: 12.5px; color: var(--text-muted); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 920px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 16px 18px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+  .card p, .card li { font-size: 13.5px; color: var(--text-muted); }
+  .card strong, .card b { color: var(--text); }
+
+  .game-banner { border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; border: 1px solid var(--border); }
+  .game-banner.g1 { background: linear-gradient(135deg, rgba(225,29,72,0.18), rgba(245,158,11,0.10)); }
+  .game-banner.g2 { background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(236,72,153,0.12)); }
+  .game-banner.g3 { background: linear-gradient(135deg, rgba(6,182,212,0.18), rgba(16,185,129,0.10)); }
+  .game-banner h2 { margin: 6px 0; font-size: 24px; font-weight: 800; }
+  .game-banner .hook { font-size: 15px; font-weight: 600; margin: 8px 0 12px; color: var(--text); }
+
+  .callout {
+    border-left: 4px solid var(--cyan); background: var(--cyan-soft);
+    padding: 13px 16px; border-radius: 0 10px 10px 0; font-size: 13.5px; margin: 12px 0;
+  }
+  .callout.red { border-left-color: var(--accent); background: var(--accent-soft); }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.violet { border-left-color: var(--violet); background: var(--violet-soft); }
+  .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+
+  /* Character Sheet Printable Box */
+  .sheet-selector { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sheet-btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; transition: all 0.14s;
+  }
+  .sheet-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .char-sheet {
+    display: none; background: var(--bg-card); border: 2px solid var(--border);
+    border-radius: 14px; padding: 22px 24px;
+  }
+  .char-sheet.active { display: block; }
+  .sheet-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 2px dashed var(--border); margin-bottom: 16px;
+  }
+  .sheet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .sheet-grid { grid-template-columns: 1fr; } }
+  .sheet-block {
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .sheet-block h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--text); }
+  .sheet-block p, .sheet-block li { font-size: 13.5px; color: var(--text-muted); margin: 4px 0; }
+  .culprit-box {
+    margin-top: 16px; border: 2px dashed var(--accent); background: var(--accent-soft);
+    border-radius: 12px; padding: 16px 18px;
+  }
+
+  /* Cutout Clue Cards */
+  .cut-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .cut-grid { grid-template-columns: 1fr; } }
+  .cut-card {
+    background: var(--bg-card); border: 2px dashed var(--border);
+    border-radius: 12px; padding: 16px; position: relative;
+  }
+  .cut-card .env-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px;
+    border-radius: 6px; margin-bottom: 7px; background: var(--bg-subtle); color: var(--amber);
+  }
+  .cut-card.fake { border-color: var(--accent); background: var(--accent-soft); }
+  .cut-card h4 { margin: 0 0 6px; font-size: 14.5px; }
+  .cut-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+
+  /* Special props printable */
+  .phone-mock {
+    max-width: 390px; margin: 0 auto; background: #0b0d14; color: #e2e8f0;
+    border: 3px solid #475569; border-radius: 24px; padding: 20px; font-family: monospace;
+  }
+  .letter-card {
+    background: #fffdf7; color: #292524; border: 1.5px dashed #d6d3d1;
+    border-radius: 10px; padding: 16px 18px; font-family: Georgia, 'Malgun Gothic', serif;
+  }
+  .letter-card h4 { margin: 0 0 8px; color: #9f1239; }
+  .letter-card p { margin: 0; color: #44403c; font-size: 13.5px; line-height: 1.75; }
+  .will-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 720px) { .will-grid { grid-template-columns: 1fr; } }
+  .will-piece {
+    background: #faf5e8; color: #1c1917; border: 2px dashed #a8a29e;
+    padding: 18px 14px; text-align: center; font-weight: 800; font-size: 14px; border-radius: 8px;
+  }
+
+  /* Script box */
+  .script-step {
+    background: var(--bg-card); border-left: 4px solid var(--violet);
+    border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 11px;
+  }
+  .script-step h4 { margin: 0 0 6px; font-size: 14px; color: var(--text); }
+  .script-step p { margin: 0; font-size: 13.5px; color: var(--text-muted); white-space: pre-line; }
+
+  /* Spoiler */
+  .spoiler-wrap { border: 1.5px dashed rgba(225,29,72,0.55); background: var(--accent-soft); border-radius: 14px; padding: 18px 20px; }
+  .spoiler-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spoiler-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(225,29,72,0.25); display: none; }
+  .spoiler-body.open { display: block; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--bg-subtle); font-weight: 700; color: var(--text); white-space: nowrap; }
+  td { color: var(--text-muted); }
+  td strong { color: var(--text); }
+
+  /* Timeline */
+  .timeline { border-left: 2px solid var(--border); margin: 8px 0 0 8px; padding-left: 18px; }
+  .tl-item { position: relative; margin-bottom: 14px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -24px; top: 6px; width: 10px; height: 10px;
+    border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-elev);
+  }
+  .tl-time { font-size: 12px; font-weight: 800; color: var(--amber); }
+  .tl-title { font-size: 14px; font-weight: 800; color: var(--text); margin: 2px 0; }
+  .tl-text { font-size: 13.5px; color: var(--text-muted); }
+
+  .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--bg-card); border: 1px solid var(--border); padding: 10px 12px; border-radius: 9px; font-size: 13.5px;
+  }
+  .check-list input[type="checkbox"] { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+  .check-list li.done span { text-decoration: line-through; opacity: 0.55; }
+  ul.clean { margin: 6px 0 0; padding-left: 18px; }
+  ul.clean li { margin-bottom: 6px; font-size: 13.5px; color: var(--text-muted); }
+  ul.clean li strong { color: var(--text); }
+
+  /* Vote & Board */
+  .vote-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 820px) { .vote-grid { grid-template-columns: repeat(2, 1fr); } }
+  .vote-slip {
+    border: 2px dashed var(--border); background: var(--bg-card);
+    border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .vote-slip .line { border-bottom: 1.5px solid var(--text-muted); height: 28px; margin: 10px 0 6px; }
+
+  /* Isolated single-sheet print support */
+  body.printing-single * { visibility: hidden !important; }
+  body.printing-single #print-stage,
+  body.printing-single #print-stage * { visibility: visible !important; }
+  body.printing-single #print-stage {
+    position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important;
+    background: #fff !important; color: #111 !important; padding: 20px !important;
+  }
+  body.printing-single #print-stage .btn { display: none !important; }
+  #print-stage { display: none; }
+  body.printing-single #print-stage { display: block !important; }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    .nav-tabs, .hero-actions, .subtabs, .sheet-selector, .no-print { display: none !important; }
+    .section, .card, .char-sheet, .sheet-block, .cut-card {
+      background: #fff !important; color: #111 !important; border-color: #bbb !important; box-shadow: none !important;
+    }
+    .card p, .card li, .sheet-block p, .sheet-block li, .cut-card p, td, .tl-text { color: #222 !important; }
+    .page-break { page-break-before: always; }
+  }
+</style>
+</head>
+<body class="light">
+<div class="container">
+  <div class="hero no-print" style="padding:18px 22px;">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row"><span class="badge red">인쇄 전용 개별 파일</span><span class="badge cyan">5인 유튜브 머더미스터리 키트</span></div>
+        <h1 style="font-size:22px; margin:2px 0;">공용 투표지(5인분) &amp; 알리바이 타임라인 보드</h1>
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="../index.html">← 통합 마스터 리포트로</a>
+        <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙 다크 모드</button>
+        <button class="btn primary" onclick="window.print()">🖨️ 전체 인쇄 / PDF 저장</button>
+      </div>
+    </div>
+  </div>
+  
+    <div id="common-board-printable">
+      <div class="section">
+        <div class="section-title">
+          <h2>🗳️ 공용 최종 범인 지목 투표지 (5장 잘라서 사용)</h2>
+          <div class="no-print" style="display:flex; gap:8px;">
+            <button class="btn primary sm" onclick="printElement('common-board-printable')">🖨️ 투표지 &amp; 타임라인 보드 인쇄</button>
+            <a class="btn sm" href="kits/04-공용-투표지-타임라인보드.html" target="_blank">📄 별도 파일로 열기 ↗</a>
+          </div>
+        </div>
+        <div class="vote-grid">
+          <div class="vote-slip"><div class="badge red">투표 용지 #1</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #2</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #3</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #4</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+          <div class="vote-slip"><div class="badge red">투표 용지 #5</div><p style="font-size:12px; margin:6px 0;">내가 지목하는 진짜 범인</p><div class="line"></div><p style="font-size:11px; color:var(--text-muted); margin:0;">지목자 서명: ________</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><h2>🕒 테이블 중앙 공용 알리바이 타임라인 기록 보드</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:14%;">시간 구간</th><th>용의자 1</th><th>용의자 2</th><th>용의자 3</th><th>용의자 4</th><th>용의자 5</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>사건 15분 전</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 10분 전</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 5분 전</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 발생 시점</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>사건 직후</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td><strong>핵심 의심/비밀</strong></td><td>&nbsp;<br>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+</div>
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function switchSubtab(gid, sub, btn) {
+    const parent = document.getElementById('tab-' + gid);
+    parent.querySelectorAll('.subtab-panel').forEach(p => p.classList.remove('active'));
+    parent.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(gid + '-' + sub).classList.add('active');
+    btn.classList.add('active');
+  }
+  function switchChar(gid, idx, btn) {
+    const container = document.getElementById(gid + '-chars');
+    container.querySelectorAll('.char-sheet').forEach(s => s.classList.remove('active'));
+    container.querySelectorAll('.sheet-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(gid + '-char-' + idx).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleSpoiler(id, btn) {
+    const el = document.getElementById(id);
+    const open = el.classList.toggle('open');
+    btn.textContent = open ? '진상 숨기기' : '진상 공개하기';
+  }
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    const b = document.getElementById('themeBtn');
+    if (b) b.textContent = isLight ? '🌙 다크 모드' : '☀️ 라이트 모드';
+  }
+  function toggleCheck(cb) {
+    cb.closest('li').classList.toggle('done', cb.checked);
+  }
+  function printElement(elId) {
+    const src = document.getElementById(elId);
+    if (!src) return;
+    let stage = document.getElementById('print-stage');
+    if (!stage) {
+      stage = document.createElement('div');
+      stage.id = 'print-stage';
+      document.body.appendChild(stage);
+    }
+    stage.innerHTML = src.innerHTML;
+    document.body.classList.add('printing-single');
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove('printing-single');
+      stage.innerHTML = '';
+    }, 300);
+  }
+</script>
+</body>
+</html>
