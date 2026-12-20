@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3f2ee"/><stop offset="100%" stop-color="#dfddd6"/></linearGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="215" cy="340" rx="140" ry="26" fill="#000" opacity="0.09"/>
+  <ellipse cx="445" cy="336" rx="95" ry="22" fill="#000" opacity="0.08"/>
+  <!-- Stacked 4 cream envelopes -->
+  <g transform="rotate(-7 210 270)">
+    <rect x="95" y="198" width="215" height="128" rx="8" fill="#fefcf7" stroke="#d6d3d1" stroke-width="2.5"/>
+    <polyline points="95,204 202,272 310,204" fill="none" stroke="#e7e5e4" stroke-width="2.5"/>
+  </g>
+  <g transform="rotate(-2 215 262)">
+    <rect x="108" y="182" width="215" height="128" rx="8" fill="#fffdf9" stroke="#d6d3d1" stroke-width="2.5"/>
+    <polyline points="108,188 215,256 323,188" fill="none" stroke="#e7e5e4" stroke-width="2.5"/>
+  </g>
+  <g transform="rotate(3 220 250)">
+    <rect x="116" y="166" width="215" height="128" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="2.5"/>
+    <polyline points="116,172 223,240 331,172" fill="none" stroke="#e5e7eb" stroke-width="2.5"/>
+    <rect x="208" y="166" width="18" height="128" fill="#be123c" opacity="0.88"/>
+    <circle cx="217" cy="230" r="14" fill="#9f1239"/>
+  </g>
+  <!-- Acrylic Tip Box -->
+  <rect x="374" y="162" width="144" height="162" rx="12" fill="#ffffff" fill-opacity="0.58" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="386" y="176" width="120" height="10" rx="5" fill="#475569"/>
+  <rect x="404" y="240" width="84" height="54" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" transform="rotate(-6 446 267)"/>
+  <rect x="412" y="258" width="78" height="48" rx="5" fill="#fce7f3" stroke="#ec4899" stroke-width="2" transform="rotate(5 451 282)"/>
+</svg>

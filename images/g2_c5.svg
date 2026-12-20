@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e5e2dd"/>
+          <stop offset="100%" stop-color="#cfcac2"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="38%" r="52%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="400" height="400" fill="url(#bg)"/>
+      <rect width="400" height="400" fill="url(#glow)"/>
+      <!-- Soft shadow halo -->
+      <circle cx="200" cy="172" r="98" fill="#7c3aed" opacity="0.09"/>
+      <!-- Shoulders / Outfit -->
+      <path d="M68,400 C74,312 122,268 200,268 C278,268 326,312 332,400 Z" fill="#d6cfc7"/>
+      <path d="M168,268 L200,322 L232,268 Z" fill="#f5f5f4" opacity="0.92"/>
+      
+      <!-- Neck -->
+      <rect x="180" y="222" width="40" height="52" rx="16" fill="#e6c4ae"/>
+      <!-- Head -->
+      <ellipse cx="200" cy="172" rx="54" ry="66" fill="#f1d3be"/>
+      <!-- Hair -->
+      <path d="M124,160 C122,92 160,68 200,68 C240,68 278,92 276,160 L282,272 C264,274 252,262 246,245 L245,175 C235,134 220,122 200,122 C180,122 165,134 155,175 L154,245 C148,262 136,274 118,272 Z" fill="#231f24"/>
+      <!-- Minimalist Facial Features -->
+      <ellipse cx="176" cy="168" rx="4.2" ry="3.2" fill="#1f2937"/>
+      <ellipse cx="224" cy="168" rx="4.2" ry="3.2" fill="#1f2937"/>
+      <path d="M162,154 Q176,149 189,153" fill="none" stroke="#2c2a29" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M211,153 Q224,149 238,154" fill="none" stroke="#2c2a29" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M198,176 Q195,190 202,193" fill="none" stroke="#caa086" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M186,208 Q200,213 214,208" fill="none" stroke="#b97b6d" stroke-width="2.6" stroke-linecap="round"/>
+      
+      <path d="M272,334 L318,288" stroke="#6d28d9" stroke-width="7" stroke-linecap="round"/><polygon points="272,334 261,345 278,340" fill="#1f2937"/>
+    </svg>

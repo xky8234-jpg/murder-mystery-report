@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e2e8ea"/>
+          <stop offset="100%" stop-color="#cbd6db"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="38%" r="52%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="400" height="400" fill="url(#bg)"/>
+      <rect width="400" height="400" fill="url(#glow)"/>
+      <!-- Soft shadow halo -->
+      <circle cx="200" cy="172" r="98" fill="#0f766e" opacity="0.09"/>
+      <!-- Shoulders / Outfit -->
+      <path d="M68,400 C74,312 122,268 200,268 C278,268 326,312 332,400 Z" fill="#f8fafc"/>
+      <path d="M168,268 L200,322 L232,268 Z" fill="#f5f5f4" opacity="0.92"/>
+      <polygon points="200,268 188,284 200,368 212,284" fill="#0f766e" opacity="0.9"/>
+      <!-- Neck -->
+      <rect x="180" y="222" width="40" height="52" rx="16" fill="#e6c4ae"/>
+      <!-- Head -->
+      <ellipse cx="200" cy="172" rx="54" ry="66" fill="#f1d3be"/>
+      <!-- Hair -->
+      <path d="M138,152 C136,96 164,76 202,76 C242,76 264,98 262,152 C254,132 238,118 214,116 C185,114 158,128 138,152 Z" fill="#1e222b"/>
+      <!-- Minimalist Facial Features -->
+      <ellipse cx="176" cy="168" rx="4.2" ry="3.2" fill="#1f2937"/>
+      <ellipse cx="224" cy="168" rx="4.2" ry="3.2" fill="#1f2937"/>
+      <path d="M162,154 Q176,149 189,153" fill="none" stroke="#2c2a29" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M211,153 Q224,149 238,154" fill="none" stroke="#2c2a29" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M198,176 Q195,190 202,193" fill="none" stroke="#caa086" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M186,208 Q200,213 214,208" fill="none" stroke="#b97b6d" stroke-width="2.6" stroke-linecap="round"/>
+      
+        <rect x="150" y="156" width="38" height="24" rx="8" fill="none" stroke="#374151" stroke-width="3"/>
+        <rect x="212" y="156" width="38" height="24" rx="8" fill="none" stroke="#374151" stroke-width="3"/>
+        <line x1="188" y1="167" x2="212" y2="167" stroke="#374151" stroke-width="3"/>
+        
+      
+    </svg>

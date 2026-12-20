@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2f3f5"/><stop offset="100%" stop-color="#dde0e6"/></linearGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="185" cy="340" rx="72" ry="18" fill="#000" opacity="0.1"/>
+  <!-- Amber pill bottle -->
+  <rect x="135" y="176" width="100" height="158" rx="16" fill="#b45309" opacity="0.9"/>
+  <rect x="143" y="138" width="84" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+  <rect x="146" y="218" width="78" height="72" rx="6" fill="#fffbeb" opacity="0.95"/>
+  <!-- Scattered capsules/tablets -->
+  <circle cx="256" cy="322" r="11" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <circle cx="282" cy="330" r="11" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <!-- Torn parchment will pieces -->
+  <polygon points="324,132 436,126 426,214 334,224 316,184" fill="#fffdf7" stroke="#cbd5e1" stroke-width="2.5"/>
+  <polygon points="446,136 534,148 524,234 438,224" fill="#fffdf7" stroke="#cbd5e1" stroke-width="2.5"/>
+  <polygon points="334,238 440,232 452,324 328,318" fill="#fffdf7" stroke="#cbd5e1" stroke-width="2.5"/>
+  <g stroke="#9ca3af" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <line x1="342" y1="162" x2="412" y2="158"/><line x1="344" y1="184" x2="404" y2="180"/>
+    <line x1="458" y1="170" x2="510" y2="176"/><line x1="354" y1="268" x2="424" y2="266"/>
+  </g>
+</svg>

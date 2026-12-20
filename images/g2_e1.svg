@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f0ec"/><stop offset="100%" stop-color="#dedbd4"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#tb)"/>
+  <ellipse cx="300" cy="318" rx="235" ry="44" fill="#000" opacity="0.08"/>
+  <rect x="64" y="255" width="472" height="58" rx="14" fill="#312e81" opacity="0.88"/>
+  <rect x="74" y="263" width="452" height="42" rx="10" fill="#3730a3"/>
+  <!-- 5 identical silver rings -->
+  <g stroke="url(#ring)" stroke-width="11" fill="none">
+    <circle cx="132" cy="240" r="32"/><circle cx="216" cy="240" r="32"/><circle cx="300" cy="240" r="32"/><circle cx="384" cy="240" r="32"/><circle cx="468" cy="240" r="32"/>
+  </g>
+  <g fill="#ffffff" opacity="0.9">
+    <polygon points="132,197 140,206 132,213 124,206"/>
+    <polygon points="216,197 224,206 216,213 208,206"/>
+    <polygon points="300,197 308,206 300,213 292,206"/>
+    <polygon points="384,197 392,206 384,213 376,206"/>
+    <polygon points="468,197 476,206 468,213 460,206"/>
+  </g>
+</svg>

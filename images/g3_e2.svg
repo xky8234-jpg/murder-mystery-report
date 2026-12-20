@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eef2f6"/><stop offset="100%" stop-color="#d8e1ea"/></linearGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <ellipse cx="300" cy="348" rx="130" ry="24" fill="#000" opacity="0.12"/>
+  <!-- Holographic sound wave arcs -->
+  <g fill="none" stroke="#0891b2" stroke-width="4" stroke-linecap="round" opacity="0.7">
+    <path d="M135,148 Q165,98 195,148 T255,148 T315,148 T375,148 T435,148 T465,148"/>
+  </g>
+  <g stroke="#06b6d4" stroke-width="6" stroke-linecap="round" opacity="0.85">
+    <line x1="210" y1="138" x2="210" y2="158"/><line x1="234" y1="120" x2="234" y2="176"/>
+    <line x1="258" y1="104" x2="258" y2="192"/><line x1="282" y1="124" x2="282" y2="172"/>
+    <line x1="306" y1="92" x2="306" y2="204"/><line x1="330" y1="118" x2="330" y2="178"/>
+    <line x1="354" y1="108" x2="354" y2="188"/><line x1="378" y1="132" x2="378" y2="164"/>
+  </g>
+  <!-- Smart Speaker -->
+  <rect x="216" y="220" width="168" height="122" rx="28" fill="#1e293b"/>
+  <ellipse cx="300" cy="228" rx="76" ry="14" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+</svg>
