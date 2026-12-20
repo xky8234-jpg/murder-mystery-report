@@ -137,9 +137,17 @@
 
   .truth-card {
     background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 14px;
-    padding: 20px 22px; margin-bottom: 18px;
+    padding: 18px 22px; margin-bottom: 18px;
   }
-  .truth-card h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; color: #be123c; }
+  .truth-card h2 { margin: 0; font-size: 17.5px; font-weight: 800; color: #be123c; }
+  .truth-body { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid #fecdd3; }
+  .truth-body.open { display: block; }
+  .reveal-chip {
+    cursor: pointer; display: inline-block; font-size: 12.5px; font-weight: 700;
+    color: #be123c; background: #fff1f2; border: 1px solid #fecdd3;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .reveal-chip:hover { background: #ffe4e6; }
   .round-mini {
     background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 13px 14px;
   }
@@ -196,9 +204,9 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">틀 검토용 · 범인 공개 버전 · 5인 테이블 전용</div>
+    <div class="eyebrow">틀 검토용 · 5인 테이블 전용 · 탐정 없음</div>
     <h1>5인 머더미스터리 3종 안내서</h1>
-    <p class="lead">각 게임에서 <strong>등장인물 사진</strong>을 누르면 해당 인물의 <strong>캐릭터별 룰북</strong>이 바로 열리고, 아래에서 <strong>범인·트릭·라운드별 단서</strong>까지 한눈에 확인할 수 있습니다.</p>
+    <p class="lead">첫 화면에서는 범인을 가려두었습니다. 단서와 인물 정보를 보며 먼저 추론해 본 뒤, <strong>등장인물 사진(캐릭터별 룰북)</strong>이나 하단 <strong>범인 공개하기</strong> 버튼으로 정답을 확인해 보세요.</p>
   </header>
 
   <nav>
@@ -217,9 +225,9 @@
             <div class="tag">게임 01 · 크리에이터 서스펜스</div>
             <h3>구독자 300만, 마지막 라이브</h3>
             <p>300만 유튜버의 폭로 생방송 중 3분 정전. 불이 켜지자 그는 텀블러를 마시고 쓰러졌다.</p>
-            <div class="meta-line">난이도 중상 · 60분 · <strong style="color:#be123c;">범인: 박지민</strong></div>
+            <div class="meta-line">난이도 중상 · 60분 · <strong>범인: ??? (게임 안에서 추론)</strong></div>
             <div style="margin-top:auto; padding-top:8px;">
-              <button class="btn dark" style="width:100%;" onclick="go('game1', 1)">인물별 룰북 · 단서 · 진상 보기 →</button>
+              <button class="btn dark" style="width:100%;" onclick="go('game1', 1)">인물별 룰북 · 단서 보기 →</button>
             </div>
           </div>
         </div>
@@ -230,9 +238,9 @@
             <div class="tag">게임 02 · 연애 예능 블랙코미디</div>
             <h3>50억의 유산과 5명의 약혼자</h3>
             <p>연애 리얼리티 마지막 밤, 50억 자산가가 와인을 마시고 사망했다. 그런데 5명 전원이 똑같은 약혼반지를 꺼낸다.</p>
-            <div class="meta-line">난이도 중 · 55분 (입문 추천) · <strong style="color:#be123c;">범인: 한소율</strong></div>
+            <div class="meta-line">난이도 중 · 55분 (입문 추천) · <strong>범인: ??? (게임 안에서 추론)</strong></div>
             <div style="margin-top:auto; padding-top:8px;">
-              <button class="btn dark" style="width:100%;" onclick="go('game2', 2)">인물별 룰북 · 단서 · 진상 보기 →</button>
+              <button class="btn dark" style="width:100%;" onclick="go('game2', 2)">인물별 룰북 · 단서 보기 →</button>
             </div>
           </div>
         </div>
@@ -243,22 +251,22 @@
             <div class="tag">게임 03 · 정통 밀실 추리 · AI 트릭</div>
             <h3>제7의 상속인: AI 유언장과 밀실의 만찬</h3>
             <p>AI 기업 회장이 만찬 중 사망했다. 9시 10분까지 분명 목소리가 들렸는데, 직후 AI 유언장이 재생된다.</p>
-            <div class="meta-line">난이도 상 · 70분 (추리 추천) · <strong style="color:#be123c;">범인: 강현우</strong></div>
+            <div class="meta-line">난이도 상 · 70분 (추리 추천) · <strong>범인: ??? (게임 안에서 추론)</strong></div>
             <div style="margin-top:auto; padding-top:8px;">
-              <button class="btn dark" style="width:100%;" onclick="go('game3', 3)">인물별 룰북 · 단서 · 진상 보기 →</button>
+              <button class="btn dark" style="width:100%;" onclick="go('game3', 3)">인물별 룰북 · 단서 보기 →</button>
             </div>
           </div>
         </div>
         </div>
     <div class="card">
-      <h2>한눈에 비교하기 (틀 검토용 · 범인 공개)</h2>
+      <h2>한눈에 비교하기 (범인은 눌러서 확인)</h2>
       <div style="overflow-x:auto;">
         <table>
           <thead><tr><th>게임</th><th>분위기</th><th>외부 탐정</th><th>진짜 범인</th></tr></thead>
           <tbody>
-            <tr><td><strong>1. 구독자 300만, 마지막 라이브</strong></td><td>현실 서스펜스 · 정전 배신극</td><td>AI 수사봇 'K-MIND'</td><td><strong style="color:#be123c;">박지민</strong> (공동창업자·베프)</td></tr>
-            <tr><td><strong>2. 50억의 유산과 5명의 약혼자</strong></td><td>연애 예능 · 웃음 폭발 막장극</td><td>익명 라이브 제보함</td><td><strong style="color:#be123c;">한소율</strong> (프리랜서 작가)</td></tr>
-            <tr><td><strong>3. 제7의 상속인: AI 유언장</strong></td><td>정통 밀실 추리 · 시간표 퍼즐</td><td>사설탐정 긴급 전화</td><td><strong style="color:#be123c;">강현우</strong> (20년 차 수행비서)</td></tr>
+            <tr><td><strong>1. 구독자 300만, 마지막 라이브</strong></td><td>현실 서스펜스 · 정전 배신극</td><td>AI 수사봇 'K-MIND'</td><td><span class="reveal-chip" onclick="this.textContent='박지민 (공동창업자·베프)'">🔍 눌러서 확인</span></td></tr>
+            <tr><td><strong>2. 50억의 유산과 5명의 약혼자</strong></td><td>연애 예능 · 웃음 폭발 막장극</td><td>익명 라이브 제보함</td><td><span class="reveal-chip" onclick="this.textContent='한소율 (프리랜서 작가)'">🔍 눌러서 확인</span></td></tr>
+            <tr><td><strong>3. 제7의 상속인: AI 유언장</strong></td><td>정통 밀실 추리 · 시간표 퍼즐</td><td>사설탐정 긴급 전화</td><td><span class="reveal-chip" onclick="this.textContent='강현우 (20년 차 수행비서)'">🔍 눌러서 확인</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -270,7 +278,7 @@
         <div class="tag">게임 01 · 크리에이터 서스펜스 · 난이도 중상 · 60분</div>
         <h2>구독자 300만, 마지막 라이브</h2>
         <p class="quote">"300만 유튜버의 폭로 생방송 중 3분 정전. 불이 켜지자 그는 텀블러를 마시고 쓰러졌다."</p>
-        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">사이버 렉카 폭로에 시달리던 300만 유튜버 강태오(31)가 &#x27;오늘 라이브에서 모든 배후를 밝히겠다&#x27;고 선언했다. 방송 10분 만에 3분간 정전이 발생했고, 복구 직후 그는 테이블 위 텀블러를 마시고 30초 만에 사망했다.</p>
+        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">사이버 렉카 폭로에 시달리던 300만 유튜버 강태오(31)의 마지막 라이브 밤, 3분 정전 직후 벌어진 미스터리 사망 사건.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn blue" id="rb-btn-game1" onclick="toggleGameRulebook('game1')">📖 공통 룰북 펼치기</button>
           <button class="btn" onclick="go('home', 0)">← 전체 보기</button>
@@ -302,6 +310,11 @@
     </div>
 
     <div class="card">
+      <h2>사건 배경 및 전체 개요</h2>
+      <p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">대한민국 최정상 크리에이터 채널 〈태오TV〉 대표 강태오(31). 화려한 성공 뒤에 숨겨진 뒷광고와 인성 논란을 집요하게 파헤치는 익명 사이버 렉카 〈진실의 눈〉 때문에 채널은 벼랑 끝에 몰렸다. 며칠간 잠적했던 강태오는 돌연 생방송 공지를 올린다. &#x27;오늘 밤 10시 마지막 라이브에서 모든 비리의 배후와 〈진실의 눈〉 실명을 밝히고 은퇴하겠습니다.&#x27;</p><p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">방송을 앞두고 스튜디오 테이블에 5명이 둘러앉았다. 개국공신 편집자 한시우, 모든 계약을 쥔 총괄 매니저 서윤아, 1억 협찬을 건 바이오헬스 최도현 팀장, 갑자기 합방에 불려온 라이징 스타 유하린, 그리고 10년 지기 공동창업자 박지민. 생방송 시작 10분 만인 22시 10분, 스튜디오 전체의 불이 꺼지며 3분간 완전한 암흑에 빠졌다.</p><p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">정확히 3분 뒤 불이 켜졌을 때, 강태오는 긴장을 풀려는 듯 테이블 위 개인 텀블러를 한 모금 마셨다. 그러나 마시자마자 극심한 땅콩 알레르기 발작이 찾아왔고, 강태오는 외투에서 늘 지니던 응급 자가주사기(에피펜)를 꺼내 스스로 허벅지에 찔렀다. 하지만 호흡이 돌아오기는커녕 정확히 30초 만에 심정지로 숨을 거뒀다. 암흑 속 3분 동안, 테이블의 5명은 도대체 무슨 짓을 벌인 걸까?</p>
+    </div>
+
+    <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
         <h2 style="margin:0;">등장인물 5명 (사진 클릭 → 캐릭터별 룰북 바로 열기)</h2>
         <span style="font-size:12.5px; color:#6b7280;">탐정 없음 · 전원 용의자</span>
@@ -312,7 +325,7 @@
             <div class="char-name">한시우 (27)</div>
             <div class="char-role">메인 편집자</div>
             <p class="char-bio">5년 차 개국공신. 방송 직전까지 테이블 세팅을 도왔다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game1', 1)">
           <img src="images/g1_c2.jpg" alt="서윤아 (29)">
@@ -320,7 +333,7 @@
             <div class="char-name">서윤아 (29)</div>
             <div class="char-role">총괄 매니저</div>
             <p class="char-bio">스케줄·광고 총괄. 오늘 라이브를 끝까지 반대했다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game1', 2)">
           <img src="images/g1_c3.jpg" alt="최도현 (34)">
@@ -328,7 +341,7 @@
             <div class="char-name">최도현 (34)</div>
             <div class="char-role">협찬사 팀장</div>
             <p class="char-bio">오늘 방송 메인 스폰서. 처음 스튜디오를 방문했다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game1', 3)">
           <img src="images/g1_c4.jpg" alt="유하린 (24)">
@@ -336,15 +349,15 @@
             <div class="char-name">유하린 (24)</div>
             <div class="char-role">게스트 크리에이터</div>
             <p class="char-bio">라이징 스타. 친분이 없는데 갑자기 합방에 참여했다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
-        </div><div class="char-card is-culprit" onclick="openCharBooklet('game1', 4)">
+        </div><div class="char-card" onclick="openCharBooklet('game1', 4)">
           <img src="images/g1_c5.jpg" alt="박지민 (31)">
           <div class="char-card-body">
-            <div class="char-name">박지민 (31)<span class="culprit-pill">범인</span></div>
+            <div class="char-name">박지민 (31)</div>
             <div class="char-role">공동창업자 · 베프</div>
             <p class="char-bio">10년 지기 친구이자 지분 20% 보유. 가장 크게 충격받았다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div></div>
     </div>
@@ -375,12 +388,21 @@
         </div></div>
     </div>
 
-    <div class="truth-card">
-      <h2>🔍 사건 진상 &amp; 범인 정리 (기획 확인용)</h2>
-      <p style="margin:0 0 6px; font-size:15px;"><strong>진짜 범인:</strong> 박지민 (공동창업자 · 10년 지기 베프)</p>
-      <p style="margin:0 0 6px; font-size:14px;"><strong>범행 트릭:</strong> 22:07 유하린 가방에서 예비 인슐린 절도 → 22:09 강태오 외투 속 에피펜을 인슐린으로 교체 + 차단기 3분 타이머 설치 → 22:10 정전 때 텀블러 빨대 끝에만 땅콩 가루 도포 → 강태오가 알레르기 발작으로 스스로 에피펜(인슐린)을 찔러 급성 저혈당 쇼크사.</p>
-      <p style="margin:0 0 14px; font-size:14px;"><strong>혼선 구조:</strong> 1R 한시우(수면제 투여) &amp; 최도현(자기가 땅콩 캔 바꿔 죽인 줄 알고 패닉!) → 2R 서윤아(폰 지문·사진 삭제) → 3R 유하린(자기 인슐린이 흉기!) 순으로 4명 전원이 차례대로 1순위 용의자가 됩니다!</p>
+    <div class="card">
+      <h2>라운드별 공개 단서 (추론해보기!)</h2>
       <div class="grid-3"><div class="round-mini"><h4>1라운드 (봉투 A)</h4><ul class="simple" style="padding-left:16px;"><li><strong>간이 독물 검사서:</strong> 피해자 텀블러 속 에너지 드링크에서 고용량 수면제(졸피뎀)가 검출됐다. 단, 성인이 이 양만으로 30초 만에 사망할 수는 없다.</li><li><strong>현장 응급 처치 기록:</strong> 피해자는 텀블러를 마신 직후 심한 알레르기 발작(호흡곤란·발진)을 일으켰고, 스스로 주머니에서 에피펜(자가주사기)을 꺼내 허벅지에 찌른 뒤 30초 만에 심정지가 왔다.</li><li><strong>스튜디오 차단기 확인서:</strong> 22:10 정전은 우연이 아니었다. 복도 차단기함에 무선 타이머 릴레이가 설치되어 있었으며, 22:09경 작동 예약되어 3분 뒤 자동 복구되었다.</li><li><strong>테이블 음료 캔 2개 감식:</strong> 테이블 위 개봉된 캔 2개 중 &#x27;미표기 땅콩 오일 불량 샘플 캔&#x27;은 서윤아 쪽에 놓여 있었고, 강태오 텀블러에 부어진 캔은 일반 정상 제품이었다.</li></ul></div><div class="round-mini"><h4>2라운드 (봉투 B)</h4><ul class="simple" style="padding-left:16px;"><li><strong>피해자 스마트폰 포렌식:</strong> 22:11 정전 중 누군가 비밀번호를 해제하고 &#x27;뒷광고 리베이트 계약서&#x27; 사진 3장을 삭제했다. 삭제 직전 메모장 화면에 남은 마지막 초성은 [ ㅈㅅㅇㄴ ]이었다.</li><li><strong>사이버 렉카 〈진실의 눈〉 DM:</strong> 사망 1시간 전 강태오 → 〈진실의 눈〉: &#x27;네 IP랑 딥페이크 음성 합성 로그 다 확보했다. 오늘 10시 라이브에서 실명 까고 경찰에 넘긴다.&#x27;</li><li><strong>텀블러 빨대 정밀 감식:</strong> 놀라운 결과: 텀블러 내부 액체에서는 땅콩 성분이 0%였다! 땅콩 분말은 오직 &#x27;빨대 입구 바깥쪽&#x27;과 피해자 입술에서만 검출되었다.</li><li><strong>피해자 지갑 메모:</strong> &#x27;유하린 딥페이크 원본을 나한테 익명으로 보내 협박을 유도한 놈이 〈진실의 눈〉이었다. 오늘 하린이한테 오해 풀고 같이 고소해야지.&#x27; (→ 유하린의 원한이 오해였음이 밝혀짐)</li></ul></div><div class="round-mini"><h4>3라운드 (봉투 C · 대반전)</h4><ul class="simple" style="padding-left:16px;"><li><strong>[긴급] 최종 부검 소견 (대반전!):</strong> 피해자의 진짜 사인은 알레르기도 수면제도 아니다! 직접 사인은 &#x27;초고용량 인슐린 주입에 의한 급성 저혈당 쇼크&#x27;. 피해자가 스스로 찌른 에피펜 내부 약물이 인슐린으로 교체되어 있었다!</li><li><strong>인슐린 처방 번호 조회:</strong> 에피펜에서 검출된 인슐린의 제조·처방 번호를 조회한 결과, 출연자 &#x27;유하린&#x27;의 개인 처방 인슐린과 100% 일치한다!</li><li><strong>대기실 복도 CCTV 로그:</strong> 22:07 박지민이 유하린의 가방을 대신 들고 대기실에 2분간 단독 체류 / 22:08 한시우 스튜디오 테이블 단독 접근 / 22:09 박지민이 피해자 외투(에피펜 보관)를 들고 복도 차단기 앞 통과.</li><li><strong>〈진실의 눈〉 영상 메타데이터:</strong> 〈진실의 눈〉 폭로 영상 원본 프로젝트에서 &#x27;태오TV 창립자 전용 공용 클라우드(접근 권한: 강태오, 박지민 단 2명)&#x27;의 전용 효과음 소스 경로가 발견되었다!</li></ul></div></div>
+    </div>
+
+    <div class="truth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2>🔒 진짜 범인 &amp; 사건 진상 (추론 후 눌러서 확인!)</h2>
+        <button class="btn" style="border-color:#fda4af; color:#be123c;" id="tr-btn-game1" onclick="toggleTruth('game1')">범인 공개하기</button>
+      </div>
+      <div id="tr-body-game1" class="truth-body">
+        <p style="margin:0 0 6px; font-size:15px;"><strong>진짜 범인:</strong> 박지민 (공동창업자 · 10년 지기 베프)</p>
+        <p style="margin:0 0 6px; font-size:14px;"><strong>범행 트릭:</strong> 22:07 유하린 가방에서 예비 인슐린 절도 → 22:09 강태오 외투 속 에피펜을 인슐린으로 교체 + 차단기 3분 타이머 설치 → 22:10 정전 때 텀블러 빨대 끝에만 땅콩 가루 도포 → 강태오가 알레르기 발작으로 스스로 에피펜(인슐린)을 찔러 급성 저혈당 쇼크사.</p>
+        <p style="margin:0; font-size:14px;"><strong>혼선 구조:</strong> 1R 한시우(수면제 투여) &amp; 최도현(자기가 땅콩 캔 바꿔 죽인 줄 알고 패닉!) → 2R 서윤아(폰 지문·사진 삭제) → 3R 유하린(자기 인슐린이 흉기!) 순으로 4명 전원이 차례대로 1순위 용의자가 됩니다!</p>
+      </div>
     </div>
 
     <div class="card">
@@ -394,7 +416,7 @@
         <div class="tag">게임 02 · 연애 예능 블랙코미디 · 난이도 중 · 55분 (입문 추천)</div>
         <h2>50억의 유산과 5명의 약혼자</h2>
         <p class="quote">"연애 리얼리티 마지막 밤, 50억 자산가가 와인을 마시고 사망했다. 그런데 5명 전원이 똑같은 약혼반지를 꺼낸다."</p>
-        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">연애 예능 〈마지막 프로포즈〉 마지막 밤. 50억 자산가 최서진(34)이 출연자 5명과 축배를 든 직후 독극물로 즉사했다. 와인은 5명 눈앞에서 한 병에서 따라졌고, 오직 피해자의 잔에서만 독이 검출됐다.</p>
+        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">초호화 연애 예능 최종 선택의 밤, 5명 눈앞에서 따른 와인을 마시고 사망한 50억 자산가와 5명의 비밀 약혼자들.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn blue" id="rb-btn-game2" onclick="toggleGameRulebook('game2')">📖 공통 룰북 펼치기</button>
           <button class="btn" onclick="go('home', 0)">← 전체 보기</button>
@@ -426,6 +448,11 @@
     </div>
 
     <div class="card">
+      <h2>사건 배경 및 전체 개요</h2>
+      <p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">소수만 초대받는 초호화 비공개 연애 리얼리티 〈마지막 프로포즈〉. 자수성가한 50억 자산가 최서진(34)의 마음을 얻기 위해 매력적인 출연자 5명이 한 저택에 모였다. 달콤한 데이트와 비밀 러브레터가 오간 끝에 드디어 대망의 &#x27;최종 선택의 밤&#x27;이 찾아왔다.</p><p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">VIP 라운지 테이블에 모인 5명 — 스타트업 대표 김도윤, 뷰티 인플루언서 이채원, 전직 바텐더 정하늘, 성형외과 의사 오민재, 프리랜서 작가 한소율. 정하늘이 5명 눈앞에서 한 병에서 따라준 레드 와인으로 축배를 든 순간, 최서진은 자신의 잔을 단숨에 비우고 그 자리에서 쓰러져 즉사했다.</p><p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">감식 결과 다른 4명의 잔과 와인 병에는 독이 0%였고, 오직 최서진의 잔에서만 치사량의 청산가리가 검출됐다. 더 충격적인 일은 사건 직후 자기소개에서 벌어졌다. 5명 전원이 주머니에서 똑같은 각인(S♥Only1)의 약혼반지를 꺼내 들며 아수라장이 된 것! 알고 보니 최서진은 빚 10억에 쫓기는 로맨스 스캠 사기꾼이었고, 테이블에 앉은 5명 전원이 그에게 속은 피해자이자 용의자였다.</p>
+    </div>
+
+    <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
         <h2 style="margin:0;">등장인물 5명 (사진 클릭 → 캐릭터별 룰북 바로 열기)</h2>
         <span style="font-size:12.5px; color:#6b7280;">탐정 없음 · 전원 용의자</span>
@@ -436,7 +463,7 @@
             <div class="char-name">김도윤 (33)</div>
             <div class="char-role">스타트업 대표</div>
             <p class="char-bio">피해자와 사업·결혼을 약속한 사이. 사건 직전 단둘이 대화했다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game2', 1)">
           <img src="images/g2_c2.jpg" alt="이채원 (28)">
@@ -444,7 +471,7 @@
             <div class="char-name">이채원 (28)</div>
             <div class="char-role">뷰티 인플루언서</div>
             <p class="char-bio">최종 선택 유력 후보. 자신만 특별한 반지를 받았다고 믿는다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game2', 2)">
           <img src="images/g2_c3.jpg" alt="정하늘 (30)">
@@ -452,7 +479,7 @@
             <div class="char-name">정하늘 (30)</div>
             <div class="char-role">전직 바텐더</div>
             <p class="char-bio">오늘 밤 축배 와인을 직접 디캔팅해 5잔에 따른 장본인.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game2', 3)">
           <img src="images/g2_c4.jpg" alt="오민재 (35)">
@@ -460,15 +487,15 @@
             <div class="char-name">오민재 (35)</div>
             <div class="char-role">성형외과 의사</div>
             <p class="char-bio">젠틀한 전문직 출연자. 피해자와 방송 전부터 알던 과거가 있다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
-        </div><div class="char-card is-culprit" onclick="openCharBooklet('game2', 4)">
+        </div><div class="char-card" onclick="openCharBooklet('game2', 4)">
           <img src="images/g2_c5.svg" alt="한소율 (29)">
           <div class="char-card-body">
-            <div class="char-name">한소율 (29)<span class="culprit-pill">범인</span></div>
+            <div class="char-name">한소율 (29)</div>
             <div class="char-role">프리랜서 작가</div>
             <p class="char-bio">가장 조용하고 순수해 보이는 감성파 출연자.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div></div>
     </div>
@@ -499,12 +526,21 @@
         </div></div>
     </div>
 
-    <div class="truth-card">
-      <h2>🔍 사건 진상 &amp; 범인 정리 (기획 확인용)</h2>
-      <p style="margin:0 0 6px; font-size:15px;"><strong>진짜 범인:</strong> 한소율 (프리랜서 작가 · 러브레터 대필자)</p>
-      <p style="margin:0 0 6px; font-size:14px;"><strong>범행 트릭:</strong> 최서진이 빚 10억을 털고 도망치려 오민재 의사에게 받은 &#x27;은색 띠 가사 상태 캡슐&#x27;을 21:50 방에 몰래 들어가 &#x27;민무늬 청산가리 캡슐&#x27;로 바꿔치기! 22:01 피해자 스스로 독을 와인에 타서 원샷하게 만든 무접촉 완전범죄.</p>
-      <p style="margin:0 0 14px; font-size:14px;"><strong>혼선 구조:</strong> 1R 바텐더 정하늘(복수+설사약) → 2R 의사 오민재(파란 캡슐 제공+카톡) → 3R CCTV(&#x27;어? 자살이야?!&#x27;)로 3번 반전된 뒤, 러브레터 &#x27;~♡&#x27; 필적과 보라색 잉크로 가장 조용하던 한소율이 잡힙니다!</p>
+    <div class="card">
+      <h2>라운드별 공개 단서 (추론해보기!)</h2>
       <div class="grid-3"><div class="round-mini"><h4>1라운드 (봉투 A)</h4><ul class="simple" style="padding-left:16px;"><li><strong>와인 성분 감식:</strong> 다른 4명의 잔과 디캔터에는 독이 0%였다. 오직 최서진의 잔에서만 치사량의 청산가리 + 소량의 설사약이 검출되었다!</li><li><strong>[익명 제보] 바텐더의 정체:</strong> &#x27;시청자 제보입니다! 바텐더 정하늘, 사실 2년 전 최서진 사기 사건 때문에 부모님 가게가 망한 피해자 가족입니다! 복수하러 들어온 거예요!&#x27;</li><li><strong>보석상 도매 영수증:</strong> 최서진 옷 주머니에서 발견: [각인 커플링 &#x27;S♥Only1&#x27; 5개 일괄 구매 — 개당 1만 원, 총 5만 원].</li><li><strong>4통의 러브레터 비교:</strong> 김도윤·이채원·정하늘·오민재 4명이 받은 손편지를 나란히 놓고 비교해 보라! (실제 소품 비교 타임 — 글씨체와 문장 끝 &#x27;~♡&#x27;가 소름 돋게 똑같다!)</li></ul></div><div class="round-mini"><h4>2라운드 (봉투 B)</h4><ul class="simple" style="padding-left:16px;"><li><strong>피해자 주머니의 빈 캡슐:</strong> 최서진의 재킷 주머니에서 반으로 열려 비어있는 &#x27;민무늬 파란 캡슐 껍질&#x27; 1개가 발견됐고, 내부에서 청산가리 잔류물이 검출됐다!</li><li><strong>의사 오민재 카톡 복원:</strong> 어젯밤 최서진 → 오민재: &#x27;약속한 파란 캡슐 준비됐죠? 내일 건배할 때 내가 먹고 쓰러질 테니 당신이 사망 선고 내리고 빼돌려요.&#x27;</li><li><strong>쓰레기통의 &#x27;은색 띠 캡슐&#x27;:</strong> 최서진 방 쓰레기통 깊숙한 곳에서 티슈에 싸인 채 버려진 &#x27;은색 띠가 있는 멀쩡한 파란 캡슐 1알(성분: 안전한 가사 상태 마취제)&#x27;이 발견되었다!</li><li><strong>21:40 방 안 소음 제보:</strong> &#x27;21:40경 김도윤 씨가 최서진 씨 방에서 큰 소리로 싸우다 물건이 와르르 쏟아지는 소리가 들렸습니다.&#x27;</li></ul></div><div class="round-mini"><h4>3라운드 (봉투 C · 대반전)</h4><ul class="simple" style="padding-left:16px;"><li><strong>라운지 백업 CCTV (대반전!):</strong> 22:01 건배 직전, 아무도 최서진의 잔에 독을 넣지 않았다! 최서진이 직접 테이블 아래에서 파란 캡슐을 열어 자기 잔에 털어 넣고 원샷했다! (→ 즉, 방에서 캡슐을 바꿔치기한 자가 진범!)</li><li><strong>러브레터 필적 &amp; 문체 감정:</strong> 4통의 러브레터는 최서진의 글씨가 아니었다! 특유의 문체와 물결표(&#x27;~♡&#x27;)는 출연자 &#x27;한소율&#x27;이 출간한 에세이 친필 사인과 100% 일치한다!</li><li><strong>파우치 &amp; 티슈 보라색 잉크 감식:</strong> 파란 캡슐이 들어있던 파우치 지퍼 안쪽과, 쓰레기통의 은색 띠 캡슐을 감싼 티슈에서 한정판 보라색 만년필 잉크(&#x27;미드나잇 퍼플&#x27;) 얼룩이 검출되었다! (한소율의 애장품!)</li><li><strong>제작진 기획안 유출:</strong> 〈마지막 프로포즈〉에 사기 피해자 5명을 한자리에 모으자는 기획안을 최서진에게 처음 제안한 인물도 바로 프리랜서 작가 한소율이었다!</li></ul></div></div>
+    </div>
+
+    <div class="truth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2>🔒 진짜 범인 &amp; 사건 진상 (추론 후 눌러서 확인!)</h2>
+        <button class="btn" style="border-color:#fda4af; color:#be123c;" id="tr-btn-game2" onclick="toggleTruth('game2')">범인 공개하기</button>
+      </div>
+      <div id="tr-body-game2" class="truth-body">
+        <p style="margin:0 0 6px; font-size:15px;"><strong>진짜 범인:</strong> 한소율 (프리랜서 작가 · 러브레터 대필자)</p>
+        <p style="margin:0 0 6px; font-size:14px;"><strong>범행 트릭:</strong> 최서진이 빚 10억을 털고 도망치려 오민재 의사에게 받은 &#x27;은색 띠 가사 상태 캡슐&#x27;을 21:50 방에 몰래 들어가 &#x27;민무늬 청산가리 캡슐&#x27;로 바꿔치기! 22:01 피해자 스스로 독을 와인에 타서 원샷하게 만든 무접촉 완전범죄.</p>
+        <p style="margin:0; font-size:14px;"><strong>혼선 구조:</strong> 1R 바텐더 정하늘(복수+설사약) → 2R 의사 오민재(파란 캡슐 제공+카톡) → 3R CCTV(&#x27;어? 자살이야?!&#x27;)로 3번 반전된 뒤, 러브레터 &#x27;~♡&#x27; 필적과 보라색 잉크로 가장 조용하던 한소율이 잡힙니다!</p>
+      </div>
     </div>
 
     <div class="card">
@@ -518,7 +554,7 @@
         <div class="tag">게임 03 · 정통 밀실 추리 · AI 트릭 · 난이도 상 · 70분 (추리 추천)</div>
         <h2>제7의 상속인: AI 유언장과 밀실의 만찬</h2>
         <p class="quote">"AI 기업 회장이 만찬 중 사망했다. 9시 10분까지 분명 목소리가 들렸는데, 직후 AI 유언장이 재생된다."</p>
-        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">AI 기업 〈네오브레인〉 진명훈 회장(68)이 20:50 대기실로 이동한 뒤 21:05 언쟁, 21:10 인터폰을 남겼으나 21:15 시신으로 발견됐다. 직후 스피커에서 &#x27;전 재산은 제7의 상속인에게 넘긴다&#x27;는 AI 유언장이 울려 퍼졌다.</p>
+        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">국내 1위 AI 기업 회장의 비밀 만찬에서 벌어진 밀실 사망 사건, 그리고 시신 발견 직후 재생된 기괴한 AI 유언장.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn blue" id="rb-btn-game3" onclick="toggleGameRulebook('game3')">📖 공통 룰북 펼치기</button>
           <button class="btn" onclick="go('home', 0)">← 전체 보기</button>
@@ -550,6 +586,11 @@
     </div>
 
     <div class="card">
+      <h2>사건 배경 및 전체 개요</h2>
+      <p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">대한민국 1위 AI 기업 〈네오브레인〉을 일군 진명훈 회장(68). 지병으로 인공심장박동기(페이스메이커)를 착용한 채 경영 일선을 지키던 그가, 어느 밤 가족과 최측근 단 5명만을 프라이빗 만찬에 불러 모았다. &#x27;오늘 밤, 내 모든 지분과 경영권의 향방을 최종 발표하겠다.&#x27;</p><p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">만찬 직후인 20시 50분, 컨디션이 좋지 않다던 회장은 20년 차 수행비서 강현우의 부축을 받아 옆 대기실로 이동했다. 21시 00분에는 전담 주치의 박태준이 문 앞에 심장약을 두고 돌아왔고, 21시 05분에는 해임 소문에 분노한 장남 진도혁이 잠긴 문 너머로 회장과 크게 다퉜다. 21시 10분에는 인터폰 너머로 회장이 &#x27;약 먹었으니 5분만 쉬겠다&#x27;고 분명히 말했다.</p><p style="font-size:14.5px; color:#374151; line-height:1.78; margin:0 0 11px;">그러나 5분 뒤인 21시 15분, 문을 열고 들어간 가족들 앞에 놓인 것은 이미 싸늘하게 식은 회장의 시신이었다. 바로 그 순간, 만찬 테이블 중앙의 블랙 AI 스피커가 저절로 켜지며 회장의 목소리가 울려 퍼졌다. &#x27;기존 유언장은 무효다. 내 전 재산은 제7의 상속인에게 넘긴다.&#x27; 5분 전까지 살아있던 회장은 왜 싸늘한 시신이 되었을까?</p>
+    </div>
+
+    <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
         <h2 style="margin:0;">등장인물 5명 (사진 클릭 → 캐릭터별 룰북 바로 열기)</h2>
         <span style="font-size:12.5px; color:#6b7280;">탐정 없음 · 전원 용의자</span>
@@ -560,7 +601,7 @@
             <div class="char-name">진도혁 (39)</div>
             <div class="char-role">장남 · 부사장</div>
             <p class="char-bio">경영권 승계 1순위. 21:05 문 너머로 회장과 마지막으로 다퉜다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game3', 1)">
           <img src="images/g3_c2.svg" alt="진서연 (35)">
@@ -568,7 +609,7 @@
             <div class="char-name">진서연 (35)</div>
             <div class="char-role">장녀 · 아트디렉터</div>
             <p class="char-bio">미술관 관장. 만찬 초반 잠시 테이블을 비웠다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game3', 2)">
           <img src="images/g3_c3.svg" alt="박태준 (44)">
@@ -576,7 +617,7 @@
             <div class="char-name">박태준 (44)</div>
             <div class="char-role">전담 주치의</div>
             <p class="char-bio">10년간 회장 심장 관리. 21:00 대기실 문 앞에 약을 두고 왔다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div><div class="char-card" onclick="openCharBooklet('game3', 3)">
           <img src="images/g3_c4.svg" alt="윤채린 (31)">
@@ -584,15 +625,15 @@
             <div class="char-name">윤채린 (31)</div>
             <div class="char-role">수석 AI 엔지니어</div>
             <p class="char-bio">차세대 AI 모델 개발자. 만찬 내내 자리를 지켰다고 주장한다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
-        </div><div class="char-card is-culprit" onclick="openCharBooklet('game3', 4)">
+        </div><div class="char-card" onclick="openCharBooklet('game3', 4)">
           <img src="images/g3_c5.svg" alt="강현우 (42)">
           <div class="char-card-body">
-            <div class="char-name">강현우 (42)<span class="culprit-pill">범인</span></div>
+            <div class="char-name">강현우 (42)</div>
             <div class="char-role">20년 차 수행비서</div>
             <p class="char-bio">20:50 회장을 대기실로 부축해 드린 뒤 테이블로 복귀했다.</p>
-            <div class="char-hint">📖 캐릭터별 룰북 바로 열기</div>
+            <div class="char-hint">📖 캐릭터별 룰북 열기</div>
           </div>
         </div></div>
     </div>
@@ -623,12 +664,21 @@
         </div></div>
     </div>
 
-    <div class="truth-card">
-      <h2>🔍 사건 진상 &amp; 범인 정리 (기획 확인용)</h2>
-      <p style="margin:0 0 6px; font-size:15px;"><strong>진짜 범인:</strong> 강현우 (20년 차 수행비서 · 공동창업자의 아들)</p>
-      <p style="margin:0 0 6px; font-size:14px;"><strong>범행 트릭:</strong> 어젯밤 마스터키로 윤채린의 AI 음성 복제 파일 절도 → 20:35 주치의 초강력 의료 마그넷 절도 → 20:55 대기실 부축 도중 마그넷으로 심장박동기 정지 살해 → 21:05/21:10 AI 음성 예약 재생으로 사망 시각을 15분 조작! 그러나 자석의 강한 자기장 때문에 본인 아날로그 시계가 8시 55분에 정확히 멈춰버림!</p>
-      <p style="margin:0 0 14px; font-size:14px;"><strong>혼선 구조:</strong> 모두가 &#x27;9시 10분까지 살아있었다&#x27;고 굳게 믿기 때문에 9:00~9:15 알리바이가 완벽한 강현우를 전혀 의심하지 못합니다! 1R 주치의(비타민) → 2R 장녀(자석) &amp; 엔지니어(AI) → 3R &#x27;8시 55분 시계 확인!&#x27; 순간 소름이 폭발합니다!</p>
+    <div class="card">
+      <h2>라운드별 공개 단서 (추론해보기!)</h2>
       <div class="grid-3"><div class="round-mini"><h4>1라운드 (봉투 A)</h4><ul class="simple" style="padding-left:16px;"><li><strong>심장약 통 성분 검사서:</strong> 21:00 주치의가 대기실 문 앞에 둔 회장의 심장약 통 안에는 심장약이 아니라 &#x27;일반 비타민 C&#x27;가 들어 있었다!</li><li><strong>찢어진 종이 유언장 (퍼즐 소품!):</strong> 서재 휴지통에서 수거된 찢어진 종이 6조각. 테이블에서 맞춰보면 &#x27;가족들에게는 한 푼도 주지 않고 전 재산 공익재단 기부&#x27;라고 적혀 있다.</li><li><strong>만찬장 출입 타임라인 초안:</strong> 20:50 회장 대기실 이동(강현우 부축) / 20:52 진서연 이탈 / 20:58 진서연·강현우 복귀 / 21:00 박태준 약 전달 / 21:05 진도혁 문 앞 언쟁 / 21:10 인터폰 음성 / 21:15 시신 발견.</li><li><strong>AI 유언장 내용 요약:</strong> 21:15 스피커에서 재생된 AI 유언장: &#x27;기존 유언장은 무효다. 내 전 재산은 제7의 상속인 해외 법인 계좌로 전부 이체하라.&#x27;</li></ul></div><div class="round-mini"><h4>2라운드 (봉투 B)</h4><ul class="simple" style="padding-left:16px;"><li><strong>1차 부검 소견 (사인 반전!):</strong> 심장약을 하루 안 먹었다고 즉사하지 않는다. 회장의 인공심장박동기(페이스메이커)가 &#x27;90가우스 이상의 초강력 자기장(네오디뮴 자석)&#x27;에 의해 강제 정지된 것이 직접 사인이다!</li><li><strong>대기실 블루투스 스피커 발견:</strong> 대기실 환풍기 옆에서 숨겨진 초소형 블루투스 스피커가 발견됐다. 내부에는 윤채린의 AI 모델로 제작된 예약 재생 음성 2개(21:05 응답, 21:10 인터폰)가 저장되어 있었다!</li><li><strong>자력 비교 감정서:</strong> 전시용 일반 액자 자석의 자력은 15가우스 수준으로 페이스메이커를 절대 멈출 수 없다. 오직 의료용/산업용 초강력 네오디뮴 마그넷만 가능하다.</li><li><strong>21:00 약 전달 당시 증언 확인:</strong> 주치의 박태준이 21:00에 대기실 문을 두드렸을 때 안에서는 아무 인기척도 없었다. 문은 안쪽에서 &#x27;자동 잠금 버튼&#x27;만 누르고 닫아도 잠기는 구조다.</li></ul></div><div class="round-mini"><h4>3라운드 (봉투 C · 대반전)</h4><ul class="simple" style="padding-left:16px;"><li><strong>박동기 칩 복원 기록 (대반전!):</strong> 인공심장박동기 내부 칩에 기록된 정확한 심정지 시각은 21:10이 아니라 &#x27;20시 55분 14초&#x27;였다!! 즉, 21:05 다툼과 21:10 인터폰은 이미 죽은 뒤 재생된 AI 가짜 목소리였다!</li><li><strong>연구실 마스터 키카드 출입 로그:</strong> 윤채린의 노트북에서 AI 음성 파일이 USB로 복사된 시각은 어젯밤 23:40(윤채린 퇴근 후). 이때 연구실 문을 연 마스터 키카드는 전 사내에 단 2개(진명훈 회장, 수행비서 강현우)뿐이다!</li><li><strong>[스모킹 건!] 초강력 자석의 부작용:</strong> 사설탐정 긴급 메모: &#x27;90가우스 이상의 초강력 자석을 몸에 지니고 30초 이상 작동시키면, 반경 30cm 이내의 기계식 아날로그 손목시계는 자화되어 그 시각에 정확히 멈춰버립니다. 지금 테이블 위 서로의 손목시계를 확인해 보십시오!!&#x27;</li><li><strong>&#x27;제7의 상속인&#x27; 법인 추적 결과:</strong> 해외 페이퍼컴퍼니 &#x27;제7의 상속인&#x27;의 설립 이니셜은 20년 전 네오브레인 공동 창업자 강○○의 성씨에서 따온 것이었다.</li></ul></div></div>
+    </div>
+
+    <div class="truth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2>🔒 진짜 범인 &amp; 사건 진상 (추론 후 눌러서 확인!)</h2>
+        <button class="btn" style="border-color:#fda4af; color:#be123c;" id="tr-btn-game3" onclick="toggleTruth('game3')">범인 공개하기</button>
+      </div>
+      <div id="tr-body-game3" class="truth-body">
+        <p style="margin:0 0 6px; font-size:15px;"><strong>진짜 범인:</strong> 강현우 (20년 차 수행비서 · 공동창업자의 아들)</p>
+        <p style="margin:0 0 6px; font-size:14px;"><strong>범행 트릭:</strong> 어젯밤 마스터키로 윤채린의 AI 음성 복제 파일 절도 → 20:35 주치의 초강력 의료 마그넷 절도 → 20:55 대기실 부축 도중 마그넷으로 심장박동기 정지 살해 → 21:05/21:10 AI 음성 예약 재생으로 사망 시각을 15분 조작! 그러나 자석의 강한 자기장 때문에 본인 아날로그 시계가 8시 55분에 정확히 멈춰버림!</p>
+        <p style="margin:0; font-size:14px;"><strong>혼선 구조:</strong> 모두가 &#x27;9시 10분까지 살아있었다&#x27;고 굳게 믿기 때문에 9:00~9:15 알리바이가 완벽한 강현우를 전혀 의심하지 못합니다! 1R 주치의(비타민) → 2R 장녀(자석) &amp; 엔지니어(AI) → 3R &#x27;8시 55분 시계 확인!&#x27; 순간 소름이 폭발합니다!</p>
+      </div>
     </div>
 
     <div class="card">
@@ -675,7 +725,7 @@
 </div>
 
 <script>
-const BOOKLETS = {"game1": {"title": "구독자 300만, 마지막 라이브", "gm_how": "AI 수사봇 'K-MIND'가 라운드마다 봉투 A → B → C 개봉을 안내합니다.", "chars": [{"img": "images/g1_c1.jpg", "name": "한시우", "age": 27, "role": "메인 편집자", "pub_bio": "5년 차 개국공신. 방송 직전까지 테이블 세팅을 도왔다.", "intro": "안녕하세요, 태오TV 5년 차 메인 편집자 한시우입니다. 오늘도 생방송 세팅 돕다가 정전 때 자리에서 움직이지 않고 방송 복구만 기다렸습니다. 형이 이렇게 될 줄은 꿈에도 몰랐어요.", "relation": "채널 초창기부터 밤새워 일한 개국공신이지만, 최근 강태오가 수익 배분 계약서를 몰래 조작해 내 몫 3억을 떼먹고 오늘 방송 끝나면 나를 해고하려 한다는 사실을 알게 됐다.", "secret": "22:08에 강태오 텀블러에 수면제 2알을 탔다! (죽일 생각은 절대 없었고, 방송 중에 졸아서 폭로를 못 하게만 하려 했다.)", "timeline": ["22:05 스튜디오 입장, 테이블 옆 세팅 확인", "22:08 강태오가 잠시 화장실 간 사이, 방송을 중단시키려고 텀블러에 미리 갈아둔 수면제(졸피뎀) 2알을 몰래 탔다!", "22:10~22:13 정전 발생. 자리에서 가만히 앉아 있었으나 어둠 속에서 누군가 유하린의 가방 지퍼를 여는 소리를 들었다.", "22:14 강태오가 텀블러를 마시고 쓰러지는 걸 보고 '설마 내 수면제 때문인가?!' 하고 엄청난 죄책감에 떨고 있다."], "clues_known": ["22:08 텀블러에 수면제를 탈 때, 텀블러 안에는 아직 일반 에너지 드링크만 들어 있었고 땅콩 냄새는 전혀 없었다.", "정전 도중(22:11경) 어둠 속에서 서윤아 쪽에서 휴대폰 불빛이 살짝 번쩍이는 걸 봤다.", "강태오는 심한 땅콩 알레르기가 있어서 항상 외투 안주머니에 에피펜을 들고 다닌다."], "goal": "수면제를 탄 사실이 들통나더라도 '수면제 2알로는 절대 30초 만에 죽지 않는다'는 점을 어필해 누명을 벗고 진짜 범인을 잡아라!", "acting_tip": "초반엔 수면제 사실을 끝까지 숨기며 억울해하다가, 1라운드 봉투 A에서 수면제가 검출되면 '방송만 망치려 했을 뿐 살인은 아니다!'라고 반격하세요.", "is_culprit": false, "culprit_brief": null}, {"img": "images/g1_c2.jpg", "name": "서윤아", "age": 29, "role": "총괄 매니저", "pub_bio": "스케줄·광고 총괄. 오늘 라이브를 끝까지 반대했다.", "intro": "태오TV 총괄 매니저 서윤아입니다. 오늘 라이브는 제가 끝까지 말렸는데 태오가 고집을 부렸어요. 정전 때는 너무 어두워서 테이블만 붙잡고 있었습니다.", "relation": "강태오의 스케줄과 광고를 총괄하는 오른팔. 사실 강태오와 함께 뒷광고 리베이트 5억을 몰래 나눠 가졌는데, 어제 강태오가 '오늘 라이브에서 매니저 단독 비리로 폭로하고 나는 살겠다'고 통보했다.", "secret": "정전 도중 강태오의 스마트폰 비밀번호를 풀고 뒷광고 리베이트 계약서 사진을 삭제했다! (내 지문과 삭제 로그가 폰에 남아 있다.)", "timeline": ["22:05 스튜디오 테이블 착석 (강태오 바로 옆자리)", "22:10 정전 발생! 어둠을 틈타 강태오 앞의 스마트폰(비번은 평소 알아둠)을 집어 들어 뒷광고 계약서 사진 3장을 급하게 삭제했다!", "22:11 폰을 내려놓기 직전, 메모장 앱에 'ㅈㅅㅇㄴ'이라고 적혀 있는 걸 얼핏 봤다.", "22:12 바로 옆자리 최도현 쪽에서 음료 캔이 부딪히는 '딸깍' 소리를 들었다."], "clues_known": ["정전 직후 불이 켜졌을 때, 내 앞자리에 놓여 있던 음료 캔이 아까와 미세하게 위치가 바뀌어 있었다.", "강태오가 쓰러지기 직전 에피펜을 찌를 때, 평소보다 유난히 '어? 왜 이렇게 안 들어가지...' 하며 당황하는 표정을 봤다.", "강태오가 오늘 유하린에게 '미안하다, 방송 끝나고 진짜 원본 범인 같이 고소하자'고 귓속말하는 걸 들었다."], "goal": "폰을 만진 사실 때문에 범인으로 몰리지 않도록 조심하면서, 캔 소리와 다잉 메시지 'ㅈㅅㅇㄴ'의 진짜 의미를 풀어내라!", "acting_tip": "2라운드에서 폰 포렌식이 터지기 전까지는 시치미를 떼다가, 들키면 '리베이트 사진만 지웠지 텀블러엔 손도 안 댔다!'고 강하게 주장하세요.", "is_culprit": false, "culprit_brief": null}, {"img": "images/g1_c3.jpg", "name": "최도현", "age": 34, "role": "협찬사 팀장", "pub_bio": "오늘 방송 메인 스폰서. 처음 스튜디오를 방문했다.", "intro": "안녕하세요, 메인 스폰서 바이오헬스 최도현 팀장입니다. 오늘 신제품 협찬 방송 때문에 참석했습니다. 저는 크루 내부 사정은 전혀 모릅니다.", "relation": "태오TV에 1억 원을 협찬한 건강식품 회사 팀장. 사실 신제품 에너지 드링크에 '미표기 땅콩 오일'이 섞이는 치명적 불량이 터졌는데, 강태오가 이걸 알아채고 오늘 방송에서 폭로하겠다고 협박했다.", "secret": "정전 때 테이블 위 캔을 '땅콩 성분 불량 캔'으로 바꿔치기했다! (본인은 강태오가 내 캔 때문에 알레르기로 죽은 줄 알고 엄청나게 떨고 있다!)", "timeline": ["22:06 스튜디오 도착. 가방에 문제의 '땅콩 성분 불량 샘플 캔'을 숨겨 왔다.", "22:09 화장실 가는 길에 박지민이 스튜디오 복도 '전기 차단기함' 근처에서 서성이다 들어오는 걸 목격했다!", "22:10 정전이 되자마자 강태오에게 겁만 줘서 방송을 취소시키려고, 테이블 위 강태오의 음료 캔을 내가 가져온 '땅콩 불량 캔'으로 몰래 바꿔치기했다! (★핵심 착각: 어둠 속에서 서윤아 앞 캔과 헷갈려 바꿔치기에 실패했는데, 본인은 성공해서 강태오가 자기 때문에 죽은 줄 알고 패닉 상태!!)"], "clues_known": ["22:09 정전 1분 전, 박지민이 복도 전기 차단기함 앞에서 급하게 나오는 것을 똑똑히 봤다!", "내 캔에는 땅콩 오일이 액체로 섞여 있지, 가루 형태가 아니다."], "goal": "내가 진짜 죽인 줄 알고 패닉하지만, 1라운드~2라운드 증거(액체 땅콩 0% & 불량 캔은 서윤아 자리에 있었음)를 확인하는 순간 '어? 나 때문에 죽은 게 아니네?!' 하고 깨달아야 한다!", "acting_tip": "초반 1라운드에는 진짜 자기가 범인인 것처럼 식은땀 흘리며 어버버하다가, 증거 A-4와 B-3를 보고 안도의 한숨을 쉬며 박지민의 차단기 목격을 폭로하면 유튜브 레전드 각입니다!", "is_culprit": false, "culprit_brief": null}, {"img": "images/g1_c4.jpg", "name": "유하린", "age": 24, "role": "게스트 크리에이터", "pub_bio": "라이징 스타. 친분이 없는데 갑자기 합방에 참여했다.", "intro": "안녕하세요, 오늘 합방 게스트로 초대받은 유하린입니다. 저는 태오 오빠랑 친하지도 않고 오늘 처음 스튜디오에 왔는데 너무 무서워요...", "relation": "구독자 50만 라이징 크리에이터. 최근 온라인에 퍼진 내 딥페이크 합성 영상의 원본을 강태오가 가지고 있다며 합방 출연을 강요했다고 믿어 강태오를 극도로 증오했다.", "secret": "① 나는 당뇨병 환자이며, 가방에 있던 예비 인슐린 펜 1개가 오늘 밤 감쪽같이 사라졌다! ② 사실 강태오가 내 딥페이크로 협박한다고 생각해 속으로 엄청 미워했다.", "timeline": ["22:05 대기실 도착. 나는 비밀리에 '제1형 당뇨병'을 앓고 있어 가방 안쪽 파우치에 항상 예비 인슐린 펜 2개를 넣고 다닌다. (이미지 때문에 대외비)", "22:07 대기실에서 박지민을 마주쳤다. 박지민이 '무겁죠? 제가 들어드릴게요'라며 내 가방을 2분간 들고 대기실에 먼저 들어가 있었다.", "22:10~22:13 정전 때는 무서워서 테이블 밑에 웅크리고 있었다.", "22:15 아까 놀라서 가방을 확인해 보니 예비 인슐린 펜 2개 중 1개가 사라져 있었다!! (너무 무서워서 아직 아무에게도 말 못 함)"], "clues_known": ["합방 사전 미팅 때 내가 당뇨병이라 식사 시간을 맞춰야 한다고 유일하게 털어놓았던 사람이 바로 박지민이다!", "22:07 대기실에서 내 가방에 혼자 접근할 수 있었던 유일한 사람도 박지민이다."], "goal": "3라운드에서 내 인슐린이 살해 도구로 밝혀지며 최악의 위기에 몰린다! 22:07 박지민이 내 가방을 들어줬다는 사실과 당뇨 비밀을 알고 있던 유일한 인물임을 논리적으로 증명해 역전하라!", "acting_tip": "당뇨병과 인슐린 분실 사실을 숨기려다 3라운드에 딱 걸렸을 때, 당황하지 말고 '박지민 오빠! 아까 내 가방 들어줬잖아요!' 하고 반격하는 장면이 하이라이트입니다.", "is_culprit": false, "culprit_brief": null}, {"img": "images/g1_c5.jpg", "name": "박지민", "age": 31, "role": "공동창업자 · 10년 지기 베프", "pub_bio": "10년 지기 친구이자 지분 20% 보유. 가장 크게 충격받았다.", "intro": "태오랑 10년 지기이자 공동창업자 박지민입니다. 솔직히 지금 너무 손이 떨려서 말을 못 잇겠어요... 도대체 누가 우리 태오를 이렇게 만든 건지 꼭 잡아주세요.", "relation": "겉으로는 가장 순하고 충직한 10년 지기 베프이자 지분 20% 보유자. 그러나 진짜 정체는 강태오의 뒷광고와 인성을 폭로해 수억 원을 벌어들인 익명 사이버 렉카 〈진실의 눈〉 운영자다! 오늘 강태오가 IP 추적으로 내 정체를 알아채고 라이브에서 경찰에 넘기려 하자 살해를 결심했다.", "secret": "나는 진짜 범인이자 사이버 렉카 〈진실의 눈〉 운영자다!", "timeline": ["22:07 대기실에서 유하린의 가방을 대신 들어주며 몰래 예비 인슐린 펜 1개를 훔쳤다. (사전 미팅 때 유하린이 당뇨병인 걸 미리 알아둠)", "22:09 강태오가 화장실에 간 사이 강태오 외투 속 에피펜 약물을 훔친 인슐린으로 바꿔치기하고, 복도 전기 차단기함에 3분 타이머 릴레이를 부착했다.", "22:10 정전 시작! 어둠 속에서 강태오 텀블러의 '빨대 끝 바깥쪽'에만 몰래 준비한 땅콩 가루를 살짝 발랐다. (알레르기 발작 → 스스로 에피펜(인슐린)을 찌르게 유도!)", "22:14 계획대로 강태오는 에피펜을 찌르고 급성 저혈당 쇼크로 사망했다."], "clues_known": ["한시우가 강태오에게 3억 원 문제로 앙심이 깊다는 걸 안다.", "서윤아가 뒷광고 리베이트 문제로 강태오와 어제 크게 싸웠다는 걸 안다."], "goal": "끝까지 슬퍼하는 베프 연기를 유지하며, 1R에는 한시우/최도현, 2R에는 서윤아, 3R에는 인슐린 주인인 유하린에게 모든 혐의를 뒤집어씌우고 투표에서 살아남아라!", "acting_tip": "절대 먼저 '인슐린'이나 '에피펜' 얘기를 꺼내지 마세요. 3라운드에 유하린 인슐린이 터지면 '하린아, 아까 가방에서 뭐 꺼내는 소리 났다며?! 네가 딥페이크 때문에 죽인 거 아니야?!'라고 몰아가는 게 필승 전략입니다.", "is_culprit": true, "culprit_brief": {"crime_summary": "22:07 유하린 가방에서 인슐린 절도 → 22:09 에피펜 내용물을 인슐린으로 교체 + 차단기 3분 타이머 설치 → 22:10 정전 중 텀블러 '빨대 끝'에만 땅콩 가루 도포 → 피해자 스스로 인슐린 주사 사망.", "taboos": "① '진실의 눈'과 공용 클라우드 얘기를 먼저 꺼내지 말 것. ② 22:09 차단기 앞 목격이 나오면 '화장실 갔다 온 것뿐'이라고 태연하게 넘길 것.", "sabotage": "2라운드 봉투 B 개봉 직전 PD에게 사인을 보내 [가짜 찌라시 카드: '유하린이 어젯밤 약국에서 땅콩 알레르기 유발 성분을 검색한 캡처']를 몰래 섞어 넣을 수 있습니다!"}}]}, "game2": {"title": "50억의 유산과 5명의 약혼자", "gm_how": "'익명 라이브 제보함'으로 라운드마다 실시간 제보 카드가 도착합니다.", "chars": [{"img": "images/g2_c1.jpg", "name": "김도윤", "age": 33, "role": "스타트업 대표", "pub_bio": "피해자와 사업·결혼을 약속한 사이. 사건 직전 단둘이 대화했다.", "intro": "스타트업 대표 김도윤입니다. 솔직히 말씀드리면 저, 서진 씨랑 방송 끝나고 결혼하기로 약속하고 커플링까지 맞췄습니다. (반지를 꺼내 보인다!)", "relation": "최서진이 내 회사에 3억을 투자하고 결혼하자고 해서 믿었는데, 어젯밤 흥신소 조회 결과 최서진은 50억 자산가가 아니라 '빚 10억짜리 로맨스 스캠 사기꾼'이었다! 이미 계약금 5천만 원을 뜯겼다.", "secret": "21:40에 최서진과 방에서 멱살을 잡고 '돈 안 돌려주면 죽여버리겠다'고 협박했다! (폭행·협박이 들키면 1순위 용의자!)", "timeline": ["21:40 최서진 방에 찾아가 사기꾼 정체를 따지며 멱살을 잡고 협박했다. 이때 실수로 최서진의 파우치가 바닥에 떨어져 내용물이 쏟아졌다.", "21:43 쏟아진 물건 중 '파란색 캡슐'이 들어있는 약통을 보고 얼른 주워 넣고 방을 나왔다.", "22:00 라운지 테이블에서 축배를 들었고, 내 눈앞에서 최서진이 쓰러졌다."], "clues_known": ["21:43 방을 나올 때 최서진의 파우치는 방 테이블 위에 그대로 열려 있었다.", "최서진에게 받은 달달한 러브레터를 갖고 있다. (끝에 '~♡'가 붙어 있음)"], "goal": "멱살 잡은 사실이 들키더라도 나는 와인에 손도 안 댔음을 밝히고, 파란 캡슐의 출처와 진짜 범인을 찾아라!", "acting_tip": "오프닝 때 호기롭게 약혼반지를 꺼냈다가 다른 4명도 똑같은 반지를 꺼낼 때 진심으로 분노하는 리액션이 유튜브 핵심 웃음 포인트입니다!", "is_culprit": false, "culprit_brief": null}, {"img": "images/g2_c2.jpg", "name": "이채원", "age": 28, "role": "뷰티 인플루언서", "pub_bio": "최종 선택 유력 후보. 자신만 특별한 반지를 받았다고 믿는다.", "intro": "뷰티 인플루언서 이채원이에요. 잠깐만요, 도윤 오빠 손에 낀 거... 'S♥Only1'?! 미쳤어, 나한테만 준 반지라고 했는데?!", "relation": "사실 이채원은 프로그램 시작 전 최서진에게 '다른 출연자들 앞에서 내가 진짜 50억 자산가라고 바람만 잡아주면 3천만 원 주겠다'는 제안을 받고 협력했다. 그런데 오늘 아침 확인해보니 최서진이 내 명의로 몰래 2억 대출을 받아갔다!", "secret": "초반에 최서진이 진짜 50억 부자라고 바람을 잡아주는 '사기 방조 계약'을 했었다! (이게 들키면 나도 공범으로 몰릴까 봐 숨기는 중)", "timeline": ["21:30 내 명의 2억 대출 문자를 받고 분노해 최서진에게 따지려 했으나 만나지 못했다.", "21:50 최서진 방 앞 복도를 지나가다, 최서진이 화장실 간 사이 '한소율'이 최서진 방에서 급하게 나오는 것을 똑똑히 목격했다!", "22:00 라운지 테이블 착석. 건배 후 사건 발생."], "clues_known": ["21:50 한소율이 최서진의 방에서 급하게 나오는 걸 유일하게 목격했다!", "나도 최서진에게 러브레터를 받았다. (끝에 '~♡' 버릇)"], "goal": "사기 방조 비밀을 적당히 방어하면서, 21:50 한소율이 방에서 나왔다는 결정적 목격담을 타이밍 좋게 터뜨려라!", "acting_tip": "반지 폭로 타임에 제일 격하게 화내며 예능 텐션을 끌어올려 주세요!", "is_culprit": false, "culprit_brief": null}, {"img": "images/g2_c3.jpg", "name": "정하늘", "age": 30, "role": "전직 바텐더", "pub_bio": "오늘 밤 축배 와인을 직접 디캔팅해 5잔에 따른 장본인.", "intro": "바텐더 정하늘입니다. 오늘 마지막 밤이라 제가 직접 와인 디캔팅해서 5잔을 따랐습니다. 저도 서진 씨한테 반지랑 손편지 10통 넘게 받았는데요... 다 사기였네요.", "relation": "사실 2년 전 최서진의 투자 사기 때문에 부모님 식당이 망하고 가정이 파탄 났다! 복수하기 위해 신분을 숨기고 프로그램에 위장 지원했다!", "secret": "① 2년 전 최서진 사기 피해자 가족으로 복수하러 위장 출연했다! ② 최서진의 와인잔에 설사약 가루를 발랐다!", "timeline": ["21:55 라운지 테이블에서 와인을 미리 준비하며, 최서진을 생방송(최종 선택) 중에 배탈로 망신 주려고 최서진의 잔 안쪽에만 '강력 설사약 가루'를 살짝 발라두었다!", "22:00 5명이 보는 앞에서 와인을 따라 건배했다.", "22:01 최서진이 와인을 마시기 10초 전, 테이블 아래에서 자기 주머니에 손을 넣고 뭔가 작은 걸 꺼내 잔에 톡 털어 넣는 손짓을 힐끗 봤다!"], "clues_known": ["나는 절대 청산가리를 넣지 않았다! 넣은 건 오직 약국 설사약뿐!", "건배 10초 전 최서진이 스스로 자기 잔에 뭔가를 타는 걸 봤다!", "나도 최서진에게 러브레터를 받았다. (끝에 '~♡' 버릇)"], "goal": "1라운드에서 복수 동기+설사약 때문에 최악의 1순위 용의자로 몰린다! '최서진이 스스로 잔에 뭔가를 넣었다'는 목격담으로 2~3라운드 대역전을 만들어라!", "acting_tip": "초반에 4명한테 집중 포화당할 때 억울해하면서 '나 설사약만 넣었다고! 쟤가 자기 손으로 뭐 타 먹는 걸 봤다니까!'라고 외치면 꿀잼입니다.", "is_culprit": false, "culprit_brief": null}, {"img": "images/g2_c4.jpg", "name": "오민재", "age": 35, "role": "성형외과 의사", "pub_bio": "젠틀한 전문직 출연자. 피해자와 방송 전부터 알던 과거가 있다.", "intro": "성형외과 의사 오민재입니다. 다들 똑같은 반지라니 충격이네요... 저는 의학적 지식이 있다고 의심받겠지만 오늘 와인 근처에도 안 갔습니다.", "relation": "과거 최서진에게 불법 향정신성 약물을 빼돌려준 약점이 잡혀 협박당하고 있었다.", "secret": "최서진의 위장 사망(가사 상태)을 돕기 위해 '은색 띠 파란 캡슐'을 직접 만들어 줬다!", "timeline": ["어젯밤 23:00 최서진이 '빚쟁이들 따돌리고 해외로 도망가게 10분간 심박수가 멈춘 것처럼 보이는 가사 상태(위장 사망) 약을 만들어 달라'고 협박했다.", "오늘 20:00 어쩔 수 없이 안전한 마취 성분으로 '은색 띠가 둘러진 파란 캡슐 1알'을 만들어 최서진에게 건네주었다. (건배 때 스스로 먹고 쓰러지면 내가 사망 선고 후 구급차로 빼돌리기로 합의)", "22:01 그런데 최서진이 진짜로 죽어버렸다!! (지금 '설마 내가 약 용량을 잘못 계산해서 죽었나?!' 하고 속으로 엄청나게 당황 중!)"], "clues_known": ["내가 만든 가사 상태 캡슐에는 100% 확실히 '은색 띠'가 둘러져 있었고, 절대 청산가리 성분이 들어있지 않다!", "나도 최서진에게 러브레터를 받았다. (끝에 '~♡' 버릇)"], "goal": "2라운드에서 카톡이 털리며 1순위 범인으로 몰린다! '내가 준 건 은색 띠 캡슐이었고, 피해자가 먹은 건 민무늬 파란 캡슐이다! 누군가 바꿔치기했다!'를 증명해 누명을 벗어라!", "acting_tip": "2라운드에 카톡 공개되면 엄청 당황하다가, '은색 띠 캡슐이 쓰레기통에서 나왔다'는 단서를 보자마자 눈이 번쩍 뜨이며 반격하세요!", "is_culprit": false, "culprit_brief": null}, {"img": "images/g2_c5.svg", "name": "한소율", "age": 29, "role": "프리랜서 작가", "pub_bio": "가장 조용하고 순수해 보이는 감성파 출연자.", "intro": "프리랜서 작가 한소율입니다. 어... 다들 반지랑 러브레터까지 받으셨어요? 저만 반지만 받고 편지는 한 통도 못 받았는데... 너무 서운하네요.", "relation": "가장 조용하고 순애보 같은 피해자 코스프레 중이지만, 진짜 정체는 1년 전 최서진에게 전 재산 2억을 뺏긴 1호 피해자이자, 돈을 돌려받기 위해 최서진의 로맨스 스캠 '러브레터 대필 작가'로 일해온 인물! 이번 연애 예능에 사기 피해자 5명을 한자리에 모은 기획안 자체를 본인이 역제안했다.", "secret": "나는 진짜 범인이자 4명이 받은 러브레터를 대필한 작가다! (평소 '미드나잇 퍼플' 보라색 만년필과 문장 끝 '~♡' 버릇이 있다!)", "timeline": ["어젯밤 23:10 최서진과 오민재 의사가 '파란 가사 캡슐로 죽은 척하고 도망치자'고 통화하는 걸 우연히 엿들었다!", "21:50 김도윤이 싸우고 나간 뒤 최서진이 화장실에 간 틈을 타 방에 몰래 들어갔다. 테이블 위 열려 있던 파우치에서 오민재의 '은색 띠 파란 캡슐'을 빼서 티슈에 싸서 쓰레기통에 버리고, 똑같이 생긴 '민무늬 파란 청산가리 캡슐'로 바꿔치기했다! (이때 내 주머니의 보라색 만년필 잉크가 손에 묻어 티슈와 파우치에 살짝 묻고 말았다!)", "22:01 내 손 하나 안 대고, 최서진이 자기 손으로 독약 캡슐을 와인에 타서 원샷하고 사망했다!"], "clues_known": ["정하늘이 최서진에게 깊은 원한이 있고 오늘 와인을 직접 따랐다는 걸 안다.", "오민재 의사가 어젯밤 최서진에게 파란 캡슐을 만들어 줬다는 걸 엿들어 알고 있다."], "goal": "1라운드에는 바텐더 정하늘, 2라운드에는 의사 오민재에게 모든 죄를 떠넘기고, 내가 방에 들어간 사실과 러브레터 대필 정체를 끝까지 숨겨 승리하라!", "acting_tip": "유일하게 편지를 못 받은 가련한 척을 유지하세요! 3라운드에 보라색 잉크와 '~♡' 필적이 터지면 '최서진이 내 팬이라서 내 문체를 따라 쓴 거 아니에요?!' 하고 끝까지 뻔뻔하게 버티는 게 포인트!", "is_culprit": true, "culprit_brief": {"crime_summary": "21:50 최서진 방 침입 → 파우치 속 오민재의 '은색 띠 가사 캡슐'을 빼내 쓰레기통에 버리고, 똑같은 '민무늬 청산가리 캡슐'로 교체 → 22:01 피해자 스스로 독을 타서 마심!", "taboos": "① 보라색 만년필이나 글쓰기 버릇('~♡')을 절대 먼저 언급하지 말 것. ② 21:50 이채원에게 목격당했다는 말이 나오면 '편지 왜 나만 안 주냐고 따지러 갔다가 아무도 없어서 그냥 나왔다'고 둘러댈 것!", "sabotage": "2라운드 제보함에 [가짜 제보 카드: '스태프 제보 — 의사 오민재가 21:55경 라운지 화장실에서 청산가리 병을 씻는 걸 봤습니다']를 몰래 투입할 수 있습니다!"}}]}, "game3": {"title": "제7의 상속인: AI 유언장과 밀실의 만찬", "gm_how": "고인이 고용한 사설탐정이 15분마다 전화로 새 감식 서류를 전달합니다.", "chars": [{"img": "images/g3_c1.svg", "name": "진도혁", "age": 39, "role": "장남 · 부사장", "pub_bio": "경영권 승계 1순위. 21:05 문 너머로 회장과 마지막으로 다퉜다.", "intro": "네오브레인 부사장 진도혁입니다. 9시 5분에 제가 아버지랑 문 너머로 잠깐 언쟁한 건 맞지만, 문은 잠겨 있어서 들어가보지도 못했습니다. 9시 10분에도 인터폰으로 멀쩡히 말씀하셨잖아요!", "relation": "경영권 승계 1순위였으나, 회장이 오늘 만찬에서 자신을 해임하려 한다는 소문을 듣고 분노했다.", "secret": "주치의 박태준에게 2억을 뇌물로 주고, 회장의 치매 판정을 앞당겨 경영권을 뺏기 위해 오늘 심장약을 '가짜 약(비타민)'으로 바꾸라고 사주했다!", "timeline": ["20:50~21:00 단 한 번도 만찬 테이블을 떠나지 않고 와인을 마셨다. (전원 목격 — 철벽 알리바이!)", "21:05 대기실 문을 두드리며 '해임 철회하세요!'라고 소리쳤는데, 문 안쪽에서 아버지가 '에헴, 나가라. 에헴, 나가라'며 똑같은 억양으로 두 번 반복하고 문을 안 열어줬다.", "21:10 인터폰으로 아버지가 '에헴, 약 먹었으니 5분만 쉬겠다'고 말하는 걸 5명 다 같이 들었다."], "clues_known": ["21:05 아버지 목소리가 이상하게도 '에헴, 나가라'를 완전히 똑같은 억양·속도로 2번 반복했다! (아주 중요한 AI 버그 힌트!)", "20:50~21:00 사이 테이블을 비운 건 장녀 진서연과 수행비서 강현우뿐이다."], "goal": "가짜 약 사주 비밀이 들켜도 '비타민을 하루 먹었다고 즉사하지 않는다'는 걸 밝히고, 21:05 목소리가 이상했다는 증언으로 AI 시간 트릭을 깨부숴라!", "acting_tip": "1라운드에는 주치의랑 눈치 보며 가짜 약을 숨기다가, 2라운드에 사인이 '자석'으로 바뀌면 그때부터 재벌 장남답게 날카롭게 추리를 주도하세요!", "is_culprit": false, "culprit_brief": null}, {"img": "images/g3_c2.svg", "name": "진서연", "age": 35, "role": "장녀 · 아트디렉터", "pub_bio": "미술관 관장. 만찬 초반 잠시 테이블을 비웠다.", "intro": "둘째 진서연입니다. 저는 회사 경영엔 관심 없어요. 9시 전에 잠깐 화장실 다녀온 게 전부고, 9시 이후엔 계속 여기 앉아 있었습니다.", "relation": "미술관 사업으로 회사 공금 20억을 횡령한 게 회장에게 들통나 상속 박탈 위기에 놓여 있었다.", "secret": "20:54 서재에 몰래 들어가 회장의 종이 유언장 원본을 찢어버렸다! + 가방에 전시용 자석이 들어있다.", "timeline": ["20:52 만찬 테이블에서 몰래 빠져나와 옆 서재로 들어갔다.", "20:54 서재 책상 위 '전 재산 공익재단 기부' 종이 유언장을 발견하고 홧김에 6조각으로 찢어 휴지통에 버렸다!", "20:58 서재에서 나오다 복도 맞은편 '대기실 문'을 조용히 닫고 나오는 강현우 비서와 눈이 마주쳤다!", "21:00 테이블 복귀. (참고: 내 가방 안에 전시용 '자석 액자 부속'이 들어있어 2라운드에 자석 용의자로 억울하게 몰린다!)"], "clues_known": ["20:58 대기실 문에서 혼자 나오는 강현우 비서를 똑똑히 목격했다!", "내 가방 속 전시용 자석은 자력이 약해 의료기기를 멈출 수 없는 일반 자석이다."], "goal": "유언장을 찢은 죄와 가방 속 자석 때문에 2라운드에 몰리지만, '20:58 대기실에서 나온 강현우' 증언으로 진짜 범인을 정조준하라!", "acting_tip": "가방 속 자석이 언급될 때 억울해하며 '이건 그냥 액자 붙이는 약한 자석이라고요!' 하고 강하게 반박하세요.", "is_culprit": false, "culprit_brief": null}, {"img": "images/g3_c3.svg", "name": "박태준", "age": 44, "role": "전담 주치의", "pub_bio": "10년간 회장 심장 관리. 21:00 대기실 문 앞에 약을 두고 왔다.", "intro": "회장님 전담 주치의 박태준입니다. 매일 밤 9시 정각에 심장약을 챙겨드렸고, 오늘도 9시에 대기실 문 앞에 약통을 두고 왔을 뿐입니다.", "relation": "10년 전 의료 사고 과거를 회장이 쥐고 있어 노예처럼 묶여 있었다. 장남 진도혁이 2억을 주며 심장약을 비타민으로 바꾸라고 회유해 오늘 처음으로 바꿨다.", "secret": "장남의 뇌물을 받고 오늘 심장약을 비타민 C로 바꿔치기했다! (하지만 비타민을 하루 먹었다고 절대 10분 만에 심장마비가 오지 않는다!)", "timeline": ["20:30 대기실 옆 복도에 내 의료 가방을 잠시 내려놓았는데, 아까 확인해보니 가방 안에 있던 '페이스메이커 점검용 초강력 의료 마그넷'이 감쪽같이 사라졌다!", "20:50~20:59 계속 테이블에 앉아 진도혁과 대화했다.", "21:00 대기실 문 앞에 비타민이 든 약통만 두고 돌아왔다. (안에서 아무 소리도 안 났다!)"], "clues_known": ["내 의료 가방에 있던 '초강력 의료 마그넷(90가우스 이상)'을 오늘 저녁 누군가 훔쳐 갔다!", "의학적 지식: 심장약을 안 먹었다고 즉사하지 않지만, 초강력 의료 마그넷을 인공심장박동기 위에 30초 대면 즉시 심정지가 온다!", "21:00에 약통을 문 앞에 두고 노크했는데도 안에서는 아무 대답이 없었다! (이미 죽어 있었기 때문!)"], "goal": "1라운드 가짜 약 누명을 벗고, 도난당한 '초강력 의료 마그넷'과 '21:00 무응답' 사실로 사망 시각 트릭을 파헤쳐라!", "acting_tip": "1라운드에는 비타민 때문에 엄청 몰리다가, 2라운드에 사인이 '자석'으로 밝혀지는 순간 전문가 포스로 판을 뒤집으세요!", "is_culprit": false, "culprit_brief": null}, {"img": "images/g3_c4.svg", "name": "윤채린", "age": 31, "role": "수석 AI 엔지니어", "pub_bio": "차세대 AI 모델 개발자. 만찬 내내 자리를 지켰다고 주장한다.", "intro": "네오브레인 수석 AI 엔지니어 윤채린입니다. 저는 8시 50분부터 시신 발견될 때까지 단 1초도 이 테이블을 떠난 적이 없습니다! 다들 보셨잖아요.", "relation": "차세대 실시간 보이스 클로닝 AI의 실제 개발자. 회장이 특허를 회사 명의로 강탈하자 심하게 갈등했다.", "secret": "회장 목소리를 복제한 보이스 클로닝 AI를 내가 만들었고, 장난으로 가짜 유언장 테스트를 해본 기록이 노트북에 남아 있다!", "timeline": ["어젯밤 22:00 퇴근 전, 화가 나서 내 노트북에서 회장 목소리를 학습시킨 AI로 장난삼아 가짜 유언장 초안을 테스트해 봤다.", "오늘 아침 출근해 로그를 보니, 어젯밤 23:40(내 퇴근 후!) 누군가 연구실에 들어와 내 노트북에 USB를 꽂고 AI 음성 모델 파일을 복사해 간 흔적이 남아 있었다!", "20:50~21:15 단 한 번도 테이블을 떠나지 않았다. (전원 목격 — 완벽한 알리바이)"], "clues_known": ["내 보이스 AI 초기 버전에는 문장을 시작할 때 '0.4초짜리 완전히 동일한 기침 소리(에헴)'가 기계적으로 반복되는 치명적 버그가 있다!!", "어젯밤 23:40 내 퇴근 후 연구실에 들어올 수 있었던 건 '마스터 키카드' 소유자(회장과 수행비서 강현우 단 2명!)뿐이다!"], "goal": "2라운드에서 AI 음성 복제 범인으로 몰릴 때, '나는 20:50~21:15 내내 자리에 있었고, 어젯밤 마스터 키로 내 파일을 훔쳐 간 놈이 진범이다!'라고 역공하라!", "acting_tip": "진도혁이 '아버지가 에헴, 나가라를 똑같이 두 번 말했다'고 하는 순간, '잠깐!! 그거 내 AI 버그예요!! 9시 5분 목소리는 가짜 AI였어요!'라고 외치면 전율 폭발입니다!", "is_culprit": false, "culprit_brief": null}, {"img": "images/g3_c5.svg", "name": "강현우", "age": 42, "role": "20년 차 수행비서", "pub_bio": "20:50 회장을 대기실로 부축해 드린 뒤 테이블로 복귀했다.", "intro": "회장님을 20년간 모신 수행비서 강현우입니다. 저는 상속받을 지분도 한 푼 없는 일개 비서일 뿐입니다. 9시 정각부터 9시 15분까지 내내 여러분 눈앞에서 와인을 따르고 있었지 않습니까.", "relation": "가장 존재감 없고 충직한 집사 포지션. 그러나 진짜 정체는 20년 전 진명훈 회장이 특허를 빼앗고 내쫓아 극단적 선택을 하게 만든 '공동 창업자의 친아들'! 20년간 복수를 갈며 비서로 잠입했고, 오늘 밤 AI 유언장을 조작해 전 재산을 '제7의 상속인(내 차명 페이퍼컴퍼니)'으로 돌렸다.", "secret": "나는 진짜 범인이자 '제7의 상속인'! 그리고 지금 내 손목에 찬 아날로그 시계가 초강력 자석에 자화되어 8시 55분에 멈춰 있다!", "timeline": ["어젯밤 23:40 마스터 키카드로 윤채린의 연구실에 들어가 AI 보이스 클로닝 음성 파일(21:05 응답용 + 21:10 인터폰용 + AI 유언장)을 USB로 복사해 나왔다.", "오늘 20:35 복도에 있던 주치의 가방에서 '초강력 의료 마그넷'을 몰래 훔쳤다.", "20:50 회장을 대기실로 부축해 들어간 뒤, 20:55 회장 가슴에 초강력 마그넷을 30초간 밀착시켜 인공심장박동기를 강제 정지시켜 살해했다!", "20:56 대기실 환풍기에 소형 블루투스 스피커(21:05/21:10 예약 재생)를 설치하고 20:58 태연히 복귀해 21:00~21:15 철벽 알리바이를 만들었다! (★치명적 실수: 초강력 자석 때문에 내가 차고 있던 아날로그 손목시계가 8시 55분에 정확히 멈춰버렸다!!)"], "clues_known": ["진서연이 20:52~20:58 사이 서재에 몰래 들어갔다 나온 걸 봤다.", "주치의와 장남이 심장약 문제로 뭔가 숨기고 있다는 걸 눈치채고 있다."], "goal": "모두가 '회장이 9시 10분에 죽었다'고 믿게 유도하며, 주치의(가짜 약)와 윤채린(AI 제작자)에게 혐의를 돌리고 손목시계를 끝까지 들키지 마라!", "acting_tip": "★중요: 실제로 8:55에 멈춘 아날로그 시계를 소매 안쪽에 살짝 가려 차고 플레이하세요! 절대 먼저 시계를 쳐다보거나 숨기는 티를 내지 말고, 9:00~9:15 알리바이만 당당하게 강조하세요!", "is_culprit": true, "culprit_brief": {"crime_summary": "어젯밤 AI 음성 절도 → 20:35 주치의 자석 절도 → 20:55 대기실 부축 중 초강력 자석으로 심장박동기 정지 살해 → AI 예약 재생으로 사망 시각을 21:10으로 15분 조작!", "taboos": "① 절대 손목시계를 만지작거리거나 먼저 언급하지 말 것! ② 20:58 대기실 출입이 나오면 '회장님 부축해 드리고 바로 나온 것'이라고 당당히 말할 것.", "sabotage": "2라운드 봉투 2 개봉 직전 PD에게 사인을 보내 [가짜 서류: '윤채린의 스마트폰에서 대기실 블루투스 스피커 페어링 이력이 발견되었다(조작 로그)'] 카드를 투입할 수 있습니다!"}}]}};
+const BOOKLETS = {"game1": {"title": "구독자 300만, 마지막 라이브", "gm_how": "AI 수사봇 'K-MIND'가 라운드마다 봉투 A → B → C 개봉을 안내합니다.", "chars": [{"img": "images/g1_c1.jpg", "name": "한시우", "age": 27, "role": "메인 편집자", "pub_bio": "5년 차 개국공신. 방송 직전까지 테이블 세팅을 도왔다.", "intro": "안녕하세요, 태오TV 5년 차 메인 편집자 한시우입니다. 오늘도 생방송 세팅 돕다가 정전 때 자리에서 움직이지 않고 방송 복구만 기다렸습니다. 형이 이렇게 될 줄은 꿈에도 몰랐어요.", "relation": "채널 초창기부터 밤새워 일한 개국공신이지만, 최근 강태오가 수익 배분 계약서를 몰래 조작해 내 몫 3억을 떼먹고 오늘 방송 끝나면 나를 해고하려 한다는 사실을 알게 됐다.", "secret": "22:08에 강태오 텀블러에 수면제 2알을 탔다! (죽일 생각은 절대 없었고, 방송 중에 졸아서 폭로를 못 하게만 하려 했다.)", "timeline": ["22:05 스튜디오 입장, 테이블 옆 세팅 확인", "22:08 강태오가 잠시 화장실 간 사이, 방송을 중단시키려고 텀블러에 미리 갈아둔 수면제(졸피뎀) 2알을 몰래 탔다!", "22:10~22:13 정전 발생. 자리에서 가만히 앉아 있었으나 어둠 속에서 누군가 유하린의 가방 지퍼를 여는 소리를 들었다.", "22:14 강태오가 텀블러를 마시고 쓰러지는 걸 보고 '설마 내 수면제 때문인가?!' 하고 엄청난 죄책감에 떨고 있다."], "clues_known": ["22:08 텀블러에 수면제를 탈 때, 텀블러 안에는 아직 일반 에너지 드링크만 들어 있었고 땅콩 냄새는 전혀 없었다.", "정전 도중(22:11경) 어둠 속에서 서윤아 쪽에서 휴대폰 불빛이 살짝 번쩍이는 걸 봤다.", "강태오는 심한 땅콩 알레르기가 있어서 항상 외투 안주머니에 에피펜을 들고 다닌다."], "goal": "수면제를 탄 사실이 들통나더라도 '수면제 2알로는 절대 30초 만에 죽지 않는다'는 점을 어필해 누명을 벗고 진짜 범인을 잡아라!", "acting_tip": "초반엔 수면제 사실을 끝까지 숨기며 억울해하다가, 1라운드 봉투 A에서 수면제가 검출되면 '방송만 망치려 했을 뿐 살인은 아니다!'라고 반격하세요."}, {"img": "images/g1_c2.jpg", "name": "서윤아", "age": 29, "role": "총괄 매니저", "pub_bio": "스케줄·광고 총괄. 오늘 라이브를 끝까지 반대했다.", "intro": "태오TV 총괄 매니저 서윤아입니다. 오늘 라이브는 제가 끝까지 말렸는데 태오가 고집을 부렸어요. 정전 때는 너무 어두워서 테이블만 붙잡고 있었습니다.", "relation": "강태오의 스케줄과 광고를 총괄하는 오른팔. 사실 강태오와 함께 뒷광고 리베이트 5억을 몰래 나눠 가졌는데, 어제 강태오가 '오늘 라이브에서 매니저 단독 비리로 폭로하고 나는 살겠다'고 통보했다.", "secret": "정전 도중 강태오의 스마트폰 비밀번호를 풀고 뒷광고 리베이트 계약서 사진을 삭제했다! (내 지문과 삭제 로그가 폰에 남아 있다.)", "timeline": ["22:05 스튜디오 테이블 착석 (강태오 바로 옆자리)", "22:10 정전 발생! 어둠을 틈타 강태오 앞의 스마트폰(비번은 평소 알아둠)을 집어 들어 뒷광고 계약서 사진 3장을 급하게 삭제했다!", "22:11 폰을 내려놓기 직전, 메모장 앱에 'ㅈㅅㅇㄴ'이라고 적혀 있는 걸 얼핏 봤다.", "22:12 바로 옆자리 최도현 쪽에서 음료 캔이 부딪히는 '딸깍' 소리를 들었다."], "clues_known": ["정전 직후 불이 켜졌을 때, 내 앞자리에 놓여 있던 음료 캔이 아까와 미세하게 위치가 바뀌어 있었다.", "강태오가 쓰러지기 직전 에피펜을 찌를 때, 평소보다 유난히 '어? 왜 이렇게 안 들어가지...' 하며 당황하는 표정을 봤다.", "강태오가 오늘 유하린에게 '미안하다, 방송 끝나고 진짜 원본 범인 같이 고소하자'고 귓속말하는 걸 들었다."], "goal": "폰을 만진 사실 때문에 범인으로 몰리지 않도록 조심하면서, 캔 소리와 다잉 메시지 'ㅈㅅㅇㄴ'의 진짜 의미를 풀어내라!", "acting_tip": "2라운드에서 폰 포렌식이 터지기 전까지는 시치미를 떼다가, 들키면 '리베이트 사진만 지웠지 텀블러엔 손도 안 댔다!'고 강하게 주장하세요."}, {"img": "images/g1_c3.jpg", "name": "최도현", "age": 34, "role": "협찬사 팀장", "pub_bio": "오늘 방송 메인 스폰서. 처음 스튜디오를 방문했다.", "intro": "안녕하세요, 메인 스폰서 바이오헬스 최도현 팀장입니다. 오늘 신제품 협찬 방송 때문에 참석했습니다. 저는 크루 내부 사정은 전혀 모릅니다.", "relation": "태오TV에 1억 원을 협찬한 건강식품 회사 팀장. 사실 신제품 에너지 드링크에 '미표기 땅콩 오일'이 섞이는 치명적 불량이 터졌는데, 강태오가 이걸 알아채고 오늘 방송에서 폭로하겠다고 협박했다.", "secret": "정전 때 테이블 위 캔을 '땅콩 성분 불량 캔'으로 바꿔치기했다! (본인은 강태오가 내 캔 때문에 알레르기로 죽은 줄 알고 엄청나게 떨고 있다!)", "timeline": ["22:06 스튜디오 도착. 가방에 문제의 '땅콩 성분 불량 샘플 캔'을 숨겨 왔다.", "22:09 화장실 가는 길에 박지민이 스튜디오 복도 '전기 차단기함' 근처에서 서성이다 들어오는 걸 목격했다!", "22:10 정전이 되자마자 강태오에게 겁만 줘서 방송을 취소시키려고, 테이블 위 강태오의 음료 캔을 내가 가져온 '땅콩 불량 캔'으로 몰래 바꿔치기했다! (★핵심 착각: 어둠 속에서 서윤아 앞 캔과 헷갈려 바꿔치기에 실패했는데, 본인은 성공해서 강태오가 자기 때문에 죽은 줄 알고 패닉 상태!!)"], "clues_known": ["22:09 정전 1분 전, 박지민이 복도 전기 차단기함 앞에서 급하게 나오는 것을 똑똑히 봤다!", "내 캔에는 땅콩 오일이 액체로 섞여 있지, 가루 형태가 아니다."], "goal": "내가 진짜 죽인 줄 알고 패닉하지만, 1라운드~2라운드 증거(액체 땅콩 0% & 불량 캔은 서윤아 자리에 있었음)를 확인하는 순간 '어? 나 때문에 죽은 게 아니네?!' 하고 깨달아야 한다!", "acting_tip": "초반 1라운드에는 진짜 자기가 범인인 것처럼 식은땀 흘리며 어버버하다가, 증거 A-4와 B-3를 보고 안도의 한숨을 쉬며 박지민의 차단기 목격을 폭로하면 유튜브 레전드 각입니다!"}, {"img": "images/g1_c4.jpg", "name": "유하린", "age": 24, "role": "게스트 크리에이터", "pub_bio": "라이징 스타. 친분이 없는데 갑자기 합방에 참여했다.", "intro": "안녕하세요, 오늘 합방 게스트로 초대받은 유하린입니다. 저는 태오 오빠랑 친하지도 않고 오늘 처음 스튜디오에 왔는데 너무 무서워요...", "relation": "구독자 50만 라이징 크리에이터. 최근 온라인에 퍼진 내 딥페이크 합성 영상의 원본을 강태오가 가지고 있다며 합방 출연을 강요했다고 믿어 강태오를 극도로 증오했다.", "secret": "① 나는 당뇨병 환자이며, 가방에 있던 예비 인슐린 펜 1개가 오늘 밤 감쪽같이 사라졌다! ② 사실 강태오가 내 딥페이크로 협박한다고 생각해 속으로 엄청 미워했다.", "timeline": ["22:05 대기실 도착. 나는 비밀리에 '제1형 당뇨병'을 앓고 있어 가방 안쪽 파우치에 항상 예비 인슐린 펜 2개를 넣고 다닌다. (이미지 때문에 대외비)", "22:07 대기실에서 박지민을 마주쳤다. 박지민이 '무겁죠? 제가 들어드릴게요'라며 내 가방을 2분간 들고 대기실에 먼저 들어가 있었다.", "22:10~22:13 정전 때는 무서워서 테이블 밑에 웅크리고 있었다.", "22:15 아까 놀라서 가방을 확인해 보니 예비 인슐린 펜 2개 중 1개가 사라져 있었다!! (너무 무서워서 아직 아무에게도 말 못 함)"], "clues_known": ["합방 사전 미팅 때 내가 당뇨병이라 식사 시간을 맞춰야 한다고 유일하게 털어놓았던 사람이 바로 박지민이다!", "22:07 대기실에서 내 가방에 혼자 접근할 수 있었던 유일한 사람도 박지민이다."], "goal": "3라운드에서 내 인슐린이 살해 도구로 밝혀지며 최악의 위기에 몰린다! 22:07 박지민이 내 가방을 들어줬다는 사실과 당뇨 비밀을 알고 있던 유일한 인물임을 논리적으로 증명해 역전하라!", "acting_tip": "당뇨병과 인슐린 분실 사실을 숨기려다 3라운드에 딱 걸렸을 때, 당황하지 말고 '박지민 오빠! 아까 내 가방 들어줬잖아요!' 하고 반격하는 장면이 하이라이트입니다."}, {"img": "images/g1_c5.jpg", "name": "박지민", "age": 31, "role": "공동창업자 · 10년 지기 베프", "pub_bio": "10년 지기 친구이자 지분 20% 보유. 가장 크게 충격받았다.", "intro": "태오랑 10년 지기이자 공동창업자 박지민입니다. 솔직히 지금 너무 손이 떨려서 말을 못 잇겠어요... 도대체 누가 우리 태오를 이렇게 만든 건지 꼭 잡아주세요.", "relation": "10년 지기 친구이자 채널 지분 20% 공동창업자. 겉으로는 가장 친해 보이지만, 최근 수익 배분과 채널 방향 문제로 강태오와 몰래 크게 갈등했다.", "secret": "사실 최근 익명 채널 운영 및 개인 클라우드 소스 문제로 강태오에게 약점이 잡혀 있었다. (정체가 드러나면 절대 안 된다!)", "timeline": ["22:07 대기실에서 유하린을 마주쳐 무거운 가방을 대신 들어주며 2분간 대기실에 머물렀다.", "22:09 강태오 외투를 챙겨 스튜디오로 들어오는 길에 복도 화장실·차단기 앞을 지나왔다.", "22:10~22:13 정전 동안 테이블 자리에 앉아 있었다고 주장한다.", "22:14 강태오가 쓰러지자 누구보다 크게 충격을 받으며 뛰어갔다."], "clues_known": ["한시우가 수익 3억 문제로 강태오에게 앙심이 깊다는 걸 안다.", "서윤아가 뒷광고 리베이트 때문에 어제 강태오와 크게 싸운 걸 들었다.", "합방 사전 미팅 때 유하린이 개인 지병(당뇨) 때문에 식사 시간을 맞춰야 한다는 말을 들었다."], "goal": "공동창업자이자 절친으로서 침착하게 주변 인물들의 수상한 동선과 거짓말을 짚어내며 의심을 피하라.", "acting_tip": "차단기 앞이나 대기실 동선이 언급되면 자연스럽게 '화장실 다녀온 것, 가방 들어준 것뿐'이라고 태연하게 넘기세요."}]}, "game2": {"title": "50억의 유산과 5명의 약혼자", "gm_how": "'익명 라이브 제보함'으로 라운드마다 실시간 제보 카드가 도착합니다.", "chars": [{"img": "images/g2_c1.jpg", "name": "김도윤", "age": 33, "role": "스타트업 대표", "pub_bio": "피해자와 사업·결혼을 약속한 사이. 사건 직전 단둘이 대화했다.", "intro": "스타트업 대표 김도윤입니다. 솔직히 말씀드리면 저, 서진 씨랑 방송 끝나고 결혼하기로 약속하고 커플링까지 맞췄습니다. (반지를 꺼내 보인다!)", "relation": "최서진이 내 회사에 3억을 투자하고 결혼하자고 해서 믿었는데, 어젯밤 흥신소 조회 결과 최서진은 50억 자산가가 아니라 '빚 10억짜리 로맨스 스캠 사기꾼'이었다! 이미 계약금 5천만 원을 뜯겼다.", "secret": "21:40에 최서진과 방에서 멱살을 잡고 '돈 안 돌려주면 죽여버리겠다'고 협박했다! (폭행·협박이 들키면 1순위 용의자!)", "timeline": ["21:40 최서진 방에 찾아가 사기꾼 정체를 따지며 멱살을 잡고 협박했다. 이때 실수로 최서진의 파우치가 바닥에 떨어져 내용물이 쏟아졌다.", "21:43 쏟아진 물건 중 '파란색 캡슐'이 들어있는 약통을 보고 얼른 주워 넣고 방을 나왔다.", "22:00 라운지 테이블에서 축배를 들었고, 내 눈앞에서 최서진이 쓰러졌다."], "clues_known": ["21:43 방을 나올 때 최서진의 파우치는 방 테이블 위에 그대로 열려 있었다.", "최서진에게 받은 달달한 러브레터를 갖고 있다. (끝에 '~♡'가 붙어 있음)"], "goal": "멱살 잡은 사실이 들키더라도 나는 와인에 손도 안 댔음을 밝히고, 파란 캡슐의 출처와 진짜 범인을 찾아라!", "acting_tip": "오프닝 때 호기롭게 약혼반지를 꺼냈다가 다른 4명도 똑같은 반지를 꺼낼 때 진심으로 분노하는 리액션이 유튜브 핵심 웃음 포인트입니다!"}, {"img": "images/g2_c2.jpg", "name": "이채원", "age": 28, "role": "뷰티 인플루언서", "pub_bio": "최종 선택 유력 후보. 자신만 특별한 반지를 받았다고 믿는다.", "intro": "뷰티 인플루언서 이채원이에요. 잠깐만요, 도윤 오빠 손에 낀 거... 'S♥Only1'?! 미쳤어, 나한테만 준 반지라고 했는데?!", "relation": "사실 이채원은 프로그램 시작 전 최서진에게 '다른 출연자들 앞에서 내가 진짜 50억 자산가라고 바람만 잡아주면 3천만 원 주겠다'는 제안을 받고 협력했다. 그런데 오늘 아침 확인해보니 최서진이 내 명의로 몰래 2억 대출을 받아갔다!", "secret": "초반에 최서진이 진짜 50억 부자라고 바람을 잡아주는 '사기 방조 계약'을 했었다! (이게 들키면 나도 공범으로 몰릴까 봐 숨기는 중)", "timeline": ["21:30 내 명의 2억 대출 문자를 받고 분노해 최서진에게 따지려 했으나 만나지 못했다.", "21:50 최서진 방 앞 복도를 지나가다, 최서진이 화장실 간 사이 '한소율'이 최서진 방에서 급하게 나오는 것을 똑똑히 목격했다!", "22:00 라운지 테이블 착석. 건배 후 사건 발생."], "clues_known": ["21:50 한소율이 최서진의 방에서 급하게 나오는 걸 유일하게 목격했다!", "나도 최서진에게 러브레터를 받았다. (끝에 '~♡' 버릇)"], "goal": "사기 방조 비밀을 적당히 방어하면서, 21:50 한소율이 방에서 나왔다는 결정적 목격담을 타이밍 좋게 터뜨려라!", "acting_tip": "반지 폭로 타임에 제일 격하게 화내며 예능 텐션을 끌어올려 주세요!"}, {"img": "images/g2_c3.jpg", "name": "정하늘", "age": 30, "role": "전직 바텐더", "pub_bio": "오늘 밤 축배 와인을 직접 디캔팅해 5잔에 따른 장본인.", "intro": "바텐더 정하늘입니다. 오늘 마지막 밤이라 제가 직접 와인 디캔팅해서 5잔을 따랐습니다. 저도 서진 씨한테 반지랑 손편지 10통 넘게 받았는데요... 다 사기였네요.", "relation": "사실 2년 전 최서진의 투자 사기 때문에 부모님 식당이 망하고 가정이 파탄 났다! 복수하기 위해 신분을 숨기고 프로그램에 위장 지원했다!", "secret": "① 2년 전 최서진 사기 피해자 가족으로 복수하러 위장 출연했다! ② 최서진의 와인잔에 설사약 가루를 발랐다!", "timeline": ["21:55 라운지 테이블에서 와인을 미리 준비하며, 최서진을 생방송(최종 선택) 중에 배탈로 망신 주려고 최서진의 잔 안쪽에만 '강력 설사약 가루'를 살짝 발라두었다!", "22:00 5명이 보는 앞에서 와인을 따라 건배했다.", "22:01 최서진이 와인을 마시기 10초 전, 테이블 아래에서 자기 주머니에 손을 넣고 뭔가 작은 걸 꺼내 잔에 톡 털어 넣는 손짓을 힐끗 봤다!"], "clues_known": ["나는 절대 청산가리를 넣지 않았다! 넣은 건 오직 약국 설사약뿐!", "건배 10초 전 최서진이 스스로 자기 잔에 뭔가를 타는 걸 봤다!", "나도 최서진에게 러브레터를 받았다. (끝에 '~♡' 버릇)"], "goal": "1라운드에서 복수 동기+설사약 때문에 최악의 1순위 용의자로 몰린다! '최서진이 스스로 잔에 뭔가를 넣었다'는 목격담으로 2~3라운드 대역전을 만들어라!", "acting_tip": "초반에 4명한테 집중 포화당할 때 억울해하면서 '나 설사약만 넣었다고! 쟤가 자기 손으로 뭐 타 먹는 걸 봤다니까!'라고 외치면 꿀잼입니다."}, {"img": "images/g2_c4.jpg", "name": "오민재", "age": 35, "role": "성형외과 의사", "pub_bio": "젠틀한 전문직 출연자. 피해자와 방송 전부터 알던 과거가 있다.", "intro": "성형외과 의사 오민재입니다. 다들 똑같은 반지라니 충격이네요... 저는 의학적 지식이 있다고 의심받겠지만 오늘 와인 근처에도 안 갔습니다.", "relation": "과거 최서진에게 불법 향정신성 약물을 빼돌려준 약점이 잡혀 협박당하고 있었다.", "secret": "최서진의 위장 사망(가사 상태)을 돕기 위해 '은색 띠 파란 캡슐'을 직접 만들어 줬다!", "timeline": ["어젯밤 23:00 최서진이 '빚쟁이들 따돌리고 해외로 도망가게 10분간 심박수가 멈춘 것처럼 보이는 가사 상태(위장 사망) 약을 만들어 달라'고 협박했다.", "오늘 20:00 어쩔 수 없이 안전한 마취 성분으로 '은색 띠가 둘러진 파란 캡슐 1알'을 만들어 최서진에게 건네주었다. (건배 때 스스로 먹고 쓰러지면 내가 사망 선고 후 구급차로 빼돌리기로 합의)", "22:01 그런데 최서진이 진짜로 죽어버렸다!! (지금 '설마 내가 약 용량을 잘못 계산해서 죽었나?!' 하고 속으로 엄청나게 당황 중!)"], "clues_known": ["내가 만든 가사 상태 캡슐에는 100% 확실히 '은색 띠'가 둘러져 있었고, 절대 청산가리 성분이 들어있지 않다!", "나도 최서진에게 러브레터를 받았다. (끝에 '~♡' 버릇)"], "goal": "2라운드에서 카톡이 털리며 1순위 범인으로 몰린다! '내가 준 건 은색 띠 캡슐이었고, 피해자가 먹은 건 민무늬 파란 캡슐이다! 누군가 바꿔치기했다!'를 증명해 누명을 벗어라!", "acting_tip": "2라운드에 카톡 공개되면 엄청 당황하다가, '은색 띠 캡슐이 쓰레기통에서 나왔다'는 단서를 보자마자 눈이 번쩍 뜨이며 반격하세요!"}, {"img": "images/g2_c5.svg", "name": "한소율", "age": 29, "role": "프리랜서 작가", "pub_bio": "가장 조용하고 순수해 보이는 감성파 출연자.", "intro": "프리랜서 작가 한소율입니다. 어... 다들 반지랑 러브레터까지 받으셨어요? 저만 반지만 받고 편지는 한 통도 못 받았는데... 너무 서운하네요.", "relation": "겉으로는 가장 조용한 출연자지만, 사실 1년 전 최서진에게 전 재산 2억을 떼인 과거가 있으며 이번 리얼리티 기획안을 처음 제안한 장본인이다.", "secret": "평소 '미드나잇 퍼플' 보라색 만년필로만 글을 쓰며 문장 끝에 '~♡'를 붙이는 독특한 필체 버릇이 있다. (최서진과의 과거 글 작업 관계는 숨기고 싶다!)", "timeline": ["어젯밤 23:10 최서진과 오민재 의사가 '파란 캡슐' 얘기를 나누는 걸 복도에서 우연히 엿들었다.", "21:50 '왜 나만 편지를 안 주냐'고 따지러 최서진 방에 잠시 들렀다 나왔다고 주장한다.", "22:00 라운지 테이블에 앉아 있었으며 와인 디캔터 근처에는 가지 않았다."], "clues_known": ["정하늘이 최서진에게 깊은 원한이 있고 오늘 와인을 직접 따랐다는 걸 안다.", "오민재 의사가 어젯밤 최서진에게 무언가 약(파란 캡슐)을 건넨 사실을 엿들었다."], "goal": "와인 근처에도 안 갔다는 알리바이를 강조하고, 21:50 방 방문과 과거 인연이 들통나지 않도록 방어하라.", "acting_tip": "유일하게 편지를 못 받아 서운한 순애보 컨셉을 유지하며, 바텐더와 의사 쪽 정황에 집중하세요."}]}, "game3": {"title": "제7의 상속인: AI 유언장과 밀실의 만찬", "gm_how": "고인이 고용한 사설탐정이 15분마다 전화로 새 감식 서류를 전달합니다.", "chars": [{"img": "images/g3_c1.svg", "name": "진도혁", "age": 39, "role": "장남 · 부사장", "pub_bio": "경영권 승계 1순위. 21:05 문 너머로 회장과 마지막으로 다퉜다.", "intro": "네오브레인 부사장 진도혁입니다. 9시 5분에 제가 아버지랑 문 너머로 잠깐 언쟁한 건 맞지만, 문은 잠겨 있어서 들어가보지도 못했습니다. 9시 10분에도 인터폰으로 멀쩡히 말씀하셨잖아요!", "relation": "경영권 승계 1순위였으나, 회장이 오늘 만찬에서 자신을 해임하려 한다는 소문을 듣고 분노했다.", "secret": "주치의 박태준에게 2억을 뇌물로 주고, 회장의 치매 판정을 앞당겨 경영권을 뺏기 위해 오늘 심장약을 '가짜 약(비타민)'으로 바꾸라고 사주했다!", "timeline": ["20:50~21:00 단 한 번도 만찬 테이블을 떠나지 않고 와인을 마셨다. (전원 목격 — 철벽 알리바이!)", "21:05 대기실 문을 두드리며 '해임 철회하세요!'라고 소리쳤는데, 문 안쪽에서 아버지가 '에헴, 나가라. 에헴, 나가라'며 똑같은 억양으로 두 번 반복하고 문을 안 열어줬다.", "21:10 인터폰으로 아버지가 '에헴, 약 먹었으니 5분만 쉬겠다'고 말하는 걸 5명 다 같이 들었다."], "clues_known": ["21:05 아버지 목소리가 이상하게도 '에헴, 나가라'를 완전히 똑같은 억양·속도로 2번 반복했다! (아주 중요한 AI 버그 힌트!)", "20:50~21:00 사이 테이블을 비운 건 장녀 진서연과 수행비서 강현우뿐이다."], "goal": "가짜 약 사주 비밀이 들켜도 '비타민을 하루 먹었다고 즉사하지 않는다'는 걸 밝히고, 21:05 목소리가 이상했다는 증언으로 AI 시간 트릭을 깨부숴라!", "acting_tip": "1라운드에는 주치의랑 눈치 보며 가짜 약을 숨기다가, 2라운드에 사인이 '자석'으로 바뀌면 그때부터 재벌 장남답게 날카롭게 추리를 주도하세요!"}, {"img": "images/g3_c2.svg", "name": "진서연", "age": 35, "role": "장녀 · 아트디렉터", "pub_bio": "미술관 관장. 만찬 초반 잠시 테이블을 비웠다.", "intro": "둘째 진서연입니다. 저는 회사 경영엔 관심 없어요. 9시 전에 잠깐 화장실 다녀온 게 전부고, 9시 이후엔 계속 여기 앉아 있었습니다.", "relation": "미술관 사업으로 회사 공금 20억을 횡령한 게 회장에게 들통나 상속 박탈 위기에 놓여 있었다.", "secret": "20:54 서재에 몰래 들어가 회장의 종이 유언장 원본을 찢어버렸다! + 가방에 전시용 자석이 들어있다.", "timeline": ["20:52 만찬 테이블에서 몰래 빠져나와 옆 서재로 들어갔다.", "20:54 서재 책상 위 '전 재산 공익재단 기부' 종이 유언장을 발견하고 홧김에 6조각으로 찢어 휴지통에 버렸다!", "20:58 서재에서 나오다 복도 맞은편 '대기실 문'을 조용히 닫고 나오는 강현우 비서와 눈이 마주쳤다!", "21:00 테이블 복귀. (참고: 내 가방 안에 전시용 '자석 액자 부속'이 들어있어 2라운드에 자석 용의자로 억울하게 몰린다!)"], "clues_known": ["20:58 대기실 문에서 혼자 나오는 강현우 비서를 똑똑히 목격했다!", "내 가방 속 전시용 자석은 자력이 약해 의료기기를 멈출 수 없는 일반 자석이다."], "goal": "유언장을 찢은 죄와 가방 속 자석 때문에 2라운드에 몰리지만, '20:58 대기실에서 나온 강현우' 증언으로 진짜 범인을 정조준하라!", "acting_tip": "가방 속 자석이 언급될 때 억울해하며 '이건 그냥 액자 붙이는 약한 자석이라고요!' 하고 강하게 반박하세요."}, {"img": "images/g3_c3.svg", "name": "박태준", "age": 44, "role": "전담 주치의", "pub_bio": "10년간 회장 심장 관리. 21:00 대기실 문 앞에 약을 두고 왔다.", "intro": "회장님 전담 주치의 박태준입니다. 매일 밤 9시 정각에 심장약을 챙겨드렸고, 오늘도 9시에 대기실 문 앞에 약통을 두고 왔을 뿐입니다.", "relation": "10년 전 의료 사고 과거를 회장이 쥐고 있어 노예처럼 묶여 있었다. 장남 진도혁이 2억을 주며 심장약을 비타민으로 바꾸라고 회유해 오늘 처음으로 바꿨다.", "secret": "장남의 뇌물을 받고 오늘 심장약을 비타민 C로 바꿔치기했다! (하지만 비타민을 하루 먹었다고 절대 10분 만에 심장마비가 오지 않는다!)", "timeline": ["20:30 대기실 옆 복도에 내 의료 가방을 잠시 내려놓았는데, 아까 확인해보니 가방 안에 있던 '페이스메이커 점검용 초강력 의료 마그넷'이 감쪽같이 사라졌다!", "20:50~20:59 계속 테이블에 앉아 진도혁과 대화했다.", "21:00 대기실 문 앞에 비타민이 든 약통만 두고 돌아왔다. (안에서 아무 소리도 안 났다!)"], "clues_known": ["내 의료 가방에 있던 '초강력 의료 마그넷(90가우스 이상)'을 오늘 저녁 누군가 훔쳐 갔다!", "의학적 지식: 심장약을 안 먹었다고 즉사하지 않지만, 초강력 의료 마그넷을 인공심장박동기 위에 30초 대면 즉시 심정지가 온다!", "21:00에 약통을 문 앞에 두고 노크했는데도 안에서는 아무 대답이 없었다! (이미 죽어 있었기 때문!)"], "goal": "1라운드 가짜 약 누명을 벗고, 도난당한 '초강력 의료 마그넷'과 '21:00 무응답' 사실로 사망 시각 트릭을 파헤쳐라!", "acting_tip": "1라운드에는 비타민 때문에 엄청 몰리다가, 2라운드에 사인이 '자석'으로 밝혀지는 순간 전문가 포스로 판을 뒤집으세요!"}, {"img": "images/g3_c4.svg", "name": "윤채린", "age": 31, "role": "수석 AI 엔지니어", "pub_bio": "차세대 AI 모델 개발자. 만찬 내내 자리를 지켰다고 주장한다.", "intro": "네오브레인 수석 AI 엔지니어 윤채린입니다. 저는 8시 50분부터 시신 발견될 때까지 단 1초도 이 테이블을 떠난 적이 없습니다! 다들 보셨잖아요.", "relation": "차세대 실시간 보이스 클로닝 AI의 실제 개발자. 회장이 특허를 회사 명의로 강탈하자 심하게 갈등했다.", "secret": "회장 목소리를 복제한 보이스 클로닝 AI를 내가 만들었고, 장난으로 가짜 유언장 테스트를 해본 기록이 노트북에 남아 있다!", "timeline": ["어젯밤 22:00 퇴근 전, 화가 나서 내 노트북에서 회장 목소리를 학습시킨 AI로 장난삼아 가짜 유언장 초안을 테스트해 봤다.", "오늘 아침 출근해 로그를 보니, 어젯밤 23:40(내 퇴근 후!) 누군가 연구실에 들어와 내 노트북에 USB를 꽂고 AI 음성 모델 파일을 복사해 간 흔적이 남아 있었다!", "20:50~21:15 단 한 번도 테이블을 떠나지 않았다. (전원 목격 — 완벽한 알리바이)"], "clues_known": ["내 보이스 AI 초기 버전에는 문장을 시작할 때 '0.4초짜리 완전히 동일한 기침 소리(에헴)'가 기계적으로 반복되는 치명적 버그가 있다!!", "어젯밤 23:40 내 퇴근 후 연구실에 들어올 수 있었던 건 '마스터 키카드' 소유자(회장과 수행비서 강현우 단 2명!)뿐이다!"], "goal": "2라운드에서 AI 음성 복제 범인으로 몰릴 때, '나는 20:50~21:15 내내 자리에 있었고, 어젯밤 마스터 키로 내 파일을 훔쳐 간 놈이 진범이다!'라고 역공하라!", "acting_tip": "진도혁이 '아버지가 에헴, 나가라를 똑같이 두 번 말했다'고 하는 순간, '잠깐!! 그거 내 AI 버그예요!! 9시 5분 목소리는 가짜 AI였어요!'라고 외치면 전율 폭발입니다!"}, {"img": "images/g3_c5.svg", "name": "강현우", "age": 42, "role": "20년 차 수행비서", "pub_bio": "20:50 회장을 대기실로 부축해 드린 뒤 테이블로 복귀했다.", "intro": "회장님을 20년간 모신 수행비서 강현우입니다. 저는 상속받을 지분도 한 푼 없는 일개 비서일 뿐입니다. 9시 정각부터 9시 15분까지 내내 여러분 눈앞에서 와인을 따르고 있었지 않습니까.", "relation": "20년간 회장을 그림자처럼 보좌한 충직한 수행비서. 상속 지분은 0원이지만, 사실 20년 전 회사가 설립될 당시 쫓겨난 공동 창업자와 남다른 집안 인연이 있다.", "secret": "사내 마스터 키카드 소유자(회장 외 유일)이며, 지금 손목에 차고 있는 기계식 아날로그 시계가 오늘 저녁 이유 없이 8시 55분에 멈춰 있다!", "timeline": ["20:35 복도에 놓인 주치의의 의료 가방 옆을 지나 회장의 만찬 준비를 점검했다.", "20:50 회장을 옆 대기실로 직접 부축해 모셔다 드린 뒤 20:58 테이블로 복귀했다.", "21:00~21:15 단 한 번도 자리를 비우지 않고 전원 눈앞에서 와인을 따랐다."], "clues_known": ["진서연이 20:52~20:58 사이 서재에 몰래 들어갔다 나오는 걸 봤다.", "주치의와 장남이 심장약 문제로 뭔가 숨기고 있다는 걸 눈치채고 있다."], "goal": "9시 정각부터 시신 발견 때까지의 완벽한 테이블 알리바이를 강조하고, 20년 전 과거 인연은 끝까지 숨겨라.", "acting_tip": "절대 손목시계나 마스터 키카드 이야기를 먼저 꺼내지 말고, 9시 이후의 알리바이만 당당히 강조하세요."}]}};
 
 function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -697,30 +747,23 @@ function toggleGameRulebook(gid) {
   if (opened) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function toggleTruth(gid) {
+  const body = document.getElementById('tr-body-' + gid);
+  const btn = document.getElementById('tr-btn-' + gid);
+  const opened = body.classList.toggle('open');
+  btn.textContent = opened ? '범인 숨기기' : '범인 공개하기';
+}
+
 function openCharBooklet(gid, idx) {
   const g = BOOKLETS[gid];
   const c = g.chars[idx];
   document.getElementById('m-img').src = c.img;
   document.getElementById('m-game').textContent = g.title + ' · 캐릭터별 룰북';
-  document.getElementById('m-name').innerHTML = esc(c.name) + ' (' + c.age + '세 · ' + esc(c.role) + ')' + (c.is_culprit ? ' <span class="culprit-pill">범인</span>' : '');
+  document.getElementById('m-name').textContent = c.name + ' (' + c.age + '세 · ' + c.role + ')';
   document.getElementById('m-pub').textContent = c.pub_bio;
 
   const tl = c.timeline.map(x => `<li>${esc(x)}</li>`).join('');
   const kn = c.clues_known.map(x => `<li>${esc(x)}</li>`).join('');
-  let roleCard = '';
-  if (c.is_culprit && c.culprit_brief) {
-    roleCard = `
-      <div class="cb-culprit">
-        <strong style="color:#be123c; font-size:14.5px;">🔪 진짜 범인 전용 지령</strong>
-        <ul class="simple" style="margin-top:6px;">
-          <li><strong>범행 수법:</strong> ${esc(c.culprit_brief.crime_summary)}</li>
-          <li><strong>방어 전략:</strong> ${esc(c.culprit_brief.taboos)}</li>
-          <li><strong>2R 1회 방해권:</strong> ${esc(c.culprit_brief.sabotage)}</li>
-        </ul>
-      </div>`;
-  } else {
-    roleCard = `<div class="cb-citizen"><strong>✅ 무고한 시민</strong> — 위 비밀을 잘 방어하면서 진짜 범인을 잡아내세요!</div>`;
-  }
 
   document.getElementById('m-body').innerHTML = `
     <div class="cb-sec"><h4>🎤 오프닝 1분 자기소개</h4><p>"${esc(c.intro)}"</p></div>
@@ -728,8 +771,7 @@ function openCharBooklet(gid, idx) {
     <div class="cb-sec"><h4>🤫 숨겨야 할 나의 비밀</h4><p><strong>${esc(c.secret)}</strong></p></div>
     <div class="cb-sec"><h4>🕒 사건 당일 나의 동선</h4><ul class="simple">${tl}</ul></div>
     <div class="cb-sec"><h4>👀 내가 아는 정보 · 목격담</h4><ul class="simple">${kn}</ul></div>
-    <div class="cb-sec"><h4>🎯 목표 &amp; 플레이 팁</h4><p>${esc(c.goal)}<br><span style="color:#6b7280;">💡 ${esc(c.acting_tip)}</span></p></div>
-    ${roleCard}
+    <div class="cb-sec" style="margin-bottom:0;"><h4>🎯 목표 &amp; 플레이 팁</h4><p>${esc(c.goal)}<br><span style="color:#6b7280;">💡 ${esc(c.acting_tip)}</span></p></div>
   `;
   document.getElementById('cb-modal').classList.add('open');
 }
