@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5인 머더미스터리 3종 안내서 (인물·단서·룰북)</title>
+<title>5인 머더미스터리 3종 안내서 (핵심 룰북 · 인물 · 단서)</title>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -12,22 +12,22 @@
     color: #191f28;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Segoe UI', sans-serif;
     font-size: 15px;
-    line-height: 1.72;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 1020px; margin: 0 auto; padding: 34px 20px 80px; }
 
-  header { margin-bottom: 22px; }
+  header { margin-bottom: 20px; }
   .eyebrow {
     display: inline-block; font-size: 12.5px; font-weight: 700;
-    color: #059669; background: #ecfdf5; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+    color: #059669; background: #ecfdf5; padding: 4px 11px; border-radius: 999px; margin-bottom: 9px;
   }
-  h1 { margin: 0 0 8px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #111827; }
-  .lead { margin: 0; color: #4b5563; font-size: 15.5px; }
+  h1 { margin: 0 0 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #111827; }
+  .lead { margin: 0; color: #4b5563; font-size: 15px; }
 
   nav {
     display: flex; gap: 6px; flex-wrap: wrap;
-    border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 26px;
+    border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 24px;
   }
   .tab {
     cursor: pointer; border: 1px solid #e5e7eb; background: #ffffff; color: #374151;
@@ -41,19 +41,18 @@
   .panel { display: none; }
   .panel.active { display: block; }
 
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
   @media (max-width: 900px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } .tab.rb-tab { margin-left: 0; } }
 
   .card {
     background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px;
-    padding: 22px; margin-bottom: 18px;
+    padding: 20px 22px; margin-bottom: 18px;
   }
-  .card h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; color: #111827; letter-spacing: -0.02em; }
-  .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: #111827; }
-  .card p { margin: 0 0 10px; color: #374151; }
+  .card h2 { margin: 0 0 12px; font-size: 18.5px; font-weight: 800; color: #111827; letter-spacing: -0.02em; }
+  .card p { margin: 0 0 8px; color: #374151; }
   .card p:last-child { margin-bottom: 0; }
 
   /* Overview Poster Cards */
@@ -63,101 +62,112 @@
   }
   .game-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17,24,39,0.08); }
   .game-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #e5e7eb; }
-  .game-card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .game-card-body { padding: 17px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
   .tag { font-size: 12px; font-weight: 700; color: #e11d48; }
-  .game-card h3 { margin: 0; font-size: 17.5px; font-weight: 800; color: #111827; }
-  .game-card p { margin: 0; font-size: 14px; color: #4b5563; }
+  .game-card h3 { margin: 0; font-size: 17px; font-weight: 800; color: #111827; }
+  .game-card p { margin: 0; font-size: 13.5px; color: #4b5563; }
   .meta-line { font-size: 12.5px; color: #6b7280; }
 
-  /* Buttons */
   .btn {
     cursor: pointer; border: 1px solid #d1d5db; background: #ffffff; color: #1f2937;
-    padding: 9px 15px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+    padding: 8px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .btn:hover { background: #f3f4f6; }
   .btn.dark { background: #111827; color: #ffffff; border-color: #111827; }
-  .btn.dark:hover { background: #1f2937; }
   .btn.blue { background: #2563eb; color: #ffffff; border-color: #2563eb; }
   .btn.blue:hover { background: #1d4ed8; }
 
-  /* Game Detail Banner */
+  /* Banner */
   .banner {
-    display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center;
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center;
     background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px;
-    padding: 22px; margin-bottom: 18px;
+    padding: 20px; margin-bottom: 18px;
   }
   @media (max-width: 780px) { .banner { grid-template-columns: 1fr; } }
-  .banner img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; display: block; cursor: zoom-in; }
-  .banner h2 { margin: 4px 0 10px; font-size: 24px; font-weight: 800; color: #111827; }
-  .quote { font-size: 15.5px; font-weight: 700; color: #111827; margin: 0 0 10px; }
+  .banner img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; display: block; }
+  .banner h2 { margin: 4px 0 8px; font-size: 23px; font-weight: 800; color: #111827; }
+  .quote { font-size: 15px; font-weight: 700; color: #111827; margin: 0 0 8px; }
 
-  /* Illustrated Character Cards */
+  /* Character Cards — Click to open Rulebook! */
   .char-card {
+    cursor: pointer;
     background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px;
     overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
   }
-  .char-card img {
-    width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;
-    background: #e5e7eb; cursor: zoom-in;
+  .char-card:hover {
+    transform: translateY(-2px); border-color: #2563eb;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.10);
   }
-  .char-card-body { padding: 12px 13px; }
-  .char-name { font-size: 14.5px; font-weight: 800; color: #111827; margin: 0 0 2px; }
-  .char-role { font-size: 12px; font-weight: 700; color: #e11d48; margin: 0 0 6px; }
-  .char-bio { font-size: 12.5px; color: #4b5563; line-height: 1.5; margin: 0; }
+  .char-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #e5e7eb; }
+  .char-card-body { padding: 11px 12px; display: flex; flex-direction: column; flex: 1; }
+  .char-name { font-size: 14px; font-weight: 800; color: #111827; margin: 0 0 2px; }
+  .char-role { font-size: 12px; font-weight: 700; color: #e11d48; margin: 0 0 5px; }
+  .char-bio { font-size: 12.5px; color: #4b5563; line-height: 1.45; margin: 0 0 8px; }
+  .char-hint {
+    margin-top: auto; font-size: 11.5px; font-weight: 700; color: #2563eb;
+    background: #eff6ff; padding: 4px 8px; border-radius: 6px; text-align: center;
+  }
 
-  /* Illustrated Clue Cards */
+  /* Clue Cards */
   .clue-card {
     background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px;
     overflow: hidden; display: flex; flex-direction: column;
   }
-  .clue-card img {
-    width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
-    background: #eceef2; cursor: zoom-in;
-  }
-  .clue-card-body { padding: 14px 16px; }
-  .clue-card h4 { margin: 0 0 5px; font-size: 14.5px; font-weight: 800; color: #111827; }
-  .clue-card p { margin: 0; font-size: 13.5px; color: #4b5563; line-height: 1.55; }
+  .clue-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #eceef2; }
+  .clue-card-body { padding: 13px 15px; }
+  .clue-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: #111827; }
+  .clue-card p { margin: 0; font-size: 13px; color: #4b5563; line-height: 1.5; }
 
-  /* Inline Rulebook Drawer inside each game */
+  /* Compact 5-step Timeline Bar */
+  .tl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 820px) { .tl-grid { grid-template-columns: 1fr; } }
+  .tl-step {
+    background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 11px; padding: 12px 13px;
+  }
+  .tl-time { font-size: 12px; font-weight: 800; color: #2563eb; }
+  .tl-name { font-size: 14px; font-weight: 800; color: #111827; margin: 2px 0 4px; }
+  .tl-desc { font-size: 12.5px; color: #4b5563; line-height: 1.45; }
+
+  /* Inline Rulebook Drawer */
   .inline-rulebook {
-    display: none;
-    border: 2px solid #2563eb;
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 20px;
-    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.08);
+    display: none; border: 2px solid #2563eb; background: #ffffff;
+    border-radius: 16px; padding: 20px 22px; margin-bottom: 18px;
   }
   .inline-rulebook.open { display: block; }
 
-  ul.simple { margin: 0; padding-left: 20px; }
-  ul.simple li { margin-bottom: 8px; color: #374151; }
+  ul.simple { margin: 0; padding-left: 19px; }
+  ul.simple li { margin-bottom: 6px; color: #374151; font-size: 14px; }
   ul.simple li strong { color: #111827; }
 
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 11px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
   th { background: #f9fafb; font-weight: 700; color: #111827; white-space: nowrap; }
   td { color: #374151; }
 
   .notice {
     background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
-    border-radius: 12px; padding: 14px 18px; font-size: 14px; margin-bottom: 18px;
+    border-radius: 11px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 16px;
   }
-  .notice.warn { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
-  .faq-row { padding: 11px 0; border-bottom: 1px solid #f3f4f6; }
-  .faq-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-  /* Lightbox for clicking any character/clue image */
-  #lightbox {
+  /* Character + Rulebook Modal */
+  #rb-modal {
     display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(4px);
-    align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    background: rgba(15, 23, 42, 0.60); backdrop-filter: blur(3px);
+    align-items: center; justify-content: center; padding: 18px;
   }
-  #lightbox.open { display: flex; }
-  #lightbox-inner { max-width: 780px; width: 100%; text-align: center; }
-  #lightbox img { max-width: 100%; max-height: 76vh; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #fff; }
-  #lightbox-cap { color: #f8fafc; font-size: 15px; font-weight: 700; margin-top: 12px; }
+  #rb-modal.open { display: flex; }
+  .modal-box {
+    background: #ffffff; border-radius: 18px; max-width: 720px; width: 100%;
+    max-height: 88vh; overflow-y: auto; padding: 22px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  }
+  .modal-char {
+    display: flex; align-items: center; gap: 16px; padding-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb; margin-bottom: 16px;
+  }
+  .modal-char img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -165,7 +175,7 @@
   <header>
     <div class="eyebrow">스포일러 0% · 5인 테이블 전용 · 탐정 없음</div>
     <h1>5인 머더미스터리 3종 안내서</h1>
-    <p class="lead">MC도 범인을 모른 채 5명이 바로 둘러앉아 즐길 수 있는 머더미스터리 3편입니다. 각 게임에 들어가 인물·단서 이미지와 전체 룰북을 편하게 둘러보세요.</p>
+    <p class="lead">MC도 범인을 모른 채 5명이 바로 둘러앉아 즐길 수 있는 머더미스터리 3편입니다. 인물 사진이나 룰북 버튼을 누르면 핵심 규칙을 바로 볼 수 있습니다.</p>
   </header>
 
   <nav>
@@ -173,66 +183,62 @@
     <button class="tab" onclick="go('game1', 1)">게임 1: 300만 라이브</button>
     <button class="tab" onclick="go('game2', 2)">게임 2: 5명의 약혼자</button>
     <button class="tab" onclick="go('game3', 3)">게임 3: AI 유언장</button>
-    <button class="tab rb-tab" onclick="go('rulebook', 4)">📖 공식 룰북 전체</button>
+    <button class="tab rb-tab" onclick="go('rulebook', 4)">📖 핵심 룰북</button>
   </nav>
 
   <section id="p-home" class="panel active">
     <div class="notice">
-      <strong>스포일러 0% 안심 안내:</strong> 이 안내서에는 <strong>범인·트릭·결말 스포일러가 전혀 없습니다.</strong> MC 겸 플레이어 분도 안심하고 3편의 인물·단서·룰북을 편하게 둘러보며 고르세요!
+      <strong>스포일러 0% 안심 안내:</strong> 범인·트릭·결말 스포일러가 전혀 없습니다. MC 겸 플레이어 분도 편하게 둘러보고 게임을 고르세요!
     </div>
-
-    <div class="grid-3" style="margin-bottom:22px;">
+    <div class="grid-3" style="margin-bottom:20px;">
         <div class="game-card">
-          <img src="images/game1.jpg" alt="구독자 300만, 마지막 라이브" onclick="zoomImg(this.src, '구독자 300만, 마지막 라이브')">
+          <img src="images/game1.jpg" alt="구독자 300만, 마지막 라이브">
           <div class="game-card-body">
             <div class="tag">게임 01 · 크리에이터 서스펜스</div>
             <h3>구독자 300만, 마지막 라이브</h3>
-            <p>300만 유튜버의 폭로 생방송 도중 3분간 정전. 불이 켜지자 그는 텀블러를 마시고 쓰러졌다.</p>
-            <div class="meta-line">난이도 중상 · 약 60분</div>
-            <div style="margin-top:auto; padding-top:10px; display:flex; gap:8px;">
-              <button class="btn dark" style="flex:1;" onclick="go('game1', 1)">인물·단서·룰북 보기 →</button>
+            <p>300만 유튜버의 폭로 생방송 중 3분 정전. 불이 켜지자 그는 텀블러를 마시고 쓰러졌다.</p>
+            <div class="meta-line">난이도 중상 · 60분</div>
+            <div style="margin-top:auto; padding-top:8px;">
+              <button class="btn dark" style="width:100%;" onclick="go('game1', 1)">인물·단서·룰북 보기 →</button>
             </div>
           </div>
         </div>
         
         <div class="game-card">
-          <img src="images/game2.jpg" alt="50억의 유산과 5명의 약혼자" onclick="zoomImg(this.src, '50억의 유산과 5명의 약혼자')">
+          <img src="images/game2.jpg" alt="50억의 유산과 5명의 약혼자">
           <div class="game-card-body">
             <div class="tag">게임 02 · 연애 예능 블랙코미디</div>
             <h3>50억의 유산과 5명의 약혼자</h3>
             <p>연애 리얼리티 마지막 밤, 50억 자산가가 와인을 마시고 사망했다. 그런데 5명 전원이 똑같은 약혼반지를 꺼낸다.</p>
-            <div class="meta-line">난이도 중 · 약 55분 (입문 강추)</div>
-            <div style="margin-top:auto; padding-top:10px; display:flex; gap:8px;">
-              <button class="btn dark" style="flex:1;" onclick="go('game2', 2)">인물·단서·룰북 보기 →</button>
+            <div class="meta-line">난이도 중 · 55분 (입문 추천)</div>
+            <div style="margin-top:auto; padding-top:8px;">
+              <button class="btn dark" style="width:100%;" onclick="go('game2', 2)">인물·단서·룰북 보기 →</button>
             </div>
           </div>
         </div>
         
         <div class="game-card">
-          <img src="images/game3.jpg" alt="제7의 상속인: AI 유언장과 밀실의 만찬" onclick="zoomImg(this.src, '제7의 상속인: AI 유언장과 밀실의 만찬')">
+          <img src="images/game3.jpg" alt="제7의 상속인: AI 유언장과 밀실의 만찬">
           <div class="game-card-body">
             <div class="tag">게임 03 · 정통 밀실 추리 · AI 트릭</div>
             <h3>제7의 상속인: AI 유언장과 밀실의 만찬</h3>
-            <p>AI 기업 회장이 만찬 중 사망했다. 9시 10분까지 분명 목소리가 들렸는데, 직후 기괴한 AI 유언장이 재생된다.</p>
-            <div class="meta-line">난이도 상 · 약 70분 (추리 매니아 강추)</div>
-            <div style="margin-top:auto; padding-top:10px; display:flex; gap:8px;">
-              <button class="btn dark" style="flex:1;" onclick="go('game3', 3)">인물·단서·룰북 보기 →</button>
+            <p>AI 기업 회장이 만찬 중 사망했다. 9시 10분까지 분명 목소리가 들렸는데, 직후 AI 유언장이 재생된다.</p>
+            <div class="meta-line">난이도 상 · 70분 (추리 추천)</div>
+            <div style="margin-top:auto; padding-top:8px;">
+              <button class="btn dark" style="width:100%;" onclick="go('game3', 3)">인물·단서·룰북 보기 →</button>
             </div>
           </div>
         </div>
         </div>
-
     <div class="card">
       <h2>한눈에 비교하기</h2>
       <div style="overflow-x:auto;">
         <table>
-          <thead>
-            <tr><th>게임</th><th>분위기</th><th>외부 탐정 방식</th><th>추천</th></tr>
-          </thead>
+          <thead><tr><th>게임</th><th>분위기</th><th>외부 탐정</th><th>추천</th></tr></thead>
           <tbody>
-            <tr><td><strong>1. 구독자 300만, 마지막 라이브</strong></td><td>현실 서스펜스 · 정전 배신극</td><td>AI 수사봇 'K-MIND'</td><td>쫄깃한 긴장감 선호</td></tr>
-            <tr><td><strong>2. 50억의 유산과 5명의 약혼자</strong></td><td>연애 예능 · 웃음 폭발 막장극</td><td>익명 라이브 제보함</td><td>첫 게임 · 예능감 최강</td></tr>
-            <tr><td><strong>3. 제7의 상속인: AI 유언장</strong></td><td>정통 밀실 추리 · 시간표 퍼즐</td><td>사설탐정 긴급 전화</td><td>추리 매니아 · 피날레 추천</td></tr>
+            <tr><td><strong>1. 구독자 300만, 마지막 라이브</strong></td><td>현실 서스펜스 · 정전 배신극</td><td>AI 수사봇 'K-MIND'</td><td>긴장감 선호</td></tr>
+            <tr><td><strong>2. 50억의 유산과 5명의 약혼자</strong></td><td>연애 예능 · 웃음 폭발 막장극</td><td>익명 라이브 제보함</td><td>첫 게임 · 입문 강추</td></tr>
+            <tr><td><strong>3. 제7의 상속인: AI 유언장</strong></td><td>정통 밀실 추리 · 시간표 퍼즐</td><td>사설탐정 긴급 전화</td><td>추리 매니아 추천</td></tr>
           </tbody>
         </table>
       </div>
@@ -241,450 +247,394 @@
   <section id="p-game1" class="panel">
     <div class="banner">
       <div>
-        <div class="tag">게임 01 · 크리에이터 서스펜스 · 난이도 중상 · 약 60분</div>
+        <div class="tag">게임 01 · 크리에이터 서스펜스 · 난이도 중상 · 60분</div>
         <h2>구독자 300만, 마지막 라이브</h2>
-        <p class="quote">"300만 유튜버의 폭로 생방송 도중 3분간 정전. 불이 켜지자 그는 텀블러를 마시고 쓰러졌다."</p>
-        <p style="font-size:14.5px; color:#4b5563; margin:0 0 16px;">뒷광고·인성 논란과 익명 사이버 렉카의 폭로에 시달리던 300만 유튜버 강태오(31)가 &#x27;오늘 라이브에서 모든 진실을 밝히고 은퇴하겠다&#x27;고 선언했다. 방송 시작 10분 뒤 갑작스런 정전이 3분간 이어졌고, 불이 켜진 직후 그는 테이블 위 텀블러를 마시고 30초 만에 숨졌다. 테이블에 앉아 있던 5명 모두에게 피해자를 원망할 이유가 있다.</p>
+        <p class="quote">"300만 유튜버의 폭로 생방송 중 3분 정전. 불이 켜지자 그는 텀블러를 마시고 쓰러졌다."</p>
+        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">사이버 렉카 폭로에 시달리던 300만 유튜버 강태오(31)가 &#x27;오늘 라이브에서 모든 배후를 밝히겠다&#x27;고 선언했다. 방송 10분 만에 3분간 정전이 발생했고, 복구 직후 그는 테이블 위 텀블러를 마시고 30초 만에 사망했다.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn blue" id="rb-btn-game1" onclick="toggleGameRulebook('game1')">📖 이 게임 룰북 바로 보기</button>
-          <button class="btn" onclick="go('home', 0)">← 전체 목록으로</button>
+          <button class="btn blue" id="rb-btn-game1" onclick="toggleGameRulebook('game1')">📖 룰북 바로 펼치기</button>
+          <button class="btn" onclick="go('home', 0)">← 전체 보기</button>
         </div>
       </div>
-      <img src="images/game1.jpg" alt="구독자 300만, 마지막 라이브" onclick="zoomImg(this.src, '구독자 300만, 마지막 라이브')">
+      <img src="images/game1.jpg" alt="구독자 300만, 마지막 라이브">
     </div>
 
-    <!-- 1-Click Inline Full Rulebook Drawer -->
     <div id="rb-box-game1" class="inline-rulebook">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #e5e7eb;">
-        <h2 style="margin:0; font-size:20px; color:#1d4ed8;">📖 구독자 300만, 마지막 라이브 — 전체 룰북</h2>
-        <button class="btn" onclick="toggleGameRulebook('game1')">룰북 접기 ✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e5e7eb;">
+        <h2 style="margin:0; font-size:18px; color:#1d4ed8;">📖 구독자 300만, 마지막 라이브 핵심 룰북</h2>
+        <button class="btn" onclick="toggleGameRulebook('game1')">접기 ✕</button>
       </div>
       
-    <div class="notice" style="margin-bottom:16px;"><strong>이 게임의 외부 탐정 방식:</strong> 외부 탐정(AI 수사봇 &#x27;K-MIND&#x27;)이 라운드마다 테이블 중앙 봉투 A → B → C 개봉을 지시합니다.</div>
-    <div class="card">
-      <h2>기본 규칙 요약</h2>
-      <p><strong>인원:</strong> 5명 전원 용의자 (탐정 없음) &nbsp;|&nbsp; <strong>소요 시간:</strong> 약 60~65분 &nbsp;|&nbsp; <strong>공간:</strong> 테이블 1개 (방탈출 이동 X)</p>
-      <p style="margin-top:8px; color:#4b5563;">이 게임에는 탐정 역할이 없습니다. 테이블에 앉은 5명 모두가 비밀을 가진 용의자이며, 그중 딱 1명이 진짜 범인입니다. 3개의 라운드 동안 외부 탐정(PD 또는 타이머+봉투)이 제공하는 단서를 조합해 최종 투표에서 진짜 범인을 잡아내면 시민 4명 승리, 엉뚱한 사람을 찍으면 범인 단독 승리입니다.</p>
+    <div class="notice" style="margin-bottom:14px;"><strong>외부 탐정 진행:</strong> AI 수사봇 &#x27;K-MIND&#x27;가 라운드마다 봉투 A → B → C 개봉을 안내합니다.</div>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">핵심 규칙 7가지 (5인 · 탐정 없음 · 테이블 1개)</h3>
+      <ul class="simple"><li><strong>전원 용의자:</strong> 탐정 없이 5명 모두 용의자 (범인 1명 + 비밀 가진 시민 4명).</li><li><strong>거짓말 허용:</strong> 범인뿐 아니라 시민도 자기 비밀을 숨기려 거짓말 가능.</li><li><strong>증거 위조 금지:</strong> 봉투에서 나온 공식 증거의 글자·시간은 절대 위조 불가.</li><li><strong>시트 보여주기 금지:</strong> 내 캐릭터 시트를 남에게 직접 보여주지 않고 말로만 설득.</li><li><strong>3분 1:1 밀담:</strong> 2라운드 중 자리에서 귓속말 또는 폰 DM 1회 허용.</li><li><strong>범인 방해권 (1회):</strong> 범인은 2라운드에 가짜 제보 카드 1장을 몰래 섞을 수 있음.</li><li><strong>승패 &amp; 동표:</strong> 최다 득표자가 범인이면 시민 승 / 빗나가거나 재동표 시 범인 승.</li></ul>
     </div>
-
-    <div class="card">
-      <h2>꼭 알아야 할 규칙 7가지</h2>
-      <ul class="simple"><li><strong>1. 전원 용의자 · 탐정은 없다:</strong> 테이블에 앉은 5명 중 탐정 역할은 없습니다. 4명은 무고한 시민이지만 각자 치명적인 비밀과 살해 동기를 숨기고 있으며, 1명이 진짜 범인입니다.</li><li><strong>2. 거짓말 허용 범위:</strong> 범인은 살인을 숨기기 위해 무엇이든 거짓말할 수 있습니다. 무고한 시민 4명도 자신의 부끄러운 비밀(약물·횡령·불륜·사기 등)을 감추기 위해 거짓말할 수 있습니다. 단, 초반에 너무 숨기기만 하면 범인으로 몰려 패배하니 결정적 순간에는 솔직해져야 합니다!</li><li><strong>3. 공식 증거 위조 절대 금지:</strong> 봉인 봉투(A·B·C)에서 나온 [공식 증거 카드]의 글자·시간·수치는 100% 객관적 사실입니다. 이를 없는 내용으로 지어내거나 카드를 훼손·은닉할 수 없습니다.</li><li><strong>4. 캐릭터 시트 &#x27;직접 보여주기&#x27; 금지:</strong> 자기 캐릭터 시트를 다른 사람에게 그대로 들이밀어 &#x27;봐, 나 범인 아니지!&#x27; 하는 것은 금지입니다. 모든 정보는 오직 말(연기와 설득)로만 전달합니다.</li><li><strong>5. 테이블 소품 관찰 수칙:</strong> 테이블 중앙의 소품(텀블러, 반지, 시계, 약통 등)은 누구나 자유롭게 들어 관찰할 수 있습니다. 관찰 후 반드시 테이블 중앙에 되돌려 놓아야 합니다.</li><li><strong>6. 2라운드 &#x27;3분 테이블 1:1 밀담&#x27; 규칙:</strong> 방을 나가지 않아도 밀담이 가능합니다! 2라운드 시작 후 10분이 지나면 3분간 [밀담 타임]이 열립니다. 플레이어들은 자리에서 옆 사람에게 귓속말을 하거나, 스마트폰 DM으로 딱 1명에게 비밀 메시지를 보낼 수 있습니다. (카메라가 &#x27;속닥거리는 표정과 혼자 남은 사람의 눈치&#x27;를 담는 꿀잼 구간!)</li><li><strong>7. 승패 및 동표 판정:</strong> 최종 투표에서 5명이 동시에 1명씩 지목합니다(자기 자신 지목 불가). 최다 득표자가 진짜 범인이면 [시민 팀 4명 승리], 무고한 사람을 지목하면 [범인 단독 승리]입니다. 동표 시 동표자 2명의 30초 재변론 후 1회 재투표하며, 재투표에서도 동표가 나오면 [범인 승리]로 처리합니다!</li></ul>
-      <div class="notice warn" style="margin:14px 0 0;">
-        <strong>범인 전용 1회용 방해 스킬:</strong> 5인 머더미스터리에서 범인이 초반에 너무 쉽게 몰리는 걸 방지하고 유튜브 반전을 극대화하는 장치입니다.
-        <ul class="simple" style="margin-top:6px;"><li>① [가짜 제보 투입]: 2라운드 시작 직전, 외부 탐정(PD)에게 몰래 사인(문자/손짓)을 보내 미리 준비된 &#x27;가짜 찌라시/낚시 카드 1장&#x27;을 봉투 B에 섞어 공개하게 합니다.</li><li>② [증거 1장 검열(대안)]: PD가 있는 경우, 2라운드 봉투 B 카드 중 자신에게 불리한 카드 1장을 비공개로 빼고 3장만 공개하게 할 수 있습니다. (단, 3라운드 결정적 스모킹 건은 절대 검열 불가!)</li></ul>
-      </div>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">60분 진행 순서</h3>
+      <div class="tl-grid"><div class="tl-step"><div class="tl-time">0~10분</div><div class="tl-name">준비</div><div class="tl-desc">역할 뽑기 · 개인 시트 정독</div></div><div class="tl-step"><div class="tl-time">10~15분</div><div class="tl-name">오프닝</div><div class="tl-desc">사건 브리핑 · 1분씩 자기소개</div></div><div class="tl-step"><div class="tl-time">15~30분</div><div class="tl-name">1라운드</div><div class="tl-desc">봉투 A 개봉 · 기초 단서 수사</div></div><div class="tl-step"><div class="tl-time">30~50분</div><div class="tl-name">2라운드</div><div class="tl-desc">봉투 B 개봉 · 비밀 폭로 &amp; 3분 밀담</div></div><div class="tl-step"><div class="tl-time">50~60분</div><div class="tl-name">3라운드 · 투표</div><div class="tl-desc">봉투 C(대반전) · 최종 지목 &amp; 진상 공개</div></div></div>
     </div>
-
-    <div class="card">
-      <h2>65분 진행 순서 (타임테이블)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>시간</th><th>단계</th><th>진행 내용</th></tr></thead>
-          <tbody><tr><td><strong>00:00 ~ 10:00</strong></td><td><strong>0단계 · 세팅 및 역할 숙지</strong></td><td>제비뽑기로 5명 역할 배정 → 각자 [개인 캐릭터 시트] 정독(7분). 외부 탐정(PD)은 이 시간에 범인 1명에게만 비밀 DM/지령서 확인 완료. 촬영 전 각자 30초 &#x27;출사표 1인 캠&#x27; 촬영.</td></tr><tr><td><strong>10:00 ~ 15:00</strong></td><td><strong>1단계 · 사건 브리핑 &amp; 1분 자기소개</strong></td><td>외부 탐정이 사건 개요를 낭독(또는 TTS 재생). 5명이 시계 방향으로 돌아가며 캐릭터 시트에 적힌 [공개 자기소개]와 [사건 당시 알리바이]를 1분씩 발표.</td></tr><tr><td><strong>15:00 ~ 30:00</strong></td><td><strong>2단계 · [1라운드] 봉투 A 개봉 &amp; 자유 수사</strong></td><td>봉투 A 개봉 → 기초 현장 증거 4장 낭독 + 테이블 소품 첫 관찰. 15분 자유 토론 후, PD가 &#x27;현재 가장 의심되는 사람&#x27;을 손가락으로만 1차 중간 투표(공개 X, 카메라만 기록 or 즉시 공개).</td></tr><tr><td><strong>30:00 ~ 50:00</strong></td><td><strong>3단계 · [2라운드] 봉투 B 개봉 &amp; 3분 밀담</strong></td><td>봉투 B 개봉(범인이 방해권 사용 시 가짜 카드 1장 혼입!). 숨겨진 비밀과 동기 폭발. 10분 토론 후 [3분 1:1 밀담 타임] 진행 → 7분 추가 심문.</td></tr><tr><td><strong>50:00 ~ 60:00</strong></td><td><strong>4단계 · [3라운드] 봉투 C 개봉(대반전!) &amp; 최후 변론</strong></td><td>외부 탐정이 결정적 감식/부검 반전 단서(봉투 C) 투하! 판이 완전히 뒤집히는 7분 최종 추리 후, 5명 각자 30초 최후 변론.</td></tr><tr><td><strong>60:00 ~ 65:00</strong></td><td><strong>5단계 · 최종 동시 지목 &amp; 진상 공개</strong></td><td>&#x27;하나, 둘, 셋!&#x27;과 함께 투표 용지(또는 이름표) 동시 공개. 외부 탐정이 [사건 진상 리포트] 낭독 → 범인 정체 공개, 소감, 승패 및 유튜브 벌칙 실행!</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:0;">
-      <h2>자주 묻는 질문 (FAQ)</h2>
-      <div class="faq-row"><div style="font-weight:800; color:#111827;">Q1. 시민인데 거짓말하다가 들통나면 어떡하죠?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">자연스러운 현상입니다! 시민들이 자기 비밀(수면제·횡령·가짜 약 등)을 숨기다 들통나면서 진짜 범인을 가려주는 &#x27;연막&#x27; 역할을 합니다. 다만 3라운드 후반에는 내가 진짜 범인이 아님을 증명하기 위해 비밀을 솔직히 털어놓고 알리바이를 맞춰야 시민 팀이 이깁니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q2. 범인이 너무 초반에 들키면 게임이 재미없지 않나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">그래서 모든 게임에 [초반 어그로 용의자 2~3명]과 [3라운드 대반전 구조]를 심어두었습니다. 범인은 1~2라운드에서 억울하게 몰리는 다른 시민에게 화살을 돌리고, 2라운드 [가짜 제보 방해권]을 적절히 쓰면 끝까지 헷갈리게 만들 수 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q3. 5명이 한꺼번에 말하면 오디오가 겹쳐요!</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">증거 카드를 읽을 때는 반드시 &#x27;카드 뽑은 1명만 소리 내어 낭독&#x27;하고, 토론 중에도 누군가 결정적 의혹을 제기할 때는 PD(또는 1인)가 &#x27;잠깐, 이 사람 해명 30초 들어봅시다!&#x27; 하고 교통정리를 해주면 편집이 3배 편해집니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q4. 캐릭터 시트를 외워야 하나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">전혀 외울 필요 없습니다! 게임 내내 자기 시트를 무릎 위나 책상 아래에 두고 수시로 보면서 플레이하면 됩니다. 단, 옆 사람이 못 보게 파일철(클리어 파일)이나 바인더에 끼워두는 걸 추천합니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q5. 범인은 자기 캐릭터 시트만 보고도 뭘 해야 할지 알 수 있나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">네! 범인 시트 하단에만 빨간색 [범인 전용 비밀 지령서] 박스가 들어있어, ① 진짜 범행 수법, ② 절대 먼저 말하면 안 되는 금기어, ③ 추천 방어 전략 &amp; 누구에게 뒤집어씌울지까지 전부 친절하게 적혀 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q6. 유튜브 촬영할 때 벌칙이나 상금 룰을 넣으면 좋을까요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">강력 추천합니다! 예: &#x27;범인 검거 실패 시 시민 4명이 범인에게 커피/회식비 쏘기&#x27; 또는 &#x27;범인이 잡히면 범인이 매운 떡볶이/까나리/인스타 흑역사 챌린지&#x27; 등을 걸면 3라운드 최후 변론 때 진심으로 땀 흘리며 연기합니다.</div></div>
+    <div>
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">빠른 Q&amp;A</h3>
+      <ul class="simple"><li><strong>시트를 다 외워야 하나요?</strong> → 아니요. 게임 내내 본인만 보면서 플레이하면 됩니다.</li><li><strong>MC도 범인 모르고 같이 할 수 있나요?</strong> → 네! 외부 탐정(타이머+봉투) 방식이라 MC도 5명 중 1명으로 똑같이 추리합니다.</li><li><strong>소품은 어떻게 쓰나요?</strong> → 테이블 중앙 소품을 자유롭게 확인한 뒤 제자리에 돌려놓으면 됩니다.</li></ul>
     </div>
     
     </div>
 
-    <!-- 5 Illustrated Character Portraits -->
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <h2 style="margin:0;">등장인물 5명 (전원 용의자 · 클릭 시 확대)</h2>
-        <span style="font-size:13px; color:#6b7280;">탐정 없음 · 5명 중 진짜 범인은 단 1명</span>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
+        <h2 style="margin:0;">등장인물 5명 (사진을 누르면 룰북이 열립니다)</h2>
+        <span style="font-size:12.5px; color:#6b7280;">탐정 없음 · 전원 용의자</span>
       </div>
-      <div class="grid-5"><div class="char-card">
-          <img src="images/g1_c1.jpg" alt="한시우 (27)" onclick="zoomImg(this.src, '한시우 (27) — 메인 편집자')">
+      <div class="grid-5"><div class="char-card" onclick="openCharRulebook('game1', 0)">
+          <img src="images/g1_c1.jpg" alt="한시우 (27)">
           <div class="char-card-body">
             <div class="char-name">한시우 (27)</div>
             <div class="char-role">메인 편집자</div>
             <p class="char-bio">5년 차 개국공신. 방송 직전까지 테이블 세팅을 도왔다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g1_c2.jpg" alt="서윤아 (29)" onclick="zoomImg(this.src, '서윤아 (29) — 총괄 매니저')">
+        </div><div class="char-card" onclick="openCharRulebook('game1', 1)">
+          <img src="images/g1_c2.jpg" alt="서윤아 (29)">
           <div class="char-card-body">
             <div class="char-name">서윤아 (29)</div>
             <div class="char-role">총괄 매니저</div>
             <p class="char-bio">스케줄·광고 총괄. 오늘 라이브를 끝까지 반대했다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g1_c3.jpg" alt="최도현 (34)" onclick="zoomImg(this.src, '최도현 (34) — 협찬사 팀장')">
+        </div><div class="char-card" onclick="openCharRulebook('game1', 2)">
+          <img src="images/g1_c3.jpg" alt="최도현 (34)">
           <div class="char-card-body">
             <div class="char-name">최도현 (34)</div>
             <div class="char-role">협찬사 팀장</div>
             <p class="char-bio">오늘 방송 메인 스폰서. 처음 스튜디오를 방문했다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g1_c4.jpg" alt="유하린 (24)" onclick="zoomImg(this.src, '유하린 (24) — 게스트 크리에이터')">
+        </div><div class="char-card" onclick="openCharRulebook('game1', 3)">
+          <img src="images/g1_c4.jpg" alt="유하린 (24)">
           <div class="char-card-body">
             <div class="char-name">유하린 (24)</div>
             <div class="char-role">게스트 크리에이터</div>
             <p class="char-bio">라이징 스타. 친분이 없는데 갑자기 합방에 참여했다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g1_c5.jpg" alt="박지민 (31)" onclick="zoomImg(this.src, '박지민 (31) — 공동창업자 · 베프')">
+        </div><div class="char-card" onclick="openCharRulebook('game1', 4)">
+          <img src="images/g1_c5.jpg" alt="박지민 (31)">
           <div class="char-card-body">
             <div class="char-name">박지민 (31)</div>
             <div class="char-role">공동창업자 · 베프</div>
             <p class="char-bio">10년 지기 친구이자 지분 20% 보유. 가장 크게 충격받았다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
         </div></div>
     </div>
 
-    <!-- 3 Illustrated Evidence / Clue Cards -->
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <h2 style="margin:0;">현장 핵심 단서 미리보기 (스포일러 0% · 클릭 시 확대)</h2>
-        <span style="font-size:13px; color:#6b7280;">테이블 위에서 실제로 조사하게 될 핵심 단서들</span>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
+        <h2 style="margin:0;">현장 핵심 단서 미리보기 (스포일러 0%)</h2>
+        <span style="font-size:12.5px; color:#6b7280;">테이블 위에서 조사하게 될 핵심 단서</span>
       </div>
       <div class="grid-3"><div class="clue-card">
-          <img src="images/g1_e1.jpg" alt="단서 01 · 텀블러와 음료 캔 2개" onclick="zoomImg(this.src, '단서 01 · 텀블러와 음료 캔 2개')">
+          <img src="images/g1_e1.jpg" alt="단서 01 · 텀블러와 음료 캔 2개">
           <div class="clue-card-body">
             <h4>단서 01 · 텀블러와 음료 캔 2개</h4>
-            <p>피해자가 정전 직후 마신 개인 텀블러와 테이블 위에 놓인 두 개의 에너지 드링크 캔.</p>
+            <p>정전 직후 피해자가 마신 텀블러와 테이블 위 에너지 드링크 캔 2개.</p>
           </div>
         </div><div class="clue-card">
-          <img src="images/g1_e2.jpg" alt="단서 02 · 뚜껑 열린 자가주사기" onclick="zoomImg(this.src, '단서 02 · 뚜껑 열린 자가주사기')">
+          <img src="images/g1_e2.jpg" alt="단서 02 · 뚜껑 열린 자가주사기">
           <div class="clue-card-body">
             <h4>단서 02 · 뚜껑 열린 자가주사기</h4>
-            <p>피해자가 쓰러지기 직전 외투 주머니에서 꺼내 직접 사용한 응급 주사기.</p>
+            <p>쓰러지기 직전 피해자가 외투에서 꺼내 직접 사용한 응급 주사기.</p>
           </div>
         </div><div class="clue-card">
-          <img src="images/g1_e3.jpg" alt="단서 03 · 깨진 스마트폰과 차단기" onclick="zoomImg(this.src, '단서 03 · 깨진 스마트폰과 차단기')">
+          <img src="images/g1_e3.jpg" alt="단서 03 · 깨진 스마트폰과 차단기">
           <div class="clue-card-body">
             <h4>단서 03 · 깨진 스마트폰과 차단기</h4>
-            <p>정전 3분 사이 잠금이 풀린 피해자의 휴대폰과 복도의 전기 차단기함.</p>
+            <p>정전 3분 사이 잠금이 풀린 휴대폰과 복도의 전기 차단기함.</p>
           </div>
         </div></div>
     </div>
 
-    <!-- Fun Points -->
     <div class="card">
-      <h2>이 게임이 재밌는 이유 3가지</h2>
-      <ul class="simple"><li>정전된 3분 동안 5명 각자가 몰래 한 행동들이 얽히며 초반부터 혼란이 커집니다.</li><li>탐정 없이 테이블 위 AI 수사봇(K-MIND)이 라운드마다 새로운 감식 결과를 던져줍니다.</li><li>가장 의심스러운 사람만 따라가면 함정에 빠지는 3단 반전 구조입니다.</li></ul>
-      <p style="margin-top:14px; padding-top:12px; border-top:1px solid #f3f4f6; font-size:14px; color:#4b5563;">
-        <strong>탐정 없는 진행 방식:</strong> 외부 탐정(AI 수사봇 &#x27;K-MIND&#x27;)이 라운드마다 테이블 중앙 봉투 A → B → C 개봉을 지시합니다.
-      </p>
+      <h2>재밌는 포인트 3가지</h2>
+      <ul class="simple"><li>정전 3분 사이 5명 각자가 몰래 벌인 행동들이 얽히며 초반부터 혼란이 커집니다.</li><li>AI 수사봇(K-MIND)이 라운드마다 감식 결과를 던지며 판을 3번 뒤집습니다.</li><li>눈에 보이는 용의자만 따라가면 함정에 빠지는 3단 반전 구조입니다.</li></ul>
     </div>
     </section>
   <section id="p-game2" class="panel">
     <div class="banner">
       <div>
-        <div class="tag">게임 02 · 연애 예능 블랙코미디 · 난이도 중 · 약 55분 (입문 강추)</div>
+        <div class="tag">게임 02 · 연애 예능 블랙코미디 · 난이도 중 · 55분 (입문 추천)</div>
         <h2>50억의 유산과 5명의 약혼자</h2>
         <p class="quote">"연애 리얼리티 마지막 밤, 50억 자산가가 와인을 마시고 사망했다. 그런데 5명 전원이 똑같은 약혼반지를 꺼낸다."</p>
-        <p style="font-size:14.5px; color:#4b5563; margin:0 0 16px;">비공개 연애 예능 〈마지막 프로포즈〉 최종 선택의 밤. 50억 자산가로 알려진 주인공 최서진(34)이 출연자 5명과 축배를 든 직후 청산가리 중독으로 즉사했다. 와인은 5명이 모두 보는 앞에서 한 병에서 따라졌고, 다른 4명의 잔에는 독이 전혀 없었다. 도대체 누가, 언제 그의 잔에만 독을 넣은 걸까?</p>
+        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">연애 예능 〈마지막 프로포즈〉 마지막 밤. 50억 자산가 최서진(34)이 출연자 5명과 축배를 든 직후 독극물로 즉사했다. 와인은 5명 눈앞에서 한 병에서 따라졌고, 오직 피해자의 잔에서만 독이 검출됐다.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn blue" id="rb-btn-game2" onclick="toggleGameRulebook('game2')">📖 이 게임 룰북 바로 보기</button>
-          <button class="btn" onclick="go('home', 0)">← 전체 목록으로</button>
+          <button class="btn blue" id="rb-btn-game2" onclick="toggleGameRulebook('game2')">📖 룰북 바로 펼치기</button>
+          <button class="btn" onclick="go('home', 0)">← 전체 보기</button>
         </div>
       </div>
-      <img src="images/game2.jpg" alt="50억의 유산과 5명의 약혼자" onclick="zoomImg(this.src, '50억의 유산과 5명의 약혼자')">
+      <img src="images/game2.jpg" alt="50억의 유산과 5명의 약혼자">
     </div>
 
-    <!-- 1-Click Inline Full Rulebook Drawer -->
     <div id="rb-box-game2" class="inline-rulebook">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #e5e7eb;">
-        <h2 style="margin:0; font-size:20px; color:#1d4ed8;">📖 50억의 유산과 5명의 약혼자 — 전체 룰북</h2>
-        <button class="btn" onclick="toggleGameRulebook('game2')">룰북 접기 ✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e5e7eb;">
+        <h2 style="margin:0; font-size:18px; color:#1d4ed8;">📖 50억의 유산과 5명의 약혼자 핵심 룰북</h2>
+        <button class="btn" onclick="toggleGameRulebook('game2')">접기 ✕</button>
       </div>
       
-    <div class="notice" style="margin-bottom:16px;"><strong>이 게임의 외부 탐정 방식:</strong> 외부 탐정(&#x27;익명 라이브 제보함&#x27;)에 라운드마다 실시간 제보 카드가 도착해 판을 뒤집습니다.</div>
-    <div class="card">
-      <h2>기본 규칙 요약</h2>
-      <p><strong>인원:</strong> 5명 전원 용의자 (탐정 없음) &nbsp;|&nbsp; <strong>소요 시간:</strong> 약 60~65분 &nbsp;|&nbsp; <strong>공간:</strong> 테이블 1개 (방탈출 이동 X)</p>
-      <p style="margin-top:8px; color:#4b5563;">이 게임에는 탐정 역할이 없습니다. 테이블에 앉은 5명 모두가 비밀을 가진 용의자이며, 그중 딱 1명이 진짜 범인입니다. 3개의 라운드 동안 외부 탐정(PD 또는 타이머+봉투)이 제공하는 단서를 조합해 최종 투표에서 진짜 범인을 잡아내면 시민 4명 승리, 엉뚱한 사람을 찍으면 범인 단독 승리입니다.</p>
+    <div class="notice" style="margin-bottom:14px;"><strong>외부 탐정 진행:</strong> &#x27;익명 라이브 제보함&#x27;으로 라운드마다 실시간 제보 카드가 도착합니다.</div>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">핵심 규칙 7가지 (5인 · 탐정 없음 · 테이블 1개)</h3>
+      <ul class="simple"><li><strong>전원 용의자:</strong> 탐정 없이 5명 모두 용의자 (범인 1명 + 비밀 가진 시민 4명).</li><li><strong>거짓말 허용:</strong> 범인뿐 아니라 시민도 자기 비밀을 숨기려 거짓말 가능.</li><li><strong>증거 위조 금지:</strong> 봉투에서 나온 공식 증거의 글자·시간은 절대 위조 불가.</li><li><strong>시트 보여주기 금지:</strong> 내 캐릭터 시트를 남에게 직접 보여주지 않고 말로만 설득.</li><li><strong>3분 1:1 밀담:</strong> 2라운드 중 자리에서 귓속말 또는 폰 DM 1회 허용.</li><li><strong>범인 방해권 (1회):</strong> 범인은 2라운드에 가짜 제보 카드 1장을 몰래 섞을 수 있음.</li><li><strong>승패 &amp; 동표:</strong> 최다 득표자가 범인이면 시민 승 / 빗나가거나 재동표 시 범인 승.</li></ul>
     </div>
-
-    <div class="card">
-      <h2>꼭 알아야 할 규칙 7가지</h2>
-      <ul class="simple"><li><strong>1. 전원 용의자 · 탐정은 없다:</strong> 테이블에 앉은 5명 중 탐정 역할은 없습니다. 4명은 무고한 시민이지만 각자 치명적인 비밀과 살해 동기를 숨기고 있으며, 1명이 진짜 범인입니다.</li><li><strong>2. 거짓말 허용 범위:</strong> 범인은 살인을 숨기기 위해 무엇이든 거짓말할 수 있습니다. 무고한 시민 4명도 자신의 부끄러운 비밀(약물·횡령·불륜·사기 등)을 감추기 위해 거짓말할 수 있습니다. 단, 초반에 너무 숨기기만 하면 범인으로 몰려 패배하니 결정적 순간에는 솔직해져야 합니다!</li><li><strong>3. 공식 증거 위조 절대 금지:</strong> 봉인 봉투(A·B·C)에서 나온 [공식 증거 카드]의 글자·시간·수치는 100% 객관적 사실입니다. 이를 없는 내용으로 지어내거나 카드를 훼손·은닉할 수 없습니다.</li><li><strong>4. 캐릭터 시트 &#x27;직접 보여주기&#x27; 금지:</strong> 자기 캐릭터 시트를 다른 사람에게 그대로 들이밀어 &#x27;봐, 나 범인 아니지!&#x27; 하는 것은 금지입니다. 모든 정보는 오직 말(연기와 설득)로만 전달합니다.</li><li><strong>5. 테이블 소품 관찰 수칙:</strong> 테이블 중앙의 소품(텀블러, 반지, 시계, 약통 등)은 누구나 자유롭게 들어 관찰할 수 있습니다. 관찰 후 반드시 테이블 중앙에 되돌려 놓아야 합니다.</li><li><strong>6. 2라운드 &#x27;3분 테이블 1:1 밀담&#x27; 규칙:</strong> 방을 나가지 않아도 밀담이 가능합니다! 2라운드 시작 후 10분이 지나면 3분간 [밀담 타임]이 열립니다. 플레이어들은 자리에서 옆 사람에게 귓속말을 하거나, 스마트폰 DM으로 딱 1명에게 비밀 메시지를 보낼 수 있습니다. (카메라가 &#x27;속닥거리는 표정과 혼자 남은 사람의 눈치&#x27;를 담는 꿀잼 구간!)</li><li><strong>7. 승패 및 동표 판정:</strong> 최종 투표에서 5명이 동시에 1명씩 지목합니다(자기 자신 지목 불가). 최다 득표자가 진짜 범인이면 [시민 팀 4명 승리], 무고한 사람을 지목하면 [범인 단독 승리]입니다. 동표 시 동표자 2명의 30초 재변론 후 1회 재투표하며, 재투표에서도 동표가 나오면 [범인 승리]로 처리합니다!</li></ul>
-      <div class="notice warn" style="margin:14px 0 0;">
-        <strong>범인 전용 1회용 방해 스킬:</strong> 5인 머더미스터리에서 범인이 초반에 너무 쉽게 몰리는 걸 방지하고 유튜브 반전을 극대화하는 장치입니다.
-        <ul class="simple" style="margin-top:6px;"><li>① [가짜 제보 투입]: 2라운드 시작 직전, 외부 탐정(PD)에게 몰래 사인(문자/손짓)을 보내 미리 준비된 &#x27;가짜 찌라시/낚시 카드 1장&#x27;을 봉투 B에 섞어 공개하게 합니다.</li><li>② [증거 1장 검열(대안)]: PD가 있는 경우, 2라운드 봉투 B 카드 중 자신에게 불리한 카드 1장을 비공개로 빼고 3장만 공개하게 할 수 있습니다. (단, 3라운드 결정적 스모킹 건은 절대 검열 불가!)</li></ul>
-      </div>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">60분 진행 순서</h3>
+      <div class="tl-grid"><div class="tl-step"><div class="tl-time">0~10분</div><div class="tl-name">준비</div><div class="tl-desc">역할 뽑기 · 개인 시트 정독</div></div><div class="tl-step"><div class="tl-time">10~15분</div><div class="tl-name">오프닝</div><div class="tl-desc">사건 브리핑 · 1분씩 자기소개</div></div><div class="tl-step"><div class="tl-time">15~30분</div><div class="tl-name">1라운드</div><div class="tl-desc">봉투 A 개봉 · 기초 단서 수사</div></div><div class="tl-step"><div class="tl-time">30~50분</div><div class="tl-name">2라운드</div><div class="tl-desc">봉투 B 개봉 · 비밀 폭로 &amp; 3분 밀담</div></div><div class="tl-step"><div class="tl-time">50~60분</div><div class="tl-name">3라운드 · 투표</div><div class="tl-desc">봉투 C(대반전) · 최종 지목 &amp; 진상 공개</div></div></div>
     </div>
-
-    <div class="card">
-      <h2>65분 진행 순서 (타임테이블)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>시간</th><th>단계</th><th>진행 내용</th></tr></thead>
-          <tbody><tr><td><strong>00:00 ~ 10:00</strong></td><td><strong>0단계 · 세팅 및 역할 숙지</strong></td><td>제비뽑기로 5명 역할 배정 → 각자 [개인 캐릭터 시트] 정독(7분). 외부 탐정(PD)은 이 시간에 범인 1명에게만 비밀 DM/지령서 확인 완료. 촬영 전 각자 30초 &#x27;출사표 1인 캠&#x27; 촬영.</td></tr><tr><td><strong>10:00 ~ 15:00</strong></td><td><strong>1단계 · 사건 브리핑 &amp; 1분 자기소개</strong></td><td>외부 탐정이 사건 개요를 낭독(또는 TTS 재생). 5명이 시계 방향으로 돌아가며 캐릭터 시트에 적힌 [공개 자기소개]와 [사건 당시 알리바이]를 1분씩 발표.</td></tr><tr><td><strong>15:00 ~ 30:00</strong></td><td><strong>2단계 · [1라운드] 봉투 A 개봉 &amp; 자유 수사</strong></td><td>봉투 A 개봉 → 기초 현장 증거 4장 낭독 + 테이블 소품 첫 관찰. 15분 자유 토론 후, PD가 &#x27;현재 가장 의심되는 사람&#x27;을 손가락으로만 1차 중간 투표(공개 X, 카메라만 기록 or 즉시 공개).</td></tr><tr><td><strong>30:00 ~ 50:00</strong></td><td><strong>3단계 · [2라운드] 봉투 B 개봉 &amp; 3분 밀담</strong></td><td>봉투 B 개봉(범인이 방해권 사용 시 가짜 카드 1장 혼입!). 숨겨진 비밀과 동기 폭발. 10분 토론 후 [3분 1:1 밀담 타임] 진행 → 7분 추가 심문.</td></tr><tr><td><strong>50:00 ~ 60:00</strong></td><td><strong>4단계 · [3라운드] 봉투 C 개봉(대반전!) &amp; 최후 변론</strong></td><td>외부 탐정이 결정적 감식/부검 반전 단서(봉투 C) 투하! 판이 완전히 뒤집히는 7분 최종 추리 후, 5명 각자 30초 최후 변론.</td></tr><tr><td><strong>60:00 ~ 65:00</strong></td><td><strong>5단계 · 최종 동시 지목 &amp; 진상 공개</strong></td><td>&#x27;하나, 둘, 셋!&#x27;과 함께 투표 용지(또는 이름표) 동시 공개. 외부 탐정이 [사건 진상 리포트] 낭독 → 범인 정체 공개, 소감, 승패 및 유튜브 벌칙 실행!</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:0;">
-      <h2>자주 묻는 질문 (FAQ)</h2>
-      <div class="faq-row"><div style="font-weight:800; color:#111827;">Q1. 시민인데 거짓말하다가 들통나면 어떡하죠?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">자연스러운 현상입니다! 시민들이 자기 비밀(수면제·횡령·가짜 약 등)을 숨기다 들통나면서 진짜 범인을 가려주는 &#x27;연막&#x27; 역할을 합니다. 다만 3라운드 후반에는 내가 진짜 범인이 아님을 증명하기 위해 비밀을 솔직히 털어놓고 알리바이를 맞춰야 시민 팀이 이깁니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q2. 범인이 너무 초반에 들키면 게임이 재미없지 않나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">그래서 모든 게임에 [초반 어그로 용의자 2~3명]과 [3라운드 대반전 구조]를 심어두었습니다. 범인은 1~2라운드에서 억울하게 몰리는 다른 시민에게 화살을 돌리고, 2라운드 [가짜 제보 방해권]을 적절히 쓰면 끝까지 헷갈리게 만들 수 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q3. 5명이 한꺼번에 말하면 오디오가 겹쳐요!</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">증거 카드를 읽을 때는 반드시 &#x27;카드 뽑은 1명만 소리 내어 낭독&#x27;하고, 토론 중에도 누군가 결정적 의혹을 제기할 때는 PD(또는 1인)가 &#x27;잠깐, 이 사람 해명 30초 들어봅시다!&#x27; 하고 교통정리를 해주면 편집이 3배 편해집니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q4. 캐릭터 시트를 외워야 하나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">전혀 외울 필요 없습니다! 게임 내내 자기 시트를 무릎 위나 책상 아래에 두고 수시로 보면서 플레이하면 됩니다. 단, 옆 사람이 못 보게 파일철(클리어 파일)이나 바인더에 끼워두는 걸 추천합니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q5. 범인은 자기 캐릭터 시트만 보고도 뭘 해야 할지 알 수 있나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">네! 범인 시트 하단에만 빨간색 [범인 전용 비밀 지령서] 박스가 들어있어, ① 진짜 범행 수법, ② 절대 먼저 말하면 안 되는 금기어, ③ 추천 방어 전략 &amp; 누구에게 뒤집어씌울지까지 전부 친절하게 적혀 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q6. 유튜브 촬영할 때 벌칙이나 상금 룰을 넣으면 좋을까요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">강력 추천합니다! 예: &#x27;범인 검거 실패 시 시민 4명이 범인에게 커피/회식비 쏘기&#x27; 또는 &#x27;범인이 잡히면 범인이 매운 떡볶이/까나리/인스타 흑역사 챌린지&#x27; 등을 걸면 3라운드 최후 변론 때 진심으로 땀 흘리며 연기합니다.</div></div>
+    <div>
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">빠른 Q&amp;A</h3>
+      <ul class="simple"><li><strong>시트를 다 외워야 하나요?</strong> → 아니요. 게임 내내 본인만 보면서 플레이하면 됩니다.</li><li><strong>MC도 범인 모르고 같이 할 수 있나요?</strong> → 네! 외부 탐정(타이머+봉투) 방식이라 MC도 5명 중 1명으로 똑같이 추리합니다.</li><li><strong>소품은 어떻게 쓰나요?</strong> → 테이블 중앙 소품을 자유롭게 확인한 뒤 제자리에 돌려놓으면 됩니다.</li></ul>
     </div>
     
     </div>
 
-    <!-- 5 Illustrated Character Portraits -->
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <h2 style="margin:0;">등장인물 5명 (전원 용의자 · 클릭 시 확대)</h2>
-        <span style="font-size:13px; color:#6b7280;">탐정 없음 · 5명 중 진짜 범인은 단 1명</span>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
+        <h2 style="margin:0;">등장인물 5명 (사진을 누르면 룰북이 열립니다)</h2>
+        <span style="font-size:12.5px; color:#6b7280;">탐정 없음 · 전원 용의자</span>
       </div>
-      <div class="grid-5"><div class="char-card">
-          <img src="images/g2_c1.jpg" alt="김도윤 (33)" onclick="zoomImg(this.src, '김도윤 (33) — 스타트업 대표')">
+      <div class="grid-5"><div class="char-card" onclick="openCharRulebook('game2', 0)">
+          <img src="images/g2_c1.jpg" alt="김도윤 (33)">
           <div class="char-card-body">
             <div class="char-name">김도윤 (33)</div>
             <div class="char-role">스타트업 대표</div>
             <p class="char-bio">피해자와 사업·결혼을 약속한 사이. 사건 직전 단둘이 대화했다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g2_c2.jpg" alt="이채원 (28)" onclick="zoomImg(this.src, '이채원 (28) — 뷰티 인플루언서')">
+        </div><div class="char-card" onclick="openCharRulebook('game2', 1)">
+          <img src="images/g2_c2.jpg" alt="이채원 (28)">
           <div class="char-card-body">
             <div class="char-name">이채원 (28)</div>
             <div class="char-role">뷰티 인플루언서</div>
             <p class="char-bio">최종 선택 유력 후보. 자신만 특별한 반지를 받았다고 믿는다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g2_c3.jpg" alt="정하늘 (30)" onclick="zoomImg(this.src, '정하늘 (30) — 전직 바텐더')">
+        </div><div class="char-card" onclick="openCharRulebook('game2', 2)">
+          <img src="images/g2_c3.jpg" alt="정하늘 (30)">
           <div class="char-card-body">
             <div class="char-name">정하늘 (30)</div>
             <div class="char-role">전직 바텐더</div>
             <p class="char-bio">오늘 밤 축배 와인을 직접 디캔팅해 5잔에 따른 장본인.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g2_c4.jpg" alt="오민재 (35)" onclick="zoomImg(this.src, '오민재 (35) — 성형외과 의사')">
+        </div><div class="char-card" onclick="openCharRulebook('game2', 3)">
+          <img src="images/g2_c4.jpg" alt="오민재 (35)">
           <div class="char-card-body">
             <div class="char-name">오민재 (35)</div>
             <div class="char-role">성형외과 의사</div>
             <p class="char-bio">젠틀한 전문직 출연자. 피해자와 방송 전부터 알던 과거가 있다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g2_c5.svg" alt="한소율 (29)" onclick="zoomImg(this.src, '한소율 (29) — 프리랜서 작가')">
+        </div><div class="char-card" onclick="openCharRulebook('game2', 4)">
+          <img src="images/g2_c5.svg" alt="한소율 (29)">
           <div class="char-card-body">
             <div class="char-name">한소율 (29)</div>
             <div class="char-role">프리랜서 작가</div>
             <p class="char-bio">가장 조용하고 순수해 보이는 감성파 출연자.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
         </div></div>
     </div>
 
-    <!-- 3 Illustrated Evidence / Clue Cards -->
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <h2 style="margin:0;">현장 핵심 단서 미리보기 (스포일러 0% · 클릭 시 확대)</h2>
-        <span style="font-size:13px; color:#6b7280;">테이블 위에서 실제로 조사하게 될 핵심 단서들</span>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
+        <h2 style="margin:0;">현장 핵심 단서 미리보기 (스포일러 0%)</h2>
+        <span style="font-size:12.5px; color:#6b7280;">테이블 위에서 조사하게 될 핵심 단서</span>
       </div>
       <div class="grid-3"><div class="clue-card">
-          <img src="images/g2_e1.svg" alt="단서 01 · 똑같은 약혼반지 5개" onclick="zoomImg(this.src, '단서 01 · 똑같은 약혼반지 5개')">
+          <img src="images/g2_e1.svg" alt="단서 01 · 똑같은 약혼반지 5개">
           <div class="clue-card-body">
             <h4>단서 01 · 똑같은 약혼반지 5개</h4>
-            <p>오프닝 직후 5명 전원이 각자 주머니에서 꺼낸 완벽히 동일한 디자인의 반지.</p>
+            <p>오프닝 직후 5명 전원이 주머니에서 꺼낸 완벽히 동일한 반지.</p>
           </div>
         </div><div class="clue-card">
-          <img src="images/g2_e2.jpg" alt="단서 02 · 와인 디캔터와 5개의 잔" onclick="zoomImg(this.src, '단서 02 · 와인 디캔터와 5개의 잔')">
+          <img src="images/g2_e2.jpg" alt="단서 02 · 와인 디캔터와 5개의 잔">
           <div class="clue-card-body">
             <h4>단서 02 · 와인 디캔터와 5개의 잔</h4>
-            <p>5명이 보는 앞에서 한 병에서 따랐으나 오직 피해자의 잔에서만 독이 검출됐다.</p>
+            <p>한 병에서 따랐으나 오직 피해자 잔에서만 독이 검출됐다.</p>
           </div>
         </div><div class="clue-card">
-          <img src="images/g2_e3.svg" alt="단서 03 · 러브레터와 익명 제보함" onclick="zoomImg(this.src, '단서 03 · 러브레터와 익명 제보함')">
+          <img src="images/g2_e3.svg" alt="단서 03 · 러브레터와 익명 제보함">
           <div class="clue-card-body">
             <h4>단서 03 · 러브레터와 익명 제보함</h4>
-            <p>출연자들이 받은 의문의 손편지들과 라운드마다 도착하는 스태프·시청자 제보.</p>
+            <p>출연자들이 받은 의문의 손편지와 라운드마다 도착하는 제보.</p>
           </div>
         </div></div>
     </div>
 
-    <!-- Fun Points -->
     <div class="card">
-      <h2>이 게임이 재밌는 이유 3가지</h2>
-      <ul class="simple"><li>시작 5분 만에 5명이 똑같은 약혼반지를 꺼내는 순간 웃음과 분노가 폭발합니다.</li><li>라운드마다 &#x27;익명 라이브 제보함&#x27;으로 출연자들의 숨겨진 과거가 하나씩 폭로됩니다.</li><li>한 병에서 따른 와인인데 왜 피해자만 죽었는지, 마지막 반전이 소름 돋습니다.</li></ul>
-      <p style="margin-top:14px; padding-top:12px; border-top:1px solid #f3f4f6; font-size:14px; color:#4b5563;">
-        <strong>탐정 없는 진행 방식:</strong> 외부 탐정(&#x27;익명 라이브 제보함&#x27;)에 라운드마다 실시간 제보 카드가 도착해 판을 뒤집습니다.
-      </p>
+      <h2>재밌는 포인트 3가지</h2>
+      <ul class="simple"><li>시작 5분 만에 5명이 똑같은 약혼반지를 꺼내며 웃음과 배신이 폭발합니다.</li><li>&#x27;익명 라이브 제보함&#x27;으로 출연자들의 숨겨진 과거가 매 라운드 폭로됩니다.</li><li>한 병에서 따른 와인인데 왜 피해자만 죽었는지 마지막 반전이 압권입니다.</li></ul>
     </div>
     </section>
   <section id="p-game3" class="panel">
     <div class="banner">
       <div>
-        <div class="tag">게임 03 · 정통 밀실 추리 · AI 트릭 · 난이도 상 · 약 70분 (추리 매니아 강추)</div>
+        <div class="tag">게임 03 · 정통 밀실 추리 · AI 트릭 · 난이도 상 · 70분 (추리 추천)</div>
         <h2>제7의 상속인: AI 유언장과 밀실의 만찬</h2>
-        <p class="quote">"AI 기업 회장이 만찬 중 사망했다. 9시 10분까지 분명 목소리가 들렸는데, 직후 기괴한 AI 유언장이 재생된다."</p>
-        <p style="font-size:14.5px; color:#4b5563; margin:0 0 16px;">AI 기업 〈네오브레인〉 진명훈 회장(68)이 가족과 측근 5명을 비밀 만찬에 불렀다. 20:50 옆 대기실로 이동한 회장은 21:05 장남과 문 너머로 다퉜고, 21:10 인터폰으로 &#x27;5분만 쉬겠다&#x27;고 말했다. 하지만 21:15 문을 열자 회장은 이미 싸늘한 시신이었고, 스피커에서 &#x27;전 재산은 제7의 상속인에게 넘긴다&#x27;는 AI 유언장이 울려 퍼졌다.</p>
+        <p class="quote">"AI 기업 회장이 만찬 중 사망했다. 9시 10분까지 분명 목소리가 들렸는데, 직후 AI 유언장이 재생된다."</p>
+        <p style="font-size:14px; color:#4b5563; margin:0 0 14px;">AI 기업 〈네오브레인〉 진명훈 회장(68)이 20:50 대기실로 이동한 뒤 21:05 언쟁, 21:10 인터폰을 남겼으나 21:15 시신으로 발견됐다. 직후 스피커에서 &#x27;전 재산은 제7의 상속인에게 넘긴다&#x27;는 AI 유언장이 울려 퍼졌다.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn blue" id="rb-btn-game3" onclick="toggleGameRulebook('game3')">📖 이 게임 룰북 바로 보기</button>
-          <button class="btn" onclick="go('home', 0)">← 전체 목록으로</button>
+          <button class="btn blue" id="rb-btn-game3" onclick="toggleGameRulebook('game3')">📖 룰북 바로 펼치기</button>
+          <button class="btn" onclick="go('home', 0)">← 전체 보기</button>
         </div>
       </div>
-      <img src="images/game3.jpg" alt="제7의 상속인: AI 유언장과 밀실의 만찬" onclick="zoomImg(this.src, '제7의 상속인: AI 유언장과 밀실의 만찬')">
+      <img src="images/game3.jpg" alt="제7의 상속인: AI 유언장과 밀실의 만찬">
     </div>
 
-    <!-- 1-Click Inline Full Rulebook Drawer -->
     <div id="rb-box-game3" class="inline-rulebook">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #e5e7eb;">
-        <h2 style="margin:0; font-size:20px; color:#1d4ed8;">📖 제7의 상속인: AI 유언장과 밀실의 만찬 — 전체 룰북</h2>
-        <button class="btn" onclick="toggleGameRulebook('game3')">룰북 접기 ✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e5e7eb;">
+        <h2 style="margin:0; font-size:18px; color:#1d4ed8;">📖 제7의 상속인: AI 유언장과 밀실의 만찬 핵심 룰북</h2>
+        <button class="btn" onclick="toggleGameRulebook('game3')">접기 ✕</button>
       </div>
       
-    <div class="notice" style="margin-bottom:16px;"><strong>이 게임의 외부 탐정 방식:</strong> 외부 탐정(고인이 고용한 사설탐정)이 15분마다 전화로 새 감식 서류 개봉을 지시합니다.</div>
-    <div class="card">
-      <h2>기본 규칙 요약</h2>
-      <p><strong>인원:</strong> 5명 전원 용의자 (탐정 없음) &nbsp;|&nbsp; <strong>소요 시간:</strong> 약 60~65분 &nbsp;|&nbsp; <strong>공간:</strong> 테이블 1개 (방탈출 이동 X)</p>
-      <p style="margin-top:8px; color:#4b5563;">이 게임에는 탐정 역할이 없습니다. 테이블에 앉은 5명 모두가 비밀을 가진 용의자이며, 그중 딱 1명이 진짜 범인입니다. 3개의 라운드 동안 외부 탐정(PD 또는 타이머+봉투)이 제공하는 단서를 조합해 최종 투표에서 진짜 범인을 잡아내면 시민 4명 승리, 엉뚱한 사람을 찍으면 범인 단독 승리입니다.</p>
+    <div class="notice" style="margin-bottom:14px;"><strong>외부 탐정 진행:</strong> 고인이 고용한 사설탐정이 15분마다 전화로 새 감식 서류를 전달합니다.</div>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">핵심 규칙 7가지 (5인 · 탐정 없음 · 테이블 1개)</h3>
+      <ul class="simple"><li><strong>전원 용의자:</strong> 탐정 없이 5명 모두 용의자 (범인 1명 + 비밀 가진 시민 4명).</li><li><strong>거짓말 허용:</strong> 범인뿐 아니라 시민도 자기 비밀을 숨기려 거짓말 가능.</li><li><strong>증거 위조 금지:</strong> 봉투에서 나온 공식 증거의 글자·시간은 절대 위조 불가.</li><li><strong>시트 보여주기 금지:</strong> 내 캐릭터 시트를 남에게 직접 보여주지 않고 말로만 설득.</li><li><strong>3분 1:1 밀담:</strong> 2라운드 중 자리에서 귓속말 또는 폰 DM 1회 허용.</li><li><strong>범인 방해권 (1회):</strong> 범인은 2라운드에 가짜 제보 카드 1장을 몰래 섞을 수 있음.</li><li><strong>승패 &amp; 동표:</strong> 최다 득표자가 범인이면 시민 승 / 빗나가거나 재동표 시 범인 승.</li></ul>
     </div>
-
-    <div class="card">
-      <h2>꼭 알아야 할 규칙 7가지</h2>
-      <ul class="simple"><li><strong>1. 전원 용의자 · 탐정은 없다:</strong> 테이블에 앉은 5명 중 탐정 역할은 없습니다. 4명은 무고한 시민이지만 각자 치명적인 비밀과 살해 동기를 숨기고 있으며, 1명이 진짜 범인입니다.</li><li><strong>2. 거짓말 허용 범위:</strong> 범인은 살인을 숨기기 위해 무엇이든 거짓말할 수 있습니다. 무고한 시민 4명도 자신의 부끄러운 비밀(약물·횡령·불륜·사기 등)을 감추기 위해 거짓말할 수 있습니다. 단, 초반에 너무 숨기기만 하면 범인으로 몰려 패배하니 결정적 순간에는 솔직해져야 합니다!</li><li><strong>3. 공식 증거 위조 절대 금지:</strong> 봉인 봉투(A·B·C)에서 나온 [공식 증거 카드]의 글자·시간·수치는 100% 객관적 사실입니다. 이를 없는 내용으로 지어내거나 카드를 훼손·은닉할 수 없습니다.</li><li><strong>4. 캐릭터 시트 &#x27;직접 보여주기&#x27; 금지:</strong> 자기 캐릭터 시트를 다른 사람에게 그대로 들이밀어 &#x27;봐, 나 범인 아니지!&#x27; 하는 것은 금지입니다. 모든 정보는 오직 말(연기와 설득)로만 전달합니다.</li><li><strong>5. 테이블 소품 관찰 수칙:</strong> 테이블 중앙의 소품(텀블러, 반지, 시계, 약통 등)은 누구나 자유롭게 들어 관찰할 수 있습니다. 관찰 후 반드시 테이블 중앙에 되돌려 놓아야 합니다.</li><li><strong>6. 2라운드 &#x27;3분 테이블 1:1 밀담&#x27; 규칙:</strong> 방을 나가지 않아도 밀담이 가능합니다! 2라운드 시작 후 10분이 지나면 3분간 [밀담 타임]이 열립니다. 플레이어들은 자리에서 옆 사람에게 귓속말을 하거나, 스마트폰 DM으로 딱 1명에게 비밀 메시지를 보낼 수 있습니다. (카메라가 &#x27;속닥거리는 표정과 혼자 남은 사람의 눈치&#x27;를 담는 꿀잼 구간!)</li><li><strong>7. 승패 및 동표 판정:</strong> 최종 투표에서 5명이 동시에 1명씩 지목합니다(자기 자신 지목 불가). 최다 득표자가 진짜 범인이면 [시민 팀 4명 승리], 무고한 사람을 지목하면 [범인 단독 승리]입니다. 동표 시 동표자 2명의 30초 재변론 후 1회 재투표하며, 재투표에서도 동표가 나오면 [범인 승리]로 처리합니다!</li></ul>
-      <div class="notice warn" style="margin:14px 0 0;">
-        <strong>범인 전용 1회용 방해 스킬:</strong> 5인 머더미스터리에서 범인이 초반에 너무 쉽게 몰리는 걸 방지하고 유튜브 반전을 극대화하는 장치입니다.
-        <ul class="simple" style="margin-top:6px;"><li>① [가짜 제보 투입]: 2라운드 시작 직전, 외부 탐정(PD)에게 몰래 사인(문자/손짓)을 보내 미리 준비된 &#x27;가짜 찌라시/낚시 카드 1장&#x27;을 봉투 B에 섞어 공개하게 합니다.</li><li>② [증거 1장 검열(대안)]: PD가 있는 경우, 2라운드 봉투 B 카드 중 자신에게 불리한 카드 1장을 비공개로 빼고 3장만 공개하게 할 수 있습니다. (단, 3라운드 결정적 스모킹 건은 절대 검열 불가!)</li></ul>
-      </div>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">60분 진행 순서</h3>
+      <div class="tl-grid"><div class="tl-step"><div class="tl-time">0~10분</div><div class="tl-name">준비</div><div class="tl-desc">역할 뽑기 · 개인 시트 정독</div></div><div class="tl-step"><div class="tl-time">10~15분</div><div class="tl-name">오프닝</div><div class="tl-desc">사건 브리핑 · 1분씩 자기소개</div></div><div class="tl-step"><div class="tl-time">15~30분</div><div class="tl-name">1라운드</div><div class="tl-desc">봉투 A 개봉 · 기초 단서 수사</div></div><div class="tl-step"><div class="tl-time">30~50분</div><div class="tl-name">2라운드</div><div class="tl-desc">봉투 B 개봉 · 비밀 폭로 &amp; 3분 밀담</div></div><div class="tl-step"><div class="tl-time">50~60분</div><div class="tl-name">3라운드 · 투표</div><div class="tl-desc">봉투 C(대반전) · 최종 지목 &amp; 진상 공개</div></div></div>
     </div>
-
-    <div class="card">
-      <h2>65분 진행 순서 (타임테이블)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>시간</th><th>단계</th><th>진행 내용</th></tr></thead>
-          <tbody><tr><td><strong>00:00 ~ 10:00</strong></td><td><strong>0단계 · 세팅 및 역할 숙지</strong></td><td>제비뽑기로 5명 역할 배정 → 각자 [개인 캐릭터 시트] 정독(7분). 외부 탐정(PD)은 이 시간에 범인 1명에게만 비밀 DM/지령서 확인 완료. 촬영 전 각자 30초 &#x27;출사표 1인 캠&#x27; 촬영.</td></tr><tr><td><strong>10:00 ~ 15:00</strong></td><td><strong>1단계 · 사건 브리핑 &amp; 1분 자기소개</strong></td><td>외부 탐정이 사건 개요를 낭독(또는 TTS 재생). 5명이 시계 방향으로 돌아가며 캐릭터 시트에 적힌 [공개 자기소개]와 [사건 당시 알리바이]를 1분씩 발표.</td></tr><tr><td><strong>15:00 ~ 30:00</strong></td><td><strong>2단계 · [1라운드] 봉투 A 개봉 &amp; 자유 수사</strong></td><td>봉투 A 개봉 → 기초 현장 증거 4장 낭독 + 테이블 소품 첫 관찰. 15분 자유 토론 후, PD가 &#x27;현재 가장 의심되는 사람&#x27;을 손가락으로만 1차 중간 투표(공개 X, 카메라만 기록 or 즉시 공개).</td></tr><tr><td><strong>30:00 ~ 50:00</strong></td><td><strong>3단계 · [2라운드] 봉투 B 개봉 &amp; 3분 밀담</strong></td><td>봉투 B 개봉(범인이 방해권 사용 시 가짜 카드 1장 혼입!). 숨겨진 비밀과 동기 폭발. 10분 토론 후 [3분 1:1 밀담 타임] 진행 → 7분 추가 심문.</td></tr><tr><td><strong>50:00 ~ 60:00</strong></td><td><strong>4단계 · [3라운드] 봉투 C 개봉(대반전!) &amp; 최후 변론</strong></td><td>외부 탐정이 결정적 감식/부검 반전 단서(봉투 C) 투하! 판이 완전히 뒤집히는 7분 최종 추리 후, 5명 각자 30초 최후 변론.</td></tr><tr><td><strong>60:00 ~ 65:00</strong></td><td><strong>5단계 · 최종 동시 지목 &amp; 진상 공개</strong></td><td>&#x27;하나, 둘, 셋!&#x27;과 함께 투표 용지(또는 이름표) 동시 공개. 외부 탐정이 [사건 진상 리포트] 낭독 → 범인 정체 공개, 소감, 승패 및 유튜브 벌칙 실행!</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:0;">
-      <h2>자주 묻는 질문 (FAQ)</h2>
-      <div class="faq-row"><div style="font-weight:800; color:#111827;">Q1. 시민인데 거짓말하다가 들통나면 어떡하죠?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">자연스러운 현상입니다! 시민들이 자기 비밀(수면제·횡령·가짜 약 등)을 숨기다 들통나면서 진짜 범인을 가려주는 &#x27;연막&#x27; 역할을 합니다. 다만 3라운드 후반에는 내가 진짜 범인이 아님을 증명하기 위해 비밀을 솔직히 털어놓고 알리바이를 맞춰야 시민 팀이 이깁니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q2. 범인이 너무 초반에 들키면 게임이 재미없지 않나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">그래서 모든 게임에 [초반 어그로 용의자 2~3명]과 [3라운드 대반전 구조]를 심어두었습니다. 범인은 1~2라운드에서 억울하게 몰리는 다른 시민에게 화살을 돌리고, 2라운드 [가짜 제보 방해권]을 적절히 쓰면 끝까지 헷갈리게 만들 수 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q3. 5명이 한꺼번에 말하면 오디오가 겹쳐요!</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">증거 카드를 읽을 때는 반드시 &#x27;카드 뽑은 1명만 소리 내어 낭독&#x27;하고, 토론 중에도 누군가 결정적 의혹을 제기할 때는 PD(또는 1인)가 &#x27;잠깐, 이 사람 해명 30초 들어봅시다!&#x27; 하고 교통정리를 해주면 편집이 3배 편해집니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q4. 캐릭터 시트를 외워야 하나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">전혀 외울 필요 없습니다! 게임 내내 자기 시트를 무릎 위나 책상 아래에 두고 수시로 보면서 플레이하면 됩니다. 단, 옆 사람이 못 보게 파일철(클리어 파일)이나 바인더에 끼워두는 걸 추천합니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q5. 범인은 자기 캐릭터 시트만 보고도 뭘 해야 할지 알 수 있나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">네! 범인 시트 하단에만 빨간색 [범인 전용 비밀 지령서] 박스가 들어있어, ① 진짜 범행 수법, ② 절대 먼저 말하면 안 되는 금기어, ③ 추천 방어 전략 &amp; 누구에게 뒤집어씌울지까지 전부 친절하게 적혀 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q6. 유튜브 촬영할 때 벌칙이나 상금 룰을 넣으면 좋을까요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">강력 추천합니다! 예: &#x27;범인 검거 실패 시 시민 4명이 범인에게 커피/회식비 쏘기&#x27; 또는 &#x27;범인이 잡히면 범인이 매운 떡볶이/까나리/인스타 흑역사 챌린지&#x27; 등을 걸면 3라운드 최후 변론 때 진심으로 땀 흘리며 연기합니다.</div></div>
+    <div>
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">빠른 Q&amp;A</h3>
+      <ul class="simple"><li><strong>시트를 다 외워야 하나요?</strong> → 아니요. 게임 내내 본인만 보면서 플레이하면 됩니다.</li><li><strong>MC도 범인 모르고 같이 할 수 있나요?</strong> → 네! 외부 탐정(타이머+봉투) 방식이라 MC도 5명 중 1명으로 똑같이 추리합니다.</li><li><strong>소품은 어떻게 쓰나요?</strong> → 테이블 중앙 소품을 자유롭게 확인한 뒤 제자리에 돌려놓으면 됩니다.</li></ul>
     </div>
     
     </div>
 
-    <!-- 5 Illustrated Character Portraits -->
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <h2 style="margin:0;">등장인물 5명 (전원 용의자 · 클릭 시 확대)</h2>
-        <span style="font-size:13px; color:#6b7280;">탐정 없음 · 5명 중 진짜 범인은 단 1명</span>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
+        <h2 style="margin:0;">등장인물 5명 (사진을 누르면 룰북이 열립니다)</h2>
+        <span style="font-size:12.5px; color:#6b7280;">탐정 없음 · 전원 용의자</span>
       </div>
-      <div class="grid-5"><div class="char-card">
-          <img src="images/g3_c1.svg" alt="진도혁 (39)" onclick="zoomImg(this.src, '진도혁 (39) — 장남 · 부사장')">
+      <div class="grid-5"><div class="char-card" onclick="openCharRulebook('game3', 0)">
+          <img src="images/g3_c1.svg" alt="진도혁 (39)">
           <div class="char-card-body">
             <div class="char-name">진도혁 (39)</div>
             <div class="char-role">장남 · 부사장</div>
             <p class="char-bio">경영권 승계 1순위. 21:05 문 너머로 회장과 마지막으로 다퉜다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g3_c2.svg" alt="진서연 (35)" onclick="zoomImg(this.src, '진서연 (35) — 장녀 · 아트디렉터')">
+        </div><div class="char-card" onclick="openCharRulebook('game3', 1)">
+          <img src="images/g3_c2.svg" alt="진서연 (35)">
           <div class="char-card-body">
             <div class="char-name">진서연 (35)</div>
             <div class="char-role">장녀 · 아트디렉터</div>
             <p class="char-bio">미술관 관장. 만찬 초반 잠시 테이블을 비웠다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g3_c3.svg" alt="박태준 (44)" onclick="zoomImg(this.src, '박태준 (44) — 전담 주치의')">
+        </div><div class="char-card" onclick="openCharRulebook('game3', 2)">
+          <img src="images/g3_c3.svg" alt="박태준 (44)">
           <div class="char-card-body">
             <div class="char-name">박태준 (44)</div>
             <div class="char-role">전담 주치의</div>
             <p class="char-bio">10년간 회장 심장 관리. 21:00 대기실 문 앞에 약을 두고 왔다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g3_c4.svg" alt="윤채린 (31)" onclick="zoomImg(this.src, '윤채린 (31) — 수석 AI 엔지니어')">
+        </div><div class="char-card" onclick="openCharRulebook('game3', 3)">
+          <img src="images/g3_c4.svg" alt="윤채린 (31)">
           <div class="char-card-body">
             <div class="char-name">윤채린 (31)</div>
             <div class="char-role">수석 AI 엔지니어</div>
             <p class="char-bio">차세대 AI 모델 개발자. 만찬 내내 자리를 지켰다고 주장한다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
-        </div><div class="char-card">
-          <img src="images/g3_c5.svg" alt="강현우 (42)" onclick="zoomImg(this.src, '강현우 (42) — 20년 차 수행비서')">
+        </div><div class="char-card" onclick="openCharRulebook('game3', 4)">
+          <img src="images/g3_c5.svg" alt="강현우 (42)">
           <div class="char-card-body">
             <div class="char-name">강현우 (42)</div>
             <div class="char-role">20년 차 수행비서</div>
             <p class="char-bio">20:50 회장을 대기실로 부축해 드린 뒤 테이블로 복귀했다.</p>
+            <div class="char-hint">📖 눌러서 룰북 보기</div>
           </div>
         </div></div>
     </div>
 
-    <!-- 3 Illustrated Evidence / Clue Cards -->
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <h2 style="margin:0;">현장 핵심 단서 미리보기 (스포일러 0% · 클릭 시 확대)</h2>
-        <span style="font-size:13px; color:#6b7280;">테이블 위에서 실제로 조사하게 될 핵심 단서들</span>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:13px;">
+        <h2 style="margin:0;">현장 핵심 단서 미리보기 (스포일러 0%)</h2>
+        <span style="font-size:12.5px; color:#6b7280;">테이블 위에서 조사하게 될 핵심 단서</span>
       </div>
       <div class="grid-3"><div class="clue-card">
-          <img src="images/g3_e1.svg" alt="단서 01 · 심장약 병과 찢어진 유언장" onclick="zoomImg(this.src, '단서 01 · 심장약 병과 찢어진 유언장')">
+          <img src="images/g3_e1.svg" alt="단서 01 · 심장약 병과 찢어진 유언장">
           <div class="clue-card-body">
             <h4>단서 01 · 심장약 병과 찢어진 유언장</h4>
-            <p>21:00에 전달된 약통과 서재 휴지통에서 수거된 찢어진 종이 유언장 조각들.</p>
+            <p>21:00에 전달된 약통과 서재에서 수거된 찢어진 종이 유언장.</p>
           </div>
         </div><div class="clue-card">
-          <img src="images/g3_e2.svg" alt="단서 02 · 블랙 AI 스피커" onclick="zoomImg(this.src, '단서 02 · 블랙 AI 스피커')">
+          <img src="images/g3_e2.svg" alt="단서 02 · 블랙 AI 스피커">
           <div class="clue-card-body">
             <h4>단서 02 · 블랙 AI 스피커</h4>
-            <p>시신 발견 직후 &#x27;제7의 상속인&#x27;을 선언한 회장 목소리의 AI 유언장 스피커.</p>
+            <p>시신 발견 직후 &#x27;제7의 상속인&#x27;을 선언한 AI 유언장 스피커.</p>
           </div>
         </div><div class="clue-card">
-          <img src="images/g3_e3.svg" alt="단서 03 · 잠긴 대기실 문과 25분 시간표" onclick="zoomImg(this.src, '단서 03 · 잠긴 대기실 문과 25분 시간표')">
+          <img src="images/g3_e3.svg" alt="단서 03 · 잠긴 대기실과 25분 시간표">
           <div class="clue-card-body">
-            <h4>단서 03 · 잠긴 대기실 문과 25분 시간표</h4>
-            <p>20:50부터 21:15까지, 5명의 이동 기록과 목소리 증언이 담긴 타임라인.</p>
+            <h4>단서 03 · 잠긴 대기실과 25분 시간표</h4>
+            <p>20:50~21:15 사이 5명의 이동 기록과 목소리 증언 타임라인.</p>
           </div>
         </div></div>
     </div>
 
-    <!-- Fun Points -->
     <div class="card">
-      <h2>이 게임이 재밌는 이유 3가지</h2>
-      <ul class="simple"><li>20:50부터 21:15까지 5명의 알리바이를 시간표로 맞추는 정통 추리 쾌감이 뛰어납니다.</li><li>15분마다 고인의 사설탐정이 전화(브리핑)로 충격적인 부검 속보를 전해줍니다.</li><li>고전 탐정소설급 물리 단서와 현대 AI 기술이 절묘하게 맞물립니다.</li></ul>
-      <p style="margin-top:14px; padding-top:12px; border-top:1px solid #f3f4f6; font-size:14px; color:#4b5563;">
-        <strong>탐정 없는 진행 방식:</strong> 외부 탐정(고인이 고용한 사설탐정)이 15분마다 전화로 새 감식 서류 개봉을 지시합니다.
-      </p>
+      <h2>재밌는 포인트 3가지</h2>
+      <ul class="simple"><li>20:50~21:15 사이 5명의 알리바이를 시간표로 맞추는 정통 추리 쾌감!</li><li>15분마다 사설탐정의 전화 브리핑으로 부검·감식 속보가 도착합니다.</li><li>고전 탐정소설급 물리 단서와 현대 AI 트릭이 절묘하게 맞물립니다.</li></ul>
     </div>
     </section>
   <section id="p-rulebook" class="panel">
+    <div class="card">
+      <h2>📖 5인 테이블 머더미스터리 핵심 룰북</h2>
+      
     
-    <div class="card">
-      <h2>기본 규칙 요약</h2>
-      <p><strong>인원:</strong> 5명 전원 용의자 (탐정 없음) &nbsp;|&nbsp; <strong>소요 시간:</strong> 약 60~65분 &nbsp;|&nbsp; <strong>공간:</strong> 테이블 1개 (방탈출 이동 X)</p>
-      <p style="margin-top:8px; color:#4b5563;">이 게임에는 탐정 역할이 없습니다. 테이블에 앉은 5명 모두가 비밀을 가진 용의자이며, 그중 딱 1명이 진짜 범인입니다. 3개의 라운드 동안 외부 탐정(PD 또는 타이머+봉투)이 제공하는 단서를 조합해 최종 투표에서 진짜 범인을 잡아내면 시민 4명 승리, 엉뚱한 사람을 찍으면 범인 단독 승리입니다.</p>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">핵심 규칙 7가지 (5인 · 탐정 없음 · 테이블 1개)</h3>
+      <ul class="simple"><li><strong>전원 용의자:</strong> 탐정 없이 5명 모두 용의자 (범인 1명 + 비밀 가진 시민 4명).</li><li><strong>거짓말 허용:</strong> 범인뿐 아니라 시민도 자기 비밀을 숨기려 거짓말 가능.</li><li><strong>증거 위조 금지:</strong> 봉투에서 나온 공식 증거의 글자·시간은 절대 위조 불가.</li><li><strong>시트 보여주기 금지:</strong> 내 캐릭터 시트를 남에게 직접 보여주지 않고 말로만 설득.</li><li><strong>3분 1:1 밀담:</strong> 2라운드 중 자리에서 귓속말 또는 폰 DM 1회 허용.</li><li><strong>범인 방해권 (1회):</strong> 범인은 2라운드에 가짜 제보 카드 1장을 몰래 섞을 수 있음.</li><li><strong>승패 &amp; 동표:</strong> 최다 득표자가 범인이면 시민 승 / 빗나가거나 재동표 시 범인 승.</li></ul>
     </div>
-
-    <div class="card">
-      <h2>꼭 알아야 할 규칙 7가지</h2>
-      <ul class="simple"><li><strong>1. 전원 용의자 · 탐정은 없다:</strong> 테이블에 앉은 5명 중 탐정 역할은 없습니다. 4명은 무고한 시민이지만 각자 치명적인 비밀과 살해 동기를 숨기고 있으며, 1명이 진짜 범인입니다.</li><li><strong>2. 거짓말 허용 범위:</strong> 범인은 살인을 숨기기 위해 무엇이든 거짓말할 수 있습니다. 무고한 시민 4명도 자신의 부끄러운 비밀(약물·횡령·불륜·사기 등)을 감추기 위해 거짓말할 수 있습니다. 단, 초반에 너무 숨기기만 하면 범인으로 몰려 패배하니 결정적 순간에는 솔직해져야 합니다!</li><li><strong>3. 공식 증거 위조 절대 금지:</strong> 봉인 봉투(A·B·C)에서 나온 [공식 증거 카드]의 글자·시간·수치는 100% 객관적 사실입니다. 이를 없는 내용으로 지어내거나 카드를 훼손·은닉할 수 없습니다.</li><li><strong>4. 캐릭터 시트 &#x27;직접 보여주기&#x27; 금지:</strong> 자기 캐릭터 시트를 다른 사람에게 그대로 들이밀어 &#x27;봐, 나 범인 아니지!&#x27; 하는 것은 금지입니다. 모든 정보는 오직 말(연기와 설득)로만 전달합니다.</li><li><strong>5. 테이블 소품 관찰 수칙:</strong> 테이블 중앙의 소품(텀블러, 반지, 시계, 약통 등)은 누구나 자유롭게 들어 관찰할 수 있습니다. 관찰 후 반드시 테이블 중앙에 되돌려 놓아야 합니다.</li><li><strong>6. 2라운드 &#x27;3분 테이블 1:1 밀담&#x27; 규칙:</strong> 방을 나가지 않아도 밀담이 가능합니다! 2라운드 시작 후 10분이 지나면 3분간 [밀담 타임]이 열립니다. 플레이어들은 자리에서 옆 사람에게 귓속말을 하거나, 스마트폰 DM으로 딱 1명에게 비밀 메시지를 보낼 수 있습니다. (카메라가 &#x27;속닥거리는 표정과 혼자 남은 사람의 눈치&#x27;를 담는 꿀잼 구간!)</li><li><strong>7. 승패 및 동표 판정:</strong> 최종 투표에서 5명이 동시에 1명씩 지목합니다(자기 자신 지목 불가). 최다 득표자가 진짜 범인이면 [시민 팀 4명 승리], 무고한 사람을 지목하면 [범인 단독 승리]입니다. 동표 시 동표자 2명의 30초 재변론 후 1회 재투표하며, 재투표에서도 동표가 나오면 [범인 승리]로 처리합니다!</li></ul>
-      <div class="notice warn" style="margin:14px 0 0;">
-        <strong>범인 전용 1회용 방해 스킬:</strong> 5인 머더미스터리에서 범인이 초반에 너무 쉽게 몰리는 걸 방지하고 유튜브 반전을 극대화하는 장치입니다.
-        <ul class="simple" style="margin-top:6px;"><li>① [가짜 제보 투입]: 2라운드 시작 직전, 외부 탐정(PD)에게 몰래 사인(문자/손짓)을 보내 미리 준비된 &#x27;가짜 찌라시/낚시 카드 1장&#x27;을 봉투 B에 섞어 공개하게 합니다.</li><li>② [증거 1장 검열(대안)]: PD가 있는 경우, 2라운드 봉투 B 카드 중 자신에게 불리한 카드 1장을 비공개로 빼고 3장만 공개하게 할 수 있습니다. (단, 3라운드 결정적 스모킹 건은 절대 검열 불가!)</li></ul>
-      </div>
+    <div style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">60분 진행 순서</h3>
+      <div class="tl-grid"><div class="tl-step"><div class="tl-time">0~10분</div><div class="tl-name">준비</div><div class="tl-desc">역할 뽑기 · 개인 시트 정독</div></div><div class="tl-step"><div class="tl-time">10~15분</div><div class="tl-name">오프닝</div><div class="tl-desc">사건 브리핑 · 1분씩 자기소개</div></div><div class="tl-step"><div class="tl-time">15~30분</div><div class="tl-name">1라운드</div><div class="tl-desc">봉투 A 개봉 · 기초 단서 수사</div></div><div class="tl-step"><div class="tl-time">30~50분</div><div class="tl-name">2라운드</div><div class="tl-desc">봉투 B 개봉 · 비밀 폭로 &amp; 3분 밀담</div></div><div class="tl-step"><div class="tl-time">50~60분</div><div class="tl-name">3라운드 · 투표</div><div class="tl-desc">봉투 C(대반전) · 최종 지목 &amp; 진상 공개</div></div></div>
     </div>
-
-    <div class="card">
-      <h2>65분 진행 순서 (타임테이블)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>시간</th><th>단계</th><th>진행 내용</th></tr></thead>
-          <tbody><tr><td><strong>00:00 ~ 10:00</strong></td><td><strong>0단계 · 세팅 및 역할 숙지</strong></td><td>제비뽑기로 5명 역할 배정 → 각자 [개인 캐릭터 시트] 정독(7분). 외부 탐정(PD)은 이 시간에 범인 1명에게만 비밀 DM/지령서 확인 완료. 촬영 전 각자 30초 &#x27;출사표 1인 캠&#x27; 촬영.</td></tr><tr><td><strong>10:00 ~ 15:00</strong></td><td><strong>1단계 · 사건 브리핑 &amp; 1분 자기소개</strong></td><td>외부 탐정이 사건 개요를 낭독(또는 TTS 재생). 5명이 시계 방향으로 돌아가며 캐릭터 시트에 적힌 [공개 자기소개]와 [사건 당시 알리바이]를 1분씩 발표.</td></tr><tr><td><strong>15:00 ~ 30:00</strong></td><td><strong>2단계 · [1라운드] 봉투 A 개봉 &amp; 자유 수사</strong></td><td>봉투 A 개봉 → 기초 현장 증거 4장 낭독 + 테이블 소품 첫 관찰. 15분 자유 토론 후, PD가 &#x27;현재 가장 의심되는 사람&#x27;을 손가락으로만 1차 중간 투표(공개 X, 카메라만 기록 or 즉시 공개).</td></tr><tr><td><strong>30:00 ~ 50:00</strong></td><td><strong>3단계 · [2라운드] 봉투 B 개봉 &amp; 3분 밀담</strong></td><td>봉투 B 개봉(범인이 방해권 사용 시 가짜 카드 1장 혼입!). 숨겨진 비밀과 동기 폭발. 10분 토론 후 [3분 1:1 밀담 타임] 진행 → 7분 추가 심문.</td></tr><tr><td><strong>50:00 ~ 60:00</strong></td><td><strong>4단계 · [3라운드] 봉투 C 개봉(대반전!) &amp; 최후 변론</strong></td><td>외부 탐정이 결정적 감식/부검 반전 단서(봉투 C) 투하! 판이 완전히 뒤집히는 7분 최종 추리 후, 5명 각자 30초 최후 변론.</td></tr><tr><td><strong>60:00 ~ 65:00</strong></td><td><strong>5단계 · 최종 동시 지목 &amp; 진상 공개</strong></td><td>&#x27;하나, 둘, 셋!&#x27;과 함께 투표 용지(또는 이름표) 동시 공개. 외부 탐정이 [사건 진상 리포트] 낭독 → 범인 정체 공개, 소감, 승패 및 유튜브 벌칙 실행!</td></tr></tbody>
-        </table>
-      </div>
+    <div>
+      <h3 style="margin:0 0 8px; font-size:15.5px; color:#111827;">빠른 Q&amp;A</h3>
+      <ul class="simple"><li><strong>시트를 다 외워야 하나요?</strong> → 아니요. 게임 내내 본인만 보면서 플레이하면 됩니다.</li><li><strong>MC도 범인 모르고 같이 할 수 있나요?</strong> → 네! 외부 탐정(타이머+봉투) 방식이라 MC도 5명 중 1명으로 똑같이 추리합니다.</li><li><strong>소품은 어떻게 쓰나요?</strong> → 테이블 중앙 소품을 자유롭게 확인한 뒤 제자리에 돌려놓으면 됩니다.</li></ul>
     </div>
-
-    <div class="card" style="margin-bottom:0;">
-      <h2>자주 묻는 질문 (FAQ)</h2>
-      <div class="faq-row"><div style="font-weight:800; color:#111827;">Q1. 시민인데 거짓말하다가 들통나면 어떡하죠?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">자연스러운 현상입니다! 시민들이 자기 비밀(수면제·횡령·가짜 약 등)을 숨기다 들통나면서 진짜 범인을 가려주는 &#x27;연막&#x27; 역할을 합니다. 다만 3라운드 후반에는 내가 진짜 범인이 아님을 증명하기 위해 비밀을 솔직히 털어놓고 알리바이를 맞춰야 시민 팀이 이깁니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q2. 범인이 너무 초반에 들키면 게임이 재미없지 않나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">그래서 모든 게임에 [초반 어그로 용의자 2~3명]과 [3라운드 대반전 구조]를 심어두었습니다. 범인은 1~2라운드에서 억울하게 몰리는 다른 시민에게 화살을 돌리고, 2라운드 [가짜 제보 방해권]을 적절히 쓰면 끝까지 헷갈리게 만들 수 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q3. 5명이 한꺼번에 말하면 오디오가 겹쳐요!</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">증거 카드를 읽을 때는 반드시 &#x27;카드 뽑은 1명만 소리 내어 낭독&#x27;하고, 토론 중에도 누군가 결정적 의혹을 제기할 때는 PD(또는 1인)가 &#x27;잠깐, 이 사람 해명 30초 들어봅시다!&#x27; 하고 교통정리를 해주면 편집이 3배 편해집니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q4. 캐릭터 시트를 외워야 하나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">전혀 외울 필요 없습니다! 게임 내내 자기 시트를 무릎 위나 책상 아래에 두고 수시로 보면서 플레이하면 됩니다. 단, 옆 사람이 못 보게 파일철(클리어 파일)이나 바인더에 끼워두는 걸 추천합니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q5. 범인은 자기 캐릭터 시트만 보고도 뭘 해야 할지 알 수 있나요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">네! 범인 시트 하단에만 빨간색 [범인 전용 비밀 지령서] 박스가 들어있어, ① 진짜 범행 수법, ② 절대 먼저 말하면 안 되는 금기어, ③ 추천 방어 전략 &amp; 누구에게 뒤집어씌울지까지 전부 친절하게 적혀 있습니다.</div></div><div class="faq-row"><div style="font-weight:800; color:#111827;">Q6. 유튜브 촬영할 때 벌칙이나 상금 룰을 넣으면 좋을까요?</div><div style="font-size:14px; color:#4b5563; margin-top:3px;">강력 추천합니다! 예: &#x27;범인 검거 실패 시 시민 4명이 범인에게 커피/회식비 쏘기&#x27; 또는 &#x27;범인이 잡히면 범인이 매운 떡볶이/까나리/인스타 흑역사 챌린지&#x27; 등을 걸면 3라운드 최후 변론 때 진심으로 땀 흘리며 연기합니다.</div></div>
+    
     </div>
-    </section>
+  </section>
 </div>
 
-<div id="lightbox" onclick="closeZoom()">
-  <div id="lightbox-inner">
-    <img id="lightbox-img" src="" alt="">
-    <div id="lightbox-cap"></div>
+<!-- Character Click -> Concise Rulebook Modal -->
+<div id="rb-modal" onclick="if(event.target.id==='rb-modal') closeModal()">
+  <div class="modal-box">
+    <div class="modal-char">
+      <img id="m-img" src="" alt="">
+      <div style="flex:1;">
+        <div id="m-game" style="font-size:12px; font-weight:700; color:#2563eb;"></div>
+        <h3 id="m-name" style="margin:2px 0 3px; font-size:18px; color:#111827;"></h3>
+        <div id="m-bio" style="font-size:13.5px; color:#4b5563;"></div>
+      </div>
+      <button class="btn" onclick="closeModal()">닫기 ✕</button>
+    </div>
+    <div id="m-gm" class="notice" style="margin-bottom:14px;"></div>
+    <div id="m-rb"></div>
   </div>
 </div>
 
 <script>
+const META = {"game1": {"title": "구독자 300만, 마지막 라이브", "gm_how": "AI 수사봇 'K-MIND'가 라운드마다 봉투 A → B → C 개봉을 안내합니다.", "cast": [{"name": "한시우 (27)", "role": "메인 편집자", "bio": "5년 차 개국공신. 방송 직전까지 테이블 세팅을 도왔다.", "img": "images/g1_c1.jpg"}, {"name": "서윤아 (29)", "role": "총괄 매니저", "bio": "스케줄·광고 총괄. 오늘 라이브를 끝까지 반대했다.", "img": "images/g1_c2.jpg"}, {"name": "최도현 (34)", "role": "협찬사 팀장", "bio": "오늘 방송 메인 스폰서. 처음 스튜디오를 방문했다.", "img": "images/g1_c3.jpg"}, {"name": "유하린 (24)", "role": "게스트 크리에이터", "bio": "라이징 스타. 친분이 없는데 갑자기 합방에 참여했다.", "img": "images/g1_c4.jpg"}, {"name": "박지민 (31)", "role": "공동창업자 · 베프", "bio": "10년 지기 친구이자 지분 20% 보유. 가장 크게 충격받았다.", "img": "images/g1_c5.jpg"}]}, "game2": {"title": "50억의 유산과 5명의 약혼자", "gm_how": "'익명 라이브 제보함'으로 라운드마다 실시간 제보 카드가 도착합니다.", "cast": [{"name": "김도윤 (33)", "role": "스타트업 대표", "bio": "피해자와 사업·결혼을 약속한 사이. 사건 직전 단둘이 대화했다.", "img": "images/g2_c1.jpg"}, {"name": "이채원 (28)", "role": "뷰티 인플루언서", "bio": "최종 선택 유력 후보. 자신만 특별한 반지를 받았다고 믿는다.", "img": "images/g2_c2.jpg"}, {"name": "정하늘 (30)", "role": "전직 바텐더", "bio": "오늘 밤 축배 와인을 직접 디캔팅해 5잔에 따른 장본인.", "img": "images/g2_c3.jpg"}, {"name": "오민재 (35)", "role": "성형외과 의사", "bio": "젠틀한 전문직 출연자. 피해자와 방송 전부터 알던 과거가 있다.", "img": "images/g2_c4.jpg"}, {"name": "한소율 (29)", "role": "프리랜서 작가", "bio": "가장 조용하고 순수해 보이는 감성파 출연자.", "img": "images/g2_c5.svg"}]}, "game3": {"title": "제7의 상속인: AI 유언장과 밀실의 만찬", "gm_how": "고인이 고용한 사설탐정이 15분마다 전화로 새 감식 서류를 전달합니다.", "cast": [{"name": "진도혁 (39)", "role": "장남 · 부사장", "bio": "경영권 승계 1순위. 21:05 문 너머로 회장과 마지막으로 다퉜다.", "img": "images/g3_c1.svg"}, {"name": "진서연 (35)", "role": "장녀 · 아트디렉터", "bio": "미술관 관장. 만찬 초반 잠시 테이블을 비웠다.", "img": "images/g3_c2.svg"}, {"name": "박태준 (44)", "role": "전담 주치의", "bio": "10년간 회장 심장 관리. 21:00 대기실 문 앞에 약을 두고 왔다.", "img": "images/g3_c3.svg"}, {"name": "윤채린 (31)", "role": "수석 AI 엔지니어", "bio": "차세대 AI 모델 개발자. 만찬 내내 자리를 지켰다고 주장한다.", "img": "images/g3_c4.svg"}, {"name": "강현우 (42)", "role": "20년 차 수행비서", "bio": "20:50 회장을 대기실로 부축해 드린 뒤 테이블로 복귀했다.", "img": "images/g3_c5.svg"}]}};
+const RB_HTML = "\n    \n    <div style=\"margin-bottom:16px;\">\n      <h3 style=\"margin:0 0 8px; font-size:15.5px; color:#111827;\">핵심 규칙 7가지 (5인 · 탐정 없음 · 테이블 1개)<\/h3>\n      <ul class=\"simple\"><li><strong>전원 용의자:<\/strong> 탐정 없이 5명 모두 용의자 (범인 1명 + 비밀 가진 시민 4명).<\/li><li><strong>거짓말 허용:<\/strong> 범인뿐 아니라 시민도 자기 비밀을 숨기려 거짓말 가능.<\/li><li><strong>증거 위조 금지:<\/strong> 봉투에서 나온 공식 증거의 글자·시간은 절대 위조 불가.<\/li><li><strong>시트 보여주기 금지:<\/strong> 내 캐릭터 시트를 남에게 직접 보여주지 않고 말로만 설득.<\/li><li><strong>3분 1:1 밀담:<\/strong> 2라운드 중 자리에서 귓속말 또는 폰 DM 1회 허용.<\/li><li><strong>범인 방해권 (1회):<\/strong> 범인은 2라운드에 가짜 제보 카드 1장을 몰래 섞을 수 있음.<\/li><li><strong>승패 &amp; 동표:<\/strong> 최다 득표자가 범인이면 시민 승 / 빗나가거나 재동표 시 범인 승.<\/li><\/ul>\n    <\/div>\n    <div style=\"margin-bottom:16px;\">\n      <h3 style=\"margin:0 0 8px; font-size:15.5px; color:#111827;\">60분 진행 순서<\/h3>\n      <div class=\"tl-grid\"><div class=\"tl-step\"><div class=\"tl-time\">0~10분<\/div><div class=\"tl-name\">준비<\/div><div class=\"tl-desc\">역할 뽑기 · 개인 시트 정독<\/div><\/div><div class=\"tl-step\"><div class=\"tl-time\">10~15분<\/div><div class=\"tl-name\">오프닝<\/div><div class=\"tl-desc\">사건 브리핑 · 1분씩 자기소개<\/div><\/div><div class=\"tl-step\"><div class=\"tl-time\">15~30분<\/div><div class=\"tl-name\">1라운드<\/div><div class=\"tl-desc\">봉투 A 개봉 · 기초 단서 수사<\/div><\/div><div class=\"tl-step\"><div class=\"tl-time\">30~50분<\/div><div class=\"tl-name\">2라운드<\/div><div class=\"tl-desc\">봉투 B 개봉 · 비밀 폭로 &amp; 3분 밀담<\/div><\/div><div class=\"tl-step\"><div class=\"tl-time\">50~60분<\/div><div class=\"tl-name\">3라운드 · 투표<\/div><div class=\"tl-desc\">봉투 C(대반전) · 최종 지목 &amp; 진상 공개<\/div><\/div><\/div>\n    <\/div>\n    <div>\n      <h3 style=\"margin:0 0 8px; font-size:15.5px; color:#111827;\">빠른 Q&amp;A<\/h3>\n      <ul class=\"simple\"><li><strong>시트를 다 외워야 하나요?<\/strong> → 아니요. 게임 내내 본인만 보면서 플레이하면 됩니다.<\/li><li><strong>MC도 범인 모르고 같이 할 수 있나요?<\/strong> → 네! 외부 탐정(타이머+봉투) 방식이라 MC도 5명 중 1명으로 똑같이 추리합니다.<\/li><li><strong>소품은 어떻게 쓰나요?<\/strong> → 테이블 중앙 소품을 자유롭게 확인한 뒤 제자리에 돌려놓으면 됩니다.<\/li><\/ul>\n    <\/div>\n    ";
+
 function go(id, idx) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -696,18 +646,24 @@ function toggleGameRulebook(gid) {
   const box = document.getElementById('rb-box-' + gid);
   const btn = document.getElementById('rb-btn-' + gid);
   const opened = box.classList.toggle('open');
-  btn.textContent = opened ? '📖 룰북 접기' : '📖 이 게임 룰북 바로 보기';
+  btn.textContent = opened ? '📖 룰북 접기' : '📖 룰북 바로 펼치기';
   if (opened) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-function zoomImg(src, cap) {
-  document.getElementById('lightbox-img').src = src;
-  document.getElementById('lightbox-cap').textContent = cap;
-  document.getElementById('lightbox').classList.add('open');
+function openCharRulebook(gid, idx) {
+  const g = META[gid];
+  const c = g.cast[idx];
+  document.getElementById('m-img').src = c.img;
+  document.getElementById('m-game').textContent = g.title + ' · 등장인물 & 플레이 룰북';
+  document.getElementById('m-name').textContent = c.name + ' (' + c.role + ')';
+  document.getElementById('m-bio').textContent = c.bio;
+  document.getElementById('m-gm').innerHTML = '<strong>이 게임의 외부 탐정:</strong> ' + g.gm_how;
+  document.getElementById('m-rb').innerHTML = RB_HTML;
+  document.getElementById('rb-modal').classList.add('open');
 }
-function closeZoom() {
-  document.getElementById('lightbox').classList.remove('open');
+function closeModal() {
+  document.getElementById('rb-modal').classList.remove('open');
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 </script>
 </body>
 </html>
